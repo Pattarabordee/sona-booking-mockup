@@ -401,6 +401,27 @@ test('สลับแบบเต็ม/ลีน ข้อมูลไม่ห
   eq([E('S.bookings.length'), E(`find('${b.id}').status`)], [n, 'booked'], 'คิวยังอยู่');
 });
 
+test('ปุ่มเริ่มทำใหญ่พอกดง่าย (สูงอย่างน้อย 44px)', ({ E }) => {
+  ok(parseFloat(E(`getComputedStyle(document.querySelector('[data-act="k-st"][data-st="inprog"]')).minHeight`)) >= 44, 'ปุ่มเริ่มทำต้องสูง ≥ 44px');
+});
+test('มุมมองปฏิทิน: ทุกคิว (ยกเว้นยกเลิก) เป็นบล็อก, คิวซ้อนไม่ทับกัน, แตะบล็อก → เริ่มทำได้', ({ E, click, q }) => {
+  click('[data-act="k-view"][data-k="cal"]');
+  const n = E(`S.bookings.filter(b => b.br===S.kBr && b.day===0 && b.status!=='cancelled').length`);
+  eq(E(`document.querySelectorAll('.cal .cb').length`), n, 'จำนวนบล็อก');
+  const r = E(`[...document.querySelectorAll('.cal .cb')].map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })`);
+  for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
+    const [a, b] = [r[i], r[j]];
+    ok(!(a[0] < b[1] - 1 && b[0] < a[1] - 1 && a[2] < b[3] - 1 && b[2] < a[3] - 1), `บล็อก ${i} ทับ ${j}`);
+  }
+  ok(E(`!!document.querySelector('.cal .cnow')`), 'มีเส้นเวลาปัจจุบัน');
+  const id = E(`S.bookings.find(b => b.br===S.kBr && b.day===0 && b.status==='booked').id`);
+  click(`.cal [data-act="k-cal"][data-id="${id}"]`);
+  ok(!q('#modal').hidden, 'แตะบล็อกเปิดรายละเอียด');
+  click(`#sheet [data-act="k-st"][data-st="inprog"][data-id="${id}"]`);
+  eq([E(`find('${id}').status`), q('#modal').hidden], ['inprog', true], 'เริ่มทำแล้วปิดหน้าต่าง');
+  ok(E(`!!document.querySelector('.cal')`), 'ยังอยู่ในมุมมองปฏิทิน');
+});
+
 (async () => {
   const tb = document.getElementById('t');
   let pass = 0;

@@ -152,6 +152,16 @@ html.tab-bare .tablet{width:100%;max-width:100%;aspect-ratio:auto;padding:10px;b
 .logbar select{padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 .q.awaitpay{border-left:5px solid var(--gold)}
 .q.past{opacity:.6}
+.btn-s.big{padding:12px 26px;font-size:17px;font-weight:600;border-radius:10px;min-height:48px}
+.kview{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.kview button{border:0;background:none;padding:6px 12px;font:inherit;font-size:14px}.kview button.on{background:var(--olive-d);color:#fff}
+.cal{position:relative;margin:4px 0 0 48px;border-top:1px solid var(--line)}
+.cal .ch{position:absolute;left:0;right:0;border-top:1px solid #EDE6DA}.cal .ch span{position:absolute;left:-48px;top:-9px;font-size:12px;color:var(--muted)}
+.cal .cnow{position:absolute;left:-6px;right:0;border-top:2px solid #D9443A;z-index:2}.cal .cnow:before{content:'';position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#D9443A}
+.cal .cb{position:absolute;overflow:hidden;text-align:left;border:0;border-left:4px solid currentColor;border-radius:8px;padding:4px 8px;font:inherit;font-size:13px;line-height:1.3}
+.cal .cb b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cal .cb span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.cal .cb.done,.cal .cb.noshow{opacity:.55}
+#sheet .act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#sheet .act .btn-s{padding:12px 18px;font-size:16px;min-height:48px}
 .q .t{font-weight:600}
 .q .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:560px){.q{grid-template-columns:minmax(0,1fr)}.q .act{justify-content:flex-start}}
@@ -311,7 +321,7 @@ const S = {
     { id: 4, br: 'fi', name: 'บีม', on: true }, { id: 5, br: 'fi', name: 'ใหม่', on: true },
   ],
   defaultCap: 2, buffer: 0, cutoffH: 2, paused: false, unread: 0, seq: 1021, slipSeq: 0,
-  kBr: 's62', oBr: 'all', bookings: [], log: [], pd: null,
+  kBr: 's62', kView: 'list', oBr: 'all', bookings: [], log: [], pd: null,
   lean: false, // lean version: fewer taps for returning customers and staff
   c: { screen: 'chat', br: 's62', svc: 's1', addons: [], day: 0, time: null, name: 'คุณมิ้นท์', phone: '', usePkg: false, last: null, mine: [],
        prev: { br: 's62', svc: 's1', addons: [], phone: '0812345678' }, // what LINE remembers from this customer's last visit
@@ -523,6 +533,7 @@ function renderKiosk() {
   $('#kioskApp').innerHTML = `<div class="k-top"><span class="logo">sōna</span>
       <select data-set="kBr" aria-label="สาขา">${Object.entries(BR).map(([k, b]) => `<option value="${k}" ${k === br ? 'selected' : ''}>สาขา${b.name}</option>`).join('')}</select>
       <span class="muted small">${dayLabel(0)} · ${fmt(NOW)}</span>
+      <span class="kview">${[['list', '☰ รายการ'], ['cal', '📅 ปฏิทิน']].map(([k, t]) => `<button data-act="k-view" data-k="${k}" class="${S.kView === k ? 'on' : ''}">${t}</button>`).join('')}</span>
       <button class="bell" data-act="k-bell">🔔 ${S.unread ? `<span class="badge">${S.unread}</span>` : ''}</button></div>
     <div class="k-grid"><div class="k-side">
       <div class="card"><h3>ช่างที่มาทำงานวันนี้</h3><div class="chips">
@@ -535,12 +546,8 @@ function renderKiosk() {
       <div class="card"><h3>สรุปวันนี้</h3>${counts.map(([k, n]) => `<div class="row small"><span class="pill st-${k}">${STATUS[k]}</span><b>${n}</b></div>`).join('')}</div>
     </div><div>
       ${overloads(br).map(([a, b]) => `<div class="warn">⚠️ ช่วง <b>${fmt(a)}–${fmt(b)}</b> มีคิวมากกว่าช่างที่มาทำงาน (${cap(br, 0)} คน) · ระบบปิดรับจองช่วงนี้แล้ว กรุณาโทรขอเลื่อนเวลาลูกค้า</div>`).join('')}
-      ${today.map(b => {
-        const acts = {
-          booked: `${editBtn(b)}<button class="btn-s go" data-act="k-st" data-st="inprog" data-id="${b.id}">เริ่มทำ</button><button class="btn-s" data-act="k-st" data-st="noshow" data-id="${b.id}">ไม่มา</button>`,
-          inprog: editBtn(b) + (S.lean ? leanPay(b) : `<button class="btn-s pay" data-act="k-pay" data-id="${b.id}">รับเงิน</button>`),
-          awaitpay: `<button class="btn-s pay" data-act="k-scan" data-id="${b.id}">สแกนสลิป</button><button class="btn-s" data-act="k-cash" data-id="${b.id}">จ่ายเงินสดแทน</button>`,
-        }[b.status] || (b.pay ? `<span class="small muted">${PAY[b.pay.method]} ${baht(b.pay.amount)}</span>` : '');
+      ${S.kView === 'cal' ? calView(br, today) : today.map(b => {
+        const acts = kActs(b);
         return `<div class="q ${b.status} ${b.status === 'done' ? 'past' : ''}">
           <div><div class="t">${fmt(b.start)}</div><div class="small muted">ถึง ${fmt(b.start + b.dur)}</div></div>
           <div><div><b>${esc(b.name)}</b> <span class="src s-${b.src}">${SRC[b.src]}</span></div>
@@ -550,6 +557,38 @@ function renderKiosk() {
           <div class="act">${acts}</div></div>`;
       }).join('')}
     </div></div>`;
+}
+const kActs = b => ({
+  booked: `${editBtn(b)}<button class="btn-s go big" data-act="k-st" data-st="inprog" data-id="${b.id}">เริ่มทำ</button><button class="btn-s" data-act="k-st" data-st="noshow" data-id="${b.id}">ไม่มา</button>`,
+  inprog: editBtn(b) + (S.lean ? leanPay(b) : `<button class="btn-s pay" data-act="k-pay" data-id="${b.id}">รับเงิน</button>`),
+  awaitpay: `<button class="btn-s pay" data-act="k-scan" data-id="${b.id}">สแกนสลิป</button><button class="btn-s" data-act="k-cash" data-id="${b.id}">จ่ายเงินสดแทน</button>`,
+}[b.status] || (b.pay ? `<span class="small muted">${PAY[b.pay.method]} ${baht(b.pay.amount)}</span>` : ''));
+// Google-Calendar-style day grid: overlapping queues share the width side by side
+function calView(br, today) {
+  const o = BR[br].open, cl = BR[br].close, PX = 1.6, items = today.filter(b => b.status !== 'cancelled');
+  const pos = new Map(); let grp = [], lanes = [], end = -1;
+  const flush = () => grp.forEach(b => pos.get(b).n = lanes.length);
+  items.forEach(b => {
+    if (b.start >= end) { flush(); grp = []; lanes = []; }
+    let l = lanes.findIndex(e => e <= b.start); if (l < 0) l = lanes.length;
+    lanes[l] = b.start + b.dur; end = Math.max(end, b.start + b.dur); grp.push(b); pos.set(b, { l, n: 1 });
+  });
+  flush();
+  const hours = []; for (let h = Math.ceil(o / 60) * 60; h < cl; h += 60) hours.push(h);
+  return `<div class="cal" style="height:${(cl - o) * PX}px">
+    ${hours.map(h => `<div class="ch" style="top:${(h - o) * PX}px"><span>${fmt(h)}</span></div>`).join('')}
+    ${NOW > o && NOW < cl ? `<div class="cnow" style="top:${(NOW - o) * PX}px"></div>` : ''}
+    ${items.map(b => { const p = pos.get(b);
+      return `<button class="cb st-${b.status} ${b.status}" data-act="k-cal" data-id="${b.id}" style="top:${(b.start - o) * PX}px;height:${b.dur * PX - 2}px;left:calc(${p.l / p.n * 100}% + 2px);width:calc(${100 / p.n}% - 4px)">
+        <b>${fmt(b.start)} ${esc(b.name)}</b><span>${svcLine(b)}</span><span>${STATUS[b.status]}</span></button>`; }).join('')}</div>`;
+}
+function openCal(id) {
+  const b = find(id);
+  openSheet(`<h2>${esc(b.name)} <span class="src s-${b.src}">${SRC[b.src]}</span></h2>
+    <div class="small muted">${fmt(b.start)}–${fmt(b.start + b.dur)} · ${svcLine(b)} · ${baht(b.price)}</div>
+    <div class="small" style="margin-top:6px"><span class="pill st-${b.status}">${STATUS[b.status]}</span></div>
+    <div class="act">${kActs(b)}</div>
+    <button class="ghost" data-act="m-close">ปิด</button>`);
 }
 const openSheet = html => { $('#sheet').innerHTML = html; $('#modal').hidden = false; };
 const closeSheet = () => { $('#modal').hidden = true; };
@@ -765,7 +804,9 @@ document.addEventListener('click', e => {
     if (c.day === 0 && c.br === s.br) c.time = null;
   }
   else if (a === 'k-bell') S.unread = 0;
-  else if (a === 'k-st') setStatus(find(el.dataset.id), el.dataset.st, kioskWho(S.kBr));
+  else if (a === 'k-st') { setStatus(find(el.dataset.id), el.dataset.st, kioskWho(S.kBr)); closeSheet(); }
+  else if (a === 'k-view') S.kView = el.dataset.k;
+  else if (a === 'k-cal') { openCal(el.dataset.id); return; }
   else if (a === 'k-edit') { openEdit(el.dataset.id); return; }
   else if (a === 'e-svc') { openEdit(el.dataset.id, el.dataset.k, []); return; }
   else if (a === 'e-add') { openEdit(el.dataset.id, document.querySelector('[data-act="e-svc"]:checked').dataset.k, [...document.querySelectorAll('[data-act="e-add"]:checked')].map(x => x.dataset.k)); return; }
@@ -780,7 +821,7 @@ document.addEventListener('click', e => {
   else if (a === 'k-phone') { S.pd = { name: '', phone: '', svc: 's1', addons: [], day: 0, time: null }; openPhone(); return; }
   else if (a === 'k-pay') { openPay(el.dataset.id); return; }
   else if (a === 'k-scan') { openScan(el.dataset.id); return; }
-  else if (a === 'k-cash') { const b = find(el.dataset.id); b.pay = { method: 'cash', amount: b.price, ref: '', at: stamp() }; logEv(stamp(), b.br, kioskWho(b.br), 'รับเงินสด', `${b.id} ${b.name} ${baht(b.price)} (เปลี่ยนจากโอน)`); setStatus(b, 'done', 'ระบบ'); }
+  else if (a === 'k-cash') { const b = find(el.dataset.id); b.pay = { method: 'cash', amount: b.price, ref: '', at: stamp() }; logEv(stamp(), b.br, kioskWho(b.br), 'รับเงินสด', `${b.id} ${b.name} ${baht(b.price)} (เปลี่ยนจากโอน)`); setStatus(b, 'done', 'ระบบ'); closeSheet(); }
   else if (a === 'w-svc') { openWalkin(el.dataset.k, []); return; }
   else if (a === 'w-add') { const cur = [...document.querySelectorAll('[data-act="w-add"]:checked')].map(x => x.dataset.k); openWalkin(document.querySelector('[data-act="w-svc"]:checked').dataset.k, cur); return; }
   else if (a === 'w-ok') {
