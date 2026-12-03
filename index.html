@@ -144,13 +144,18 @@ html.tab-bare .tablet{width:100%;max-width:100%;aspect-ratio:auto;padding:10px;b
 .stampnote{background:#E7F3E6;border:1px solid #BFDDBB;color:#2F5B2B;border-radius:12px;padding:8px 12px;font-size:13.5px}
 .okbox{background:#E6EEDC;border:1px solid #C5D6B2;color:#3F5B32;border-radius:12px;padding:10px 12px;font-size:14px}
 .q{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
-.q.unassigned{border-left:5px solid var(--warn)}
+#paidBox .okt{color:var(--ok)}
+#paidBox .row.fresh{background:#E6EEDC;border-radius:8px;padding:4px 6px;animation:paidIn 1.6s ease-out}
+@keyframes paidIn{from{background:#C5D6B2}}
+.logbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.logbar input[type=search]{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.logbar select{padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 .q.awaitpay{border-left:5px solid var(--gold)}
 .q.past{opacity:.6}
 .q .t{font-weight:600}
 .q .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:560px){.q{grid-template-columns:minmax(0,1fr)}.q .act{justify-content:flex-start}}
-.st-unassigned{background:#FBE6D3;color:#8A4A1C}.st-booked{background:#E3EAF2;color:#34506B}.st-inprog{background:#E6EEDC;color:#3F5B32}.st-awaitpay{background:#F5E8CF;color:#7A5418}.st-done{background:#ECE8E0;color:#5F584A}.st-noshow,.st-cancelled{background:#F4DEDB;color:#8B3B33}
+.st-booked{background:#E3EAF2;color:#34506B}.st-inprog{background:#E6EEDC;color:#3F5B32}.st-awaitpay{background:#F5E8CF;color:#7A5418}.st-done{background:#ECE8E0;color:#5F584A}.st-noshow,.st-cancelled{background:#F4DEDB;color:#8B3B33}
 .src{font-size:11.5px;padding:0 6px;border-radius:5px;background:#05A847;color:#fff;white-space:nowrap}
 .src.s-walk{background:#9A733C}.src.s-phone{background:#4E6E8E}
 /* owner */
@@ -240,15 +245,16 @@ body.lean .only-full,body:not(.lean) .only-lean{display:none}
       <h3>ลองกดตามนี้</h3>
       <ul class="only-lean">
         <li><b>แบบลีน</b>: ลูกค้าเก่าจองได้ใน 3 แตะ · <b>จองคิว</b> → เลือกเวลา → ยืนยัน (ระบบจำสาขา บริการ และเบอร์จากครั้งก่อน)</li>
-        <li>ไปแท็บ <b>iPad หน้าร้าน</b> พอลูกค้ามาถึง กด <b>ชื่อช่าง</b> บนแถวคิว = จ่ายงานและเริ่มทำทันที</li>
-        <li>ทำเสร็จ กด <b>เงินสด</b> หรือ <b>โอน</b> บนแถวเดียวกัน ถ้าโอน ให้กลับมาแท็บนี้ กด <b>ส่งรูปสลิป</b> ในแชท</li>
-        <li>Walk-in: กดชื่อช่างที่ว่างในกล่อง Walk-in ได้คิวและเริ่มทำเลย</li>
+        <li>ไปแท็บ <b>iPad หน้าร้าน</b> พอลูกค้ามาถึง กด <b>เริ่มทำ</b> บนแถวคิว ไม่ต้องเลือกช่าง</li>
+        <li>ลูกค้าเปลี่ยนใจ กด <b>แก้รายการ</b> บนแถวคิว ยอดเงินคิดใหม่ให้เอง</li>
+        <li>จ่ายเงินสด กด <b>เงินสด</b> · ถ้าโอน ไม่ต้องกดอะไร กลับมาแท็บนี้ กด <b>ส่งรูปสลิป</b> ในแชท แล้วดูที่ iPad ว่าขึ้น "เงินโอนเข้า"</li>
+        <li>Walk-in: กดปุ่มเดียวในกล่อง Walk-in ได้คิวและเริ่มทำเลย</li>
       </ul>
       <ul class="only-full">
         <li>ในแชท LINE กดปุ่ม <b>จองคิว</b> บน Rich menu แล้วจองคิว "วันนี้" ข้อความยืนยันจะเข้าแชทเดิม</li>
-        <li>ไปแท็บ <b>iPad หน้าร้าน</b> จะเห็นคิวใหม่พร้อมกระดิ่ง ลองจ่ายงาน → เริ่มทำ → รับเงิน → เลือก "โอน"</li>
-        <li>กลับมาแท็บนี้ กด <b>ส่งรูปสลิป</b> ในแชท ระบบตรวจสลิปและปิดคิวให้เอง</li>
-        <li>แท็บ <b>เจ้าของร้าน</b> ดูยอดเงินสด/โอน และ log ทุกการกระทำ</li>
+        <li>ไปแท็บ <b>iPad หน้าร้าน</b> จะเห็นคิวใหม่พร้อมกระดิ่ง ลองกด เริ่มทำ → แก้รายการ (ลูกค้าเปลี่ยนใจ)</li>
+        <li>กลับมาแท็บนี้ กด <b>ส่งรูปสลิป</b> ในแชท ระบบตรวจสลิปและปิดคิวให้เอง iPad ขึ้น "เงินโอนเข้า" พร้อมเสียงติ๊งเบา ๆ</li>
+        <li>แท็บ <b>เจ้าของร้าน</b> ดูยอดเงินสด/โอน และค้นหา log ได้</li>
       </ul>
       <h3 style="margin-top:12px">ค่าที่สมมติไว้ (รอร้านยืนยัน)</h3>
       <ul class="muted">
@@ -281,7 +287,7 @@ const AD = {
   treat: { name: 'ทรีตเมนต์', price: 50, min: 0 },
   massage: { name: 'นวดศีรษะ', price: 20, min: 5 },
 };
-const STATUS = { unassigned: 'รอระบุช่าง', booked: 'รอรับบริการ', inprog: 'กำลังทำ', awaitpay: 'รอตรวจสลิป', done: 'เสร็จสิ้น', noshow: 'ไม่มาตามนัด', cancelled: 'ยกเลิก' };
+const STATUS = { booked: 'รอรับบริการ', inprog: 'กำลังทำ', awaitpay: 'รอตรวจสลิป', done: 'เสร็จสิ้น', noshow: 'ไม่มาตามนัด', cancelled: 'ยกเลิก' };
 const SRC = { line: 'LINE', walk: 'Walk-in', phone: 'โทร' };
 const PAY = { cash: 'เงินสด', transfer: 'โอน', package: 'รางวัลสะสมแต้ม' };
 const BASE = new Date(2026, 10, 20);
@@ -330,16 +336,13 @@ function seedHistory(b, i, method) {
     if (b.src === 'phone') logEv(fmt(made), b.br, ipad, 'เพิ่มคิวจากโทรศัพท์', `${b.id} ${b.name} ${b.phone} · ${dayLabel(b.day)} ${fmt(b.start)} · ${svc}`);
     else logEv(fmt(made), b.br, b.name + ' (LINE)', 'จองคิว', `${b.id} ${dayLabel(b.day)} ${fmt(b.start)} · ${svc} · ${baht(b.price)}`);
   }
-  if (!b.staff) return;
-  const who = S.staff.find(s => s.id === b.staff).name + ' (PIN)';
-  logEv(fmt(Math.min(b.start - (b.src === 'walk' ? 1 : 10), NOW - 3)), b.br, who, 'รับงาน', `${b.id} ${b.name} ${fmt(b.start)}`);
   if (b.status === 'booked') return;
   st(b.start, 'booked', 'inprog');
   if (b.status === 'inprog') return;
   if (method === 'transfer') { logEv(fmt(end), b.br, ipad, 'เลือกชำระแบบโอน', `${b.id} ${b.name} ${baht(b.price)}`); st(end, 'inprog', 'awaitpay'); }
   if (b.status !== 'done') return;
-  b.pay = { method, amount: b.price, ref: method === 'transfer' ? 'TRX' + (48210 + b.start) : '' };
   const paid = end + (method === 'transfer' ? 2 : 0);
+  b.pay = { method, amount: b.price, ref: method === 'transfer' ? 'TRX' + (48210 + b.start) : '', at: fmt(paid) };
   logEv(fmt(paid), b.br, ipad, method === 'cash' ? 'รับเงินสด' : 'ตรวจสลิปผ่าน', `${b.id} ${b.name} ${baht(b.price)}${b.pay.ref ? ' · ref ' + b.pay.ref : ''}`);
   st(paid, method === 'cash' ? 'inprog' : 'awaitpay', 'done');
 }
@@ -347,22 +350,22 @@ function seedHistory(b, i, method) {
   logEv('09:40', 's62', 'iPad สุขุมวิท 62/1', 'ลงชื่อเข้างาน', 'เมย์, ฝน');
   logEv('08:40', 'fi', 'iPad แฟชั่นไอซ์แลนด์', 'ลงชื่อเข้างาน', 'บีม, ใหม่');
   const B = [
-    mk('s62', 0, 600, 's1', ['treat'], 'done', 1, 'คุณนุ่น'),
-    mk('s62', 0, 630, 's2', [], 'done', 2, 'คุณเบล'),
-    mk('s62', 0, 690, 's1', ['straight'], 'done', 1, 'Walk-in', 'walk'),
-    mk('s62', 0, 765, 's1', ['massage'], 'inprog', 2, 'คุณจูน'),
-    mk('s62', 0, 780, 's2', ['curl'], 'inprog', 1, 'คุณแพม', 'phone', false, '0891112222'),
-    mk('s62', 0, 840, 's1', [], 'booked', 1, 'คุณกิ๊ฟ'),
-    mk('s62', 0, 840, 's1', ['treat'], 'unassigned', null, 'คุณออม'),
-    mk('s62', 0, 900, 's2', [], 'unassigned', null, 'คุณพลอย', 'phone', false, '0823334444'),
-    mk('s62', 0, 960, 's1', ['curl'], 'unassigned', null, 'คุณฟ้า'),
-    mk('s62', 0, 960, 's1', [], 'unassigned', null, 'คุณมายด์'),
-    mk('fi', 0, 540, 's1', [], 'done', 4, 'คุณต้นข้าว'),
-    mk('fi', 0, 600, 's2', ['straight'], 'done', 5, 'คุณแนน'),
-    mk('fi', 0, 750, 's1', ['massage'], 'awaitpay', 4, 'คุณปิ่น'),
-    mk('fi', 0, 900, 's1', [], 'unassigned', null, 'คุณน้ำ'),
-    mk('s62', 1, 660, 's2', [], 'unassigned', null, 'คุณใบเตย'),
-    mk('s62', 1, 660, 's1', ['straight'], 'unassigned', null, 'คุณข้าวหอม'),
+    mk('s62', 0, 600, 's1', ['treat'], 'done', null, 'คุณนุ่น'),
+    mk('s62', 0, 630, 's2', [], 'done', null, 'คุณเบล'),
+    mk('s62', 0, 690, 's1', ['straight'], 'done', null, 'Walk-in', 'walk'),
+    mk('s62', 0, 765, 's1', ['massage'], 'inprog', null, 'คุณจูน'),
+    mk('s62', 0, 780, 's2', ['curl'], 'inprog', null, 'คุณแพม', 'phone', false, '0891112222'),
+    mk('s62', 0, 840, 's1', [], 'booked', null, 'คุณกิ๊ฟ'),
+    mk('s62', 0, 840, 's1', ['treat'], 'booked', null, 'คุณออม'),
+    mk('s62', 0, 900, 's2', [], 'booked', null, 'คุณพลอย', 'phone', false, '0823334444'),
+    mk('s62', 0, 960, 's1', ['curl'], 'booked', null, 'คุณฟ้า'),
+    mk('s62', 0, 960, 's1', [], 'booked', null, 'คุณมายด์'),
+    mk('fi', 0, 540, 's1', [], 'done', null, 'คุณต้นข้าว'),
+    mk('fi', 0, 600, 's2', ['straight'], 'done', null, 'คุณแนน'),
+    mk('fi', 0, 750, 's1', ['massage'], 'awaitpay', null, 'คุณปิ่น'),
+    mk('fi', 0, 900, 's1', [], 'booked', null, 'คุณน้ำ'),
+    mk('s62', 1, 660, 's2', [], 'booked', null, 'คุณใบเตย'),
+    mk('s62', 1, 660, 's1', ['straight'], 'booked', null, 'คุณข้าวหอม'),
   ];
   S.bookings = B;
   const PAY = { 0: 'cash', 1: 'transfer', 2: 'cash', 10: 'transfer', 11: 'cash', 12: 'transfer' };
@@ -392,7 +395,6 @@ function overloads(br) {
   }
   return out;
 }
-const staffName = id => (S.staff.find(s => s.id === id) || {}).name || '-';
 const svcLine = b => SV[b.svc].name + (b.addons.length ? ' + ' + b.addons.map(k => AD[k].name).join(', ') : '');
 const kioskWho = br => 'iPad ' + BR[br].name;
 
@@ -408,7 +410,7 @@ function renderCustScreen() {
   $('.phone').classList.toggle('dark', c.screen === 'chat');
   const head = (back) => `<div class="ph-head">${back ? '<button class="back" data-act="c-chat">‹ แชท</button>' : ''}${LEAF('')}${LEAF('r')}<div class="logo">sōna</div><div class="tag">— hair wash &amp; blow dry —</div></div>`;
   if (c.screen === 'chat') {
-    const waiting = c.mine.filter(b => b.status === 'awaitpay');
+    const waiting = c.mine.filter(b => (b.status === 'inprog' || b.status === 'awaitpay') && b.price > 0);
     el.innerHTML = `<div class="lc-head"><span>‹</span><div><b>sona hair wash</b><small>ตอบกลับอัตโนมัติ</small></div></div>
       <div class="lc-body" id="lcBody">${c.msgs.map(m => `<div class="bub ${m.from}${m.flex ? ' flex' : ''}">${m.html}</div>`).join('')}
         ${waiting.map(b => `<button class="slipbtn" data-act="c-slip" data-id="${b.id}">📎 ส่งรูปสลิปโอน ${baht(b.price)} (จำลอง)</button>`).join('')}</div>
@@ -426,10 +428,10 @@ function renderCustScreen() {
     const list = c.mine.slice().reverse();
     el.innerHTML = head(true) + `<div class="ph-body"><h2>คิวของฉัน</h2>
       ${list.length ? list.map(b => {
-        const can = active(b) && ['unassigned', 'booked'].includes(b.status) && b.day * 1440 + b.start - NOW >= S.cutoffH * 60;
+        const can = active(b) && b.status === 'booked' && b.day * 1440 + b.start - NOW >= S.cutoffH * 60;
         return `<div class="ticket" style="text-align:left"><div class="sec-t"><span>${b.id}</span><span class="pill st-${b.status}">${STATUS[b.status]}</span></div>
           <div><b>${dayLabel(b.day)} · ${fmt(b.start)}–${fmt(b.start + b.dur)}</b> · ${BR[b.br].name}</div><div class="small">${svcLine(b)} · ${baht(b.price)}</div>
-          ${['unassigned', 'booked'].includes(b.status) ? `<button class="ghost" style="margin-top:8px;width:100%" data-act="c-cancel" data-id="${b.id}" ${can ? '' : 'disabled'}>${can ? 'ยกเลิกคิวนี้' : `ยกเลิกได้ก่อนนัด ${S.cutoffH} ชม. เท่านั้น`}</button>` : ''}</div>`;
+          ${b.status === 'booked' ? `<button class="ghost" style="margin-top:8px;width:100%" data-act="c-cancel" data-id="${b.id}" ${can ? '' : 'disabled'}>${can ? 'ยกเลิกคิวนี้' : `ยกเลิกได้ก่อนนัด ${S.cutoffH} ชม. เท่านั้น`}</button>` : ''}</div>`;
       }).join('') : '<p class="muted">ยังไม่มีคิว</p>'}</div>`;
     return;
   }
@@ -490,31 +492,32 @@ function renderCustScreen() {
 }
 
 /* ---------- iPad kiosk ---------- */
-function busyOverlap(staffId, b) {
-  return S.bookings.find(o => o !== b && o.day === b.day && o.staff === staffId && (o.status === 'booked' || o.status === 'inprog')
-    && o.start < b.start + b.dur && b.start < o.start + o.dur);
-}
-// lean iPad: one tap on a stylist's name = assign + start (no PIN); pay straight from the row
-const onDuty = br => S.staff.filter(s => s.br === br && s.on);
-const leanGo = b => `<div class="who"><span class="lbl">ลูกค้ามาถึง กดชื่อช่าง</span>${onDuty(b.br).map(s => {
-  const busy = busyOverlap(s.id, b);
-  return `<button class="btn-s go" data-act="l-go" data-id="${b.id}" data-s="${s.id}" ${busy ? 'disabled title="ติดลูกค้า"' : ''}>${s.name}</button>`;
-}).join('')}<button class="btn-s" data-act="k-st" data-st="noshow" data-id="${b.id}">ไม่มา</button></div>`;
+// the shop doesn't pick a stylist per queue: whoever is free starts it, capacity = stylists on duty
+// lean iPad: pay straight from the row; a LINE customer's transfer needs no tap (the slip in LINE closes the queue)
 const leanPay = b => b.price === 0
   ? `<button class="btn-s pay" data-act="p-method" data-m="package" data-id="${b.id}">ปิดคิว (รางวัลฟรี)</button>`
-  : `<button class="btn-s pay" data-act="p-method" data-m="cash" data-id="${b.id}">💵 เงินสด</button><button class="btn-s pay" data-act="p-method" data-m="transfer" data-id="${b.id}">📲 โอน</button>`;
+  : `<button class="btn-s pay" data-act="p-method" data-m="cash" data-id="${b.id}">💵 เงินสด</button>${b.src === 'line' ? '' : `<button class="btn-s pay" data-act="p-method" data-m="transfer" data-id="${b.id}">📲 โอน</button>`}`;
+const editBtn = b => `<button class="btn-s" data-act="k-edit" data-id="${b.id}">แก้รายการ</button>`;
+// soft two-note chime when a transfer is confirmed: no spoken amount, so the shop stays quiet
+function chime() {
+  try {
+    const a = new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1320].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + i * 0.14;
+      o.frequency.value = f; g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.5); });
+  } catch (e) { /* no audio in this browser: the on-screen notice is enough */ }
+}
 function walkBox(br) {
   const start = Math.ceil(NOW / 5) * 5, dur = durOf('s1', []), open = fits(br, 0, start, dur);
   return `<div class="card" id="walkBox"><h3>Walk-in · ${SV.s1.name} ${dur} นาที</h3>
-    ${open ? `<div class="chips">${onDuty(br).map(s => { const busy = busyOverlap(s.id, { day: 0, start, dur });
-      return `<button class="chip" data-act="l-walk" data-s="${s.id}" ${busy ? 'disabled' : ''}>${s.name}${busy ? ' · ติดลูกค้า' : ''}</button>`; }).join('')}</div>
-      <p class="small muted" style="margin:6px 0 0">กดชื่อช่างที่ว่าง = สร้างคิวและเริ่มทำเลย</p>`
+    ${open ? `<button class="primary" data-act="l-walk">รับ Walk-in เริ่มทำเลย</button>`
       : `<p class="small" style="margin:0">ตอนนี้คิวเต็ม เริ่มทำทันทีไม่ได้</p>`}
     <button class="linkbtn" data-act="k-walkin">บริการอื่น / เลือกเวลาเอง</button></div>`;
 }
 function renderKiosk() {
   const br = S.kBr;
   const today = S.bookings.filter(b => b.br === br && b.day === 0).sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
+  const paidIn = today.filter(b => b.pay && b.pay.method === 'transfer').sort((a, b) => b.pay.at.localeCompare(a.pay.at));
   const counts = Object.keys(STATUS).map(k => [k, today.filter(b => b.status === k).length]).filter(x => x[1]);
   $('#navBadge').innerHTML = S.unread ? `<span class="badge">${S.unread}</span>` : '';
   $('#kioskApp').innerHTML = `<div class="k-top"><span class="logo">sōna</span>
@@ -527,21 +530,22 @@ function renderKiosk() {
         <p class="small" style="margin:8px 0 0">รับคิวซ้อนกันได้สูงสุด <b>${cap(br, 0)}</b> คิว/ช่วงเวลา</p></div>
       ${S.lean ? walkBox(br) : '<button class="primary" data-act="k-walkin">+ ลูกค้า Walk-in</button>'}
       <button class="primary" style="background:#4E6E8E" data-act="k-phone">+ คิวจากโทรศัพท์ / แชท</button>
+      <div class="card" id="paidBox"><h3>เงินโอนเข้าวันนี้</h3>${paidIn.length ? paidIn.slice(0, 4).map((b, i) => `<div class="row small ${i === 0 && S.justPaid === b.id ? 'fresh' : ''}"><span>${b.pay.at} · ${esc(b.name)}</span><b class="okt">✓ ${baht(b.pay.amount)}</b></div>`).join('') : '<p class="small muted" style="margin:0">ยังไม่มี</p>'}
+        <p class="small muted" style="margin:6px 0 0">ลูกค้าส่งสลิปใน LINE ระบบตรวจแล้วขึ้นที่นี่เอง ไม่ต้องดูสลิป</p></div>
       <div class="card"><h3>สรุปวันนี้</h3>${counts.map(([k, n]) => `<div class="row small"><span class="pill st-${k}">${STATUS[k]}</span><b>${n}</b></div>`).join('')}</div>
     </div><div>
       ${overloads(br).map(([a, b]) => `<div class="warn">⚠️ ช่วง <b>${fmt(a)}–${fmt(b)}</b> มีคิวมากกว่าช่างที่มาทำงาน (${cap(br, 0)} คน) · ระบบปิดรับจองช่วงนี้แล้ว กรุณาโทรขอเลื่อนเวลาลูกค้า</div>`).join('')}
       ${today.map(b => {
         const acts = {
-          unassigned: S.lean ? leanGo(b) : `<button class="btn-s go" data-act="k-assign" data-id="${b.id}">จ่ายงาน</button><button class="btn-s" data-act="k-st" data-st="noshow" data-id="${b.id}">ไม่มา</button>`,
-          booked: `<button class="btn-s go" data-act="k-st" data-st="inprog" data-id="${b.id}">เริ่มทำ</button><button class="btn-s" data-act="k-st" data-st="noshow" data-id="${b.id}">ไม่มา</button>`,
-          inprog: S.lean ? leanPay(b) : `<button class="btn-s pay" data-act="k-pay" data-id="${b.id}">รับเงิน</button>`,
+          booked: `${editBtn(b)}<button class="btn-s go" data-act="k-st" data-st="inprog" data-id="${b.id}">เริ่มทำ</button><button class="btn-s" data-act="k-st" data-st="noshow" data-id="${b.id}">ไม่มา</button>`,
+          inprog: editBtn(b) + (S.lean ? leanPay(b) : `<button class="btn-s pay" data-act="k-pay" data-id="${b.id}">รับเงิน</button>`),
           awaitpay: `<button class="btn-s pay" data-act="k-scan" data-id="${b.id}">สแกนสลิป</button><button class="btn-s" data-act="k-cash" data-id="${b.id}">จ่ายเงินสดแทน</button>`,
         }[b.status] || (b.pay ? `<span class="small muted">${PAY[b.pay.method]} ${baht(b.pay.amount)}</span>` : '');
         return `<div class="q ${b.status} ${b.status === 'done' ? 'past' : ''}">
           <div><div class="t">${fmt(b.start)}</div><div class="small muted">ถึง ${fmt(b.start + b.dur)}</div></div>
           <div><div><b>${esc(b.name)}</b> <span class="src s-${b.src}">${SRC[b.src]}</span></div>
             <div class="small muted">${svcLine(b)} · ${baht(b.price)}${b.pkg ? ' · ใช้รางวัลสะสมแต้ม' : ''}</div>
-            <div class="small"><span class="pill st-${b.status}">${STATUS[b.status]}</span> ${b.staff ? 'ช่าง: <b>' + staffName(b.staff) + '</b>' : ''}
+            <div class="small"><span class="pill st-${b.status}">${STATUS[b.status]}</span>${b.status === 'inprog' && b.src === 'line' && b.price ? '<span class="muted"> · ถ้าโอน ระบบปิดคิวเองเมื่อลูกค้าส่งสลิปใน LINE</span>' : ''}
             ${b.status === 'awaitpay' ? `<span class="muted"> · ${b.src === 'line' ? 'รอลูกค้าส่งสลิปในแชท LINE' : 'ลูกค้าไม่ได้จองทาง LINE ให้สแกนสลิปจาก iPad'}</span>` : ''}</div></div>
           <div class="act">${acts}</div></div>`;
       }).join('')}
@@ -549,16 +553,19 @@ function renderKiosk() {
 }
 const openSheet = html => { $('#sheet').innerHTML = html; $('#modal').hidden = false; };
 const closeSheet = () => { $('#modal').hidden = true; };
-let pick = null;
-function openAssign(id) {
+// customer changed their mind at the chair: the counter edits the services and the price follows
+function openEdit(id, svc, addons) {
   const b = S.bookings.find(x => x.id === id);
-  const on = S.staff.filter(s => s.br === b.br && s.on);
-  pick = null;
-  openSheet(`<h2>จ่ายงาน · ${fmt(b.start)}–${fmt(b.start + b.dur)}</h2>
-    <div class="small muted">${esc(b.name)} · ${svcLine(b)}</div>
-    <div class="chips">${on.map(s => { const busy = busyOverlap(s.id, b); return `<button class="chip" data-act="m-pick" data-id="${s.id}" ${busy ? 'disabled' : ''}>${s.name}${busy ? ' (ติดคิว ' + fmt(busy.start) + ')' : ''}</button>`; }).join('') || '<span class="muted">ยังไม่มีช่างลงชื่อเข้างาน</span>'}</div>
-    <label class="field">PIN 4 หลักของช่าง (mockup: ใส่เลขอะไรก็ได้)<input id="pin" inputmode="numeric" maxlength="4" placeholder="••••"></label>
-    <button class="primary" data-act="m-assign" data-id="${id}" disabled>ยืนยันจ่ายงาน</button>
+  svc = svc || b.svc; addons = addons || b.addons;
+  const price = priceOf(svc, addons, b.pkg && svc === 's1'), dur = durOf(svc, addons);
+  const same = svc === b.svc && addons.length === b.addons.length && addons.every(k => b.addons.includes(k));
+  openSheet(`<h2>แก้รายการ · ${esc(b.name)}</h2>
+    <div class="small muted">เดิม: ${svcLine(b)} · ${baht(b.price)}</div>
+    <div>${Object.entries(SV).map(([k, s]) => `<label class="add"><input type="radio" name="esvc" data-act="e-svc" data-id="${id}" data-k="${k}" ${k === svc ? 'checked' : ''}> ${s.name}<span class="lead"></span><span class="r">${s.price}.-</span></label>`).join('')}</div>
+    <div>${SV[svc].addons.map(k => `<label class="add"><input type="checkbox" data-act="e-add" data-id="${id}" data-k="${k}" ${addons.includes(k) ? 'checked' : ''}> ${AD[k].name}<span class="lead"></span><span class="r">+${AD[k].price}.-</span></label>`).join('')}</div>
+    <div class="sum"><span>ยอดใหม่ · ${dur} นาที${dur > b.dur ? ` <span class="muted">(เกินเวลาที่จอง ${dur - b.dur} นาที)</span>` : ''}</span><b>${baht(price)}</b></div>
+    <p class="small muted" style="margin:0">ระบบบันทึกยอดเดิมและยอดใหม่ไว้ใน log เจ้าของร้านเห็นทุกครั้งที่แก้</p>
+    <button class="primary" data-act="e-ok" data-id="${id}" data-svc="${svc}" data-addons="${addons.join(',')}" ${same ? 'disabled' : ''}>บันทึก · ${baht(price)}</button>
     <button class="ghost" data-act="m-close">ปิด</button>`);
 }
 function openWalkin(svc = 's1', addons = []) {
@@ -569,7 +576,7 @@ function openWalkin(svc = 's1', addons = []) {
     <div>${Object.entries(SV).map(([k, s]) => `<label class="add"><input type="radio" name="wsvc" data-act="w-svc" data-k="${k}" ${k === svc ? 'checked' : ''}> ${s.name}<span class="lead"></span><span class="r">${s.price}.-</span></label>`).join('')}</div>
     <div>${SV[svc].addons.map(k => `<label class="add"><input type="checkbox" data-act="w-add" data-k="${k}" ${addons.includes(k) ? 'checked' : ''}> ${AD[k].name}<span class="lead"></span><span class="r">+${AD[k].price}.-</span></label>`).join('')}</div>
     <div class="sum"><span>${start === null ? 'วันนี้ไม่มีช่วงว่างพอแล้ว' : 'เริ่มได้เร็วสุด <b>' + fmt(start) + '</b> (' + dur + ' นาที)'}</span><b>${baht(priceOf(svc, addons))}</b></div>
-    <button class="primary" data-act="w-ok" data-svc="${svc}" data-addons="${addons.join(',')}" data-start="${start}" ${start === null ? 'disabled' : ''}>สร้างคิว แล้วเลือกช่าง</button>
+    <button class="primary" data-act="w-ok" data-svc="${svc}" data-addons="${addons.join(',')}" data-start="${start}" ${start === null ? 'disabled' : ''}>สร้างคิว Walk-in</button>
     <button class="ghost" data-act="m-close">ปิด</button>`);
 }
 function openPhone() {
@@ -602,7 +609,7 @@ function openPay(id) {
     <div class="sum"><span>${svcLine(b)}</span><b>${baht(b.price)}</b></div>
     <div class="stampnote">📱 อย่าลืม: ให้ลูกค้าสแกน QR สะสมแต้มในบัตรสะสมแต้ม LINE (ครบ 10 แต้ม สระไดร์ฟรี 1 ครั้ง)</div>
     <div class="bigbtns"><button data-act="p-method" data-m="cash" data-id="${id}"><span>💵</span>เงินสด</button><button data-act="p-method" data-m="transfer" data-id="${id}"><span>📲</span>โอน</button></div>
-    <p class="small muted" style="margin:0">เลือก "โอน" แล้วระบบจะรอสลิป ${b.src === 'line' ? 'ลูกค้าส่งสลิปในแชท LINE ของร้านได้เลย ระบบตรวจและปิดคิวให้อัตโนมัติ' : 'ลูกค้ารายนี้ไม่ได้จองทาง LINE พนักงานกด "สแกนสลิป" แล้วส่องสลิปในมือถือลูกค้า'}</p>
+    <p class="small muted" style="margin:0">${b.src === 'line' ? 'ลูกค้าโอนแล้วส่งสลิปในแชท LINE ของร้านได้เลย ไม่ต้องกด "โอน" ระบบตรวจและปิดคิวให้อัตโนมัติ' : 'เลือก "โอน" แล้วระบบจะรอสลิป'} ${b.src === 'line' ? '' : 'ลูกค้ารายนี้ไม่ได้จองทาง LINE พนักงานกด "สแกนสลิป" แล้วส่องสลิปในมือถือลูกค้า'}</p>
     <button class="ghost" data-act="m-close">ปิด</button>`);
 }
 function openScan(id) {
@@ -616,7 +623,8 @@ function openScan(id) {
 }
 function applySlip(b, result, who) {
   if (result === 'ok') {
-    b.pay = { method: 'transfer', amount: b.price, ref: 'TRX' + (50000 + ++S.slipSeq) };
+    b.pay = { method: 'transfer', amount: b.price, ref: 'TRX' + (50000 + ++S.slipSeq), at: stamp() };
+    S.justPaid = b.id;
     b.status = 'done';
     logEv(stamp(), b.br, who, 'ตรวจสลิปผ่าน', `${b.id} ${b.name} ${baht(b.price)} · ref ${b.pay.ref}`);
     logEv(stamp(), b.br, 'ระบบ', 'ปิดคิว', `${b.id} → เสร็จสิ้น`);
@@ -628,14 +636,19 @@ function applySlip(b, result, who) {
 }
 
 /* ---------- owner ---------- */
+// log filters: [label, what the action/detail must match]
+const LOGF = { all: ['ทุกประเภท', /./], money: ['เงิน / สลิป', /เงิน|สลิป|ชำระ|รางวัล/], edit: ['แก้รายการ / ตั้งค่า', /แก้/], cancel: ['ยกเลิก / ไม่มา', /ยกเลิก|ไม่มาตามนัด/], bad: ['ผิดปกติ (แถวแดง)', /./] };
 function renderOwner() {
   const inBr = b => S.oBr === 'all' || b.br === S.oBr;
   const today = S.bookings.filter(b => b.day === 0 && inBr(b));
   const paid = today.filter(b => b.pay);
   const sum = m => paid.filter(b => b.pay.method === m).reduce((a, b) => a + b.pay.amount, 0);
   const addonCount = {}; paid.forEach(b => b.addons.forEach(k => addonCount[k] = (addonCount[k] || 0) + 1));
-  const logs = S.log.filter(l => S.oBr === 'all' || l.br === S.oBr).slice().reverse();
-  const staff = S.staff.filter(s => S.oBr === 'all' || s.br === S.oBr);
+  const q = (S.logQ || '').trim().toLowerCase(), f = S.logF || 'all';
+  const logs = S.log.filter(l => (S.oBr === 'all' || l.br === S.oBr) && (S.logSys || l.who !== 'ระบบ' || l.bad)
+    && (f === 'all' || (f === 'bad' ? l.bad : LOGF[f][1].test(l.act + ' ' + l.detail)))
+    && (!q || [l.at, BR[l.br].name, l.who, l.act, l.detail].join(' ').toLowerCase().includes(q))).slice().reverse();
+  const edits = S.log.filter(l => l.act === 'แก้รายการบริการ' && (S.oBr === 'all' || l.br === S.oBr)).length;
   $('#ownerApp').innerHTML = `
     <div class="card"><h3>สาขาของฉัน <span class="muted small">(ใช้แล้ว 2/2 สาขา · เพิ่มสาขาต้องแจ้งผู้ดูแลระบบ)</span></h3><div class="branches">
       ${Object.entries(BR).map(([k, b]) => `<div class="branch"><b>${b.name}</b><div class="small muted">${b.note} · ${fmt(b.open)}–${fmt(b.close)} · iPad ออนไลน์ 🟢</div></div>`).join('')}</div></div>
@@ -646,8 +659,8 @@ function renderOwner() {
       <div class="card kpi"><div class="small muted">รอตรวจสลิป</div><div class="v">${today.filter(b => b.status === 'awaitpay').length}</div></div>
       <div class="card kpi"><div class="small muted">คิววันนี้ (ไม่มา)</div><div class="v">${today.filter(active).length} <span class="small muted">(${today.filter(b => b.status === 'noshow').length})</span></div></div></div>
     <div class="two">
-      <div class="card"><h3>รายงานรายพนักงาน (รับเงินแล้ว)</h3><div class="tbl"><table><tr><th>ช่าง</th><th>สาขา</th><th class="n">คิว</th><th class="n">ยอด</th></tr>
-        ${staff.map(s => { const m = paid.filter(b => b.staff === s.id); return `<tr><td>${s.name}</td><td class="small">${BR[s.br].name}</td><td class="n">${m.length}</td><td class="n">${baht(m.reduce((a, b) => a + b.pay.amount, 0))}</td></tr>`; }).join('')}</table></div>
+      <div class="card"><h3>สรุปบริการวันนี้</h3>
+        <div class="row"><span>แก้รายการที่หน้าร้าน<br><span class="small muted">ดูยอดเดิม/ยอดใหม่ได้ใน log (เลือก "แก้รายการ")</span></span><b>${edits} ครั้ง</b></div>
         <div class="row"><span>ใช้รางวัลบัตรสะสมแต้ม (สระไดร์ฟรี)</span><b>${paid.filter(b => b.pkg).length} ครั้ง</b></div>
         <h3 style="margin-top:14px">Add-on ที่ขายได้</h3><table>${Object.keys(AD).map(k => `<tr><td>${AD[k].name}</td><td class="n">${addonCount[k] || 0} ครั้ง</td></tr>`).join('')}</table></div>
       <div class="card"><h3>ตั้งค่าการจอง</h3>
@@ -659,7 +672,11 @@ function renderOwner() {
         ${Object.values(SV).map(s => `<tr><td><b>${s.name}</b></td><td class="n">${s.price}.-</td><td class="n">${s.min} นาที</td></tr>`).join('')}
         ${Object.values(AD).map(a => `<tr><td class="muted">+ ${a.name}</td><td class="n">${a.price}.-</td><td class="n">${a.min} นาที</td></tr>`).join('')}</table></div>
     </div>
-    <div class="card"><h3>บันทึกการทำงาน (Log) <span class="muted small">· ทุกการกระทำถูกบันทึกอัตโนมัติ แก้ไขหรือลบไม่ได้</span></h3>
+    <div class="card"><h3>บันทึกการทำงาน (Log) <span class="muted small">· บันทึกอัตโนมัติ แก้ไขหรือลบไม่ได้ · เก็บย้อนหลัง 45 วัน</span></h3>
+      <div class="logbar"><input type="search" data-log="q" placeholder="ค้นหา ชื่อลูกค้า รหัสคิว เวลา…" value="${esc(S.logQ || '')}" aria-label="ค้นหา log">
+        <select data-log="f" aria-label="ประเภท">${Object.entries(LOGF).map(([k, [n]]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+        <label class="small"><input type="checkbox" data-log="sys" ${S.logSys ? 'checked' : ''}> แสดงรายการอัตโนมัติของระบบ</label></div>
+      ${logs.length ? '' : '<p class="small muted">ไม่พบรายการ</p>'}
       <div class="tbl"><table><tr><th>เวลา</th><th>สาขา</th><th>ผู้ทำ</th><th>รายการ</th><th>รายละเอียด</th></tr>
       ${(S.logAll ? logs : logs.slice(0, 12)).map(l => `<tr class="${l.bad ? 'bad' : ''}"><td class="n">${l.at}</td><td class="small">${BR[l.br].name}</td><td class="small">${esc(l.who)}</td><td>${l.act}</td><td class="small">${esc(l.detail)}</td></tr>`).join('')}</table></div>
       ${logs.length > 12 ? `<button class="linkbtn" data-act="o-logall">${S.logAll ? 'แสดงเฉพาะ 12 รายการล่าสุด' : `ดูทั้งหมด ${logs.length} รายการ`}</button>` : ''}</div>`;
@@ -701,19 +718,13 @@ document.addEventListener('click', e => {
   }
   else if (a === 'c-more') c.more = true;
   else if (a === 'c-editphone') c.editPhone = true;
-  else if (a === 'l-go') {
-    const b = find(el.dataset.id), sid = +el.dataset.s; b.staff = sid;
-    logEv(stamp(), b.br, kioskWho(b.br), 'รับงาน', `${b.id} ${b.name} ${fmt(b.start)} → ${staffName(sid)} (แบบลีน ไม่ใช้ PIN)`);
-    setStatus(b, 'inprog', 'ระบบ'); toast(`${staffName(sid)} เริ่มทำ ${esc(b.name)}`);
-  }
   else if (a === 'l-walk') {
-    const start = Math.ceil(NOW / 5) * 5, sid = +el.dataset.s;
-    if (!fits(S.kBr, 0, start, durOf('s1', [])) || busyOverlap(sid, { day: 0, start, dur: durOf('s1', []) })) toast('ตอนนี้คิวเต็ม หรือช่างติดลูกค้า', true);
+    const start = Math.ceil(NOW / 5) * 5;
+    if (!fits(S.kBr, 0, start, durOf('s1', []))) toast('ตอนนี้คิวเต็ม', true);
     else {
-      const b = mk(S.kBr, 0, start, 's1', [], 'inprog', sid, 'Walk-in', 'walk'); S.bookings.push(b);
-      logEv(stamp(), b.br, kioskWho(b.br), 'สร้างคิว Walk-in', `${b.id} ${fmt(b.start)} · ${svcLine(b)} · ${baht(b.price)}`);
-      logEv(stamp(), b.br, kioskWho(b.br), 'รับงาน', `${b.id} Walk-in → ${staffName(sid)} (แบบลีน ไม่ใช้ PIN)`);
-      toast(`${staffName(sid)} เริ่มทำ Walk-in ${b.id}`);
+      const b = mk(S.kBr, 0, start, 's1', [], 'inprog', null, 'Walk-in', 'walk'); S.bookings.push(b);
+      logEv(stamp(), b.br, kioskWho(b.br), 'สร้างคิว Walk-in', `${b.id} ${fmt(b.start)} · ${svcLine(b)} · ${baht(b.price)} · เริ่มทำทันที`);
+      toast(`เริ่มทำ Walk-in ${b.id}`);
     }
   }
   else if (a === 'c-chat') c.screen = 'chat';
@@ -726,7 +737,7 @@ document.addEventListener('click', e => {
   else if (a === 'c-book') {
     if (!slotOk(c.br, c.day, c.time, durOf(c.svc, c.addons))) { toast('ช่วงเวลานี้เพิ่งเต็ม กรุณาเลือกใหม่', true); c.time = null; }
     else {
-      const b = mk(c.br, c.day, c.time, c.svc, [...c.addons], 'unassigned', null, c.name.trim() || 'ลูกค้า LINE', 'line', c.usePkg && c.svc === 's1', c.phone);
+      const b = mk(c.br, c.day, c.time, c.svc, [...c.addons], 'booked', null, c.name.trim() || 'ลูกค้า LINE', 'line', c.usePkg && c.svc === 's1', c.phone);
       S.bookings.push(b); c.mine.push(b); c.last = b; c.screen = 'done';
       c.usePkg = false; c.prev = { br: b.br, svc: b.svc, addons: [...b.addons], phone: c.phone };
       logEv(stamp(), b.br, b.name + ' (LINE)', 'จองคิว', `${b.id} ${dayLabel(b.day)} ${fmt(b.start)} · ${svcLine(b)} · ${baht(b.price)}`);
@@ -746,7 +757,7 @@ document.addEventListener('click', e => {
     c.msgs.push({ from: 'me', html: '🧾 [รูปสลิปโอนเงิน]' });
     applySlip(b, 'ok', b.name + ' (ส่งสลิปใน LINE)');
     c.msgs.push({ from: 'shop', flex: true, html: `<div class="fh">✓ ได้รับชำระเงินแล้ว</div><div class="fb">${b.id} · ${baht(b.price)}<br>ref ${b.pay.ref}<br>ขอบคุณที่ใช้บริการค่ะ 🌿</div>` });
-    toast(`✓ ตรวจสลิปผ่าน · ปิดคิว ${b.id} อัตโนมัติ`);
+    toast(`✓ ตรวจสลิปผ่าน · ปิดคิว ${b.id} อัตโนมัติ · iPad ${BR[b.br].name} ขึ้น "เงินโอนเข้า"`); chime();
   }
   else if (a === 'k-staff') {
     const s = S.staff.find(x => x.id === +el.dataset.id); s.on = !s.on;
@@ -755,34 +766,43 @@ document.addEventListener('click', e => {
   }
   else if (a === 'k-bell') S.unread = 0;
   else if (a === 'k-st') setStatus(find(el.dataset.id), el.dataset.st, kioskWho(S.kBr));
-  else if (a === 'k-assign') { openAssign(el.dataset.id); return; }
+  else if (a === 'k-edit') { openEdit(el.dataset.id); return; }
+  else if (a === 'e-svc') { openEdit(el.dataset.id, el.dataset.k, []); return; }
+  else if (a === 'e-add') { openEdit(el.dataset.id, document.querySelector('[data-act="e-svc"]:checked').dataset.k, [...document.querySelectorAll('[data-act="e-add"]:checked')].map(x => x.dataset.k)); return; }
+  else if (a === 'e-ok') {
+    const b = find(el.dataset.id), before = `${svcLine(b)} ${baht(b.price)}`;
+    b.svc = el.dataset.svc; b.addons = el.dataset.addons ? el.dataset.addons.split(',') : [];
+    b.pkg = b.pkg && b.svc === 's1'; b.dur = durOf(b.svc, b.addons); b.price = priceOf(b.svc, b.addons, b.pkg);
+    logEv(stamp(), b.br, kioskWho(b.br), 'แก้รายการบริการ', `${b.id} ${b.name}: ${before} → ${svcLine(b)} ${baht(b.price)}`);
+    closeSheet(); toast(`แก้รายการแล้ว · ยอดใหม่ ${baht(b.price)}`);
+  }
   else if (a === 'k-walkin') { openWalkin(); return; }
   else if (a === 'k-phone') { S.pd = { name: '', phone: '', svc: 's1', addons: [], day: 0, time: null }; openPhone(); return; }
   else if (a === 'k-pay') { openPay(el.dataset.id); return; }
   else if (a === 'k-scan') { openScan(el.dataset.id); return; }
-  else if (a === 'k-cash') { const b = find(el.dataset.id); b.pay = { method: 'cash', amount: b.price, ref: '' }; logEv(stamp(), b.br, kioskWho(b.br), 'รับเงินสด', `${b.id} ${b.name} ${baht(b.price)} (เปลี่ยนจากโอน)`); setStatus(b, 'done', 'ระบบ'); }
+  else if (a === 'k-cash') { const b = find(el.dataset.id); b.pay = { method: 'cash', amount: b.price, ref: '', at: stamp() }; logEv(stamp(), b.br, kioskWho(b.br), 'รับเงินสด', `${b.id} ${b.name} ${baht(b.price)} (เปลี่ยนจากโอน)`); setStatus(b, 'done', 'ระบบ'); }
   else if (a === 'w-svc') { openWalkin(el.dataset.k, []); return; }
   else if (a === 'w-add') { const cur = [...document.querySelectorAll('[data-act="w-add"]:checked')].map(x => x.dataset.k); openWalkin(document.querySelector('[data-act="w-svc"]:checked').dataset.k, cur); return; }
   else if (a === 'w-ok') {
     const wAdd = el.dataset.addons ? el.dataset.addons.split(',') : [];
     if (!fits(S.kBr, 0, +el.dataset.start, durOf(el.dataset.svc, wAdd))) { toast('ช่วงเวลานี้เพิ่งเต็ม กรุณาเลือกใหม่', true); openWalkin(el.dataset.svc, wAdd); return; }
-    const b = mk(S.kBr, 0, +el.dataset.start, el.dataset.svc, el.dataset.addons ? el.dataset.addons.split(',') : [], 'unassigned', null, 'Walk-in', 'walk');
+    const b = mk(S.kBr, 0, +el.dataset.start, el.dataset.svc, el.dataset.addons ? el.dataset.addons.split(',') : [], 'booked', null, 'Walk-in', 'walk');
     S.bookings.push(b); logEv(stamp(), b.br, kioskWho(b.br), 'สร้างคิว Walk-in', `${b.id} ${fmt(b.start)} · ${svcLine(b)} · ${baht(b.price)}`);
-    renderAll(); openAssign(b.id); return;
+    closeSheet(); toast(`สร้างคิว Walk-in ${fmt(b.start)} แล้ว`);
   }
   else if (a === 'pd-svc') { S.pd.svc = el.dataset.k; S.pd.addons = S.pd.addons.filter(k => SV[S.pd.svc].addons.includes(k)); openPhone(); return; }
   else if (a === 'pd-add') { const k = el.dataset.k; S.pd.addons = el.checked ? [...S.pd.addons, k] : S.pd.addons.filter(x => x !== k); openPhone(); return; }
   else if (a === 'pd-ok') {
     const p = S.pd;
     if (!slotOk(S.kBr, p.day, p.time, durOf(p.svc, p.addons))) { toast('ช่วงเวลานี้เพิ่งเต็ม', true); openPhone(); return; }
-    const b = mk(S.kBr, p.day, p.time, p.svc, [...p.addons], 'unassigned', null, p.name.trim(), 'phone', false, p.phone);
+    const b = mk(S.kBr, p.day, p.time, p.svc, [...p.addons], 'booked', null, p.name.trim(), 'phone', false, p.phone);
     S.bookings.push(b); logEv(stamp(), b.br, kioskWho(b.br), 'เพิ่มคิวจากโทรศัพท์', `${b.id} ${b.name} ${b.phone} · ${dayLabel(b.day)} ${fmt(b.start)} · ${svcLine(b)}`);
     closeSheet(); toast(`บันทึกคิว ${b.id} แล้ว · แจ้งรหัสนี้ให้ลูกค้าทางโทรศัพท์`);
   }
   else if (a === 'p-method') {
     const b = find(el.dataset.id), m = el.dataset.m;
     if (m === 'transfer') { logEv(stamp(), b.br, kioskWho(b.br), 'เลือกชำระแบบโอน', `${b.id} ${b.name} ${baht(b.price)}`); setStatus(b, 'awaitpay', 'ระบบ'); }
-    else { b.pay = { method: m, amount: b.price, ref: '' }; logEv(stamp(), b.br, kioskWho(b.br), m === 'cash' ? 'รับเงินสด' : 'ใช้รางวัลสะสมแต้ม', `${b.id} ${b.name} ${baht(b.price)}`); setStatus(b, 'done', 'ระบบ'); }
+    else { b.pay = { method: m, amount: b.price, ref: '', at: stamp() }; logEv(stamp(), b.br, kioskWho(b.br), m === 'cash' ? 'รับเงินสด' : 'ใช้รางวัลสะสมแต้ม', `${b.id} ${b.name} ${baht(b.price)}`); setStatus(b, 'done', 'ระบบ'); }
     closeSheet();
     if (S.lean && m !== 'package') toast('📱 อย่าลืมให้ลูกค้าสแกน QR สะสมแต้มในบัตร LINE'); // lean pays on the row, so the pay sheet's reminder moves here
   }
@@ -790,21 +810,18 @@ document.addEventListener('click', e => {
     const b = find(el.dataset.id), r = applySlip(b, el.dataset.r, kioskWho(b.br) + ' (สแกนสลิป)');
     if (r === true) { closeSheet(); toast(`✓ ตรวจสลิปผ่าน · ปิดคิว ${b.id}`); } else { toast('✗ สลิปไม่ผ่าน: ' + r, true); renderAll(); return; }
   }
-  else if (a === 'm-pick') { pick = +el.dataset.id; document.querySelectorAll('[data-act="m-pick"]').forEach(x => x.classList.toggle('on', x === el)); checkAssign(); return; }
-  else if (a === 'm-assign') {
-    const b = find(el.dataset.id); b.staff = pick;
-    logEv(stamp(), b.br, staffName(pick) + ' (PIN)', 'รับงาน', `${b.id} ${b.name} ${fmt(b.start)}`); setStatus(b, 'booked', 'ระบบ');
-    closeSheet(); toast(`จ่ายงานให้ ${staffName(pick)} แล้ว`);
-  }
   else if (a === 'm-close') { closeSheet(); return; }
   else if (a === 'o-br') S.oBr = el.dataset.k;
   else if (a === 'o-logall') S.logAll = !S.logAll;
+  if (a !== 'c-slip') S.justPaid = null;
   renderAll();
 });
-function checkAssign() { const btn = document.querySelector('[data-act="m-assign"]'); if (btn) btn.disabled = !(pick && /^\d{4}$/.test($('#pin').value)); }
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'pin') return checkAssign();
+  if (t.dataset.log === 'q') { // re-render the log only, keeping the cursor in the search box
+    S.logQ = t.value; renderOwner();
+    const n = document.querySelector('[data-log="q"]'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); return;
+  }
   if (t.dataset.pd) {
     S.pd[t.dataset.pd] = t.value;
     const btn = document.querySelector('[data-act="pd-ok"]'); if (btn) btn.disabled = !(S.pd.name.trim() && phoneValid(S.pd.phone) && S.pd.time !== null);
@@ -816,6 +833,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.pdsel) { S.pd[t.dataset.pdsel] = +t.value; openPhone(); return; }
+  if (t.dataset.log) { if (t.dataset.log === 'f') S.logF = t.value; else if (t.dataset.log === 'sys') S.logSys = t.checked; else return; renderOwner(); return; }
   const k = t.dataset.set; if (!k || k === 'name' || k === 'phone') return;
   if (k === 'usePkg') S.c.usePkg = t.checked;
   else if (k === 'kBr') { S.kBr = t.value; S.unread = 0; }
@@ -852,6 +870,7 @@ setMode(new URLSearchParams(location.search).has('lean'));
 const D = { on: false, paused: false, skip: false, i: 0 };
 const lastFlex = () => [...document.querySelectorAll('#custApp .bub.flex')].pop();
 const myId = () => S.c.last && S.c.last.id;
+const myRowQ = sel => () => document.querySelector(`${sel}[data-id="${S.c.last && S.c.last.id}"]`)?.closest('.q');
 const DEMO_FULL = [
   { v: 'cust', t: '.phone', z: 1, title: 'ลูกค้าเข้า LINE ของร้านเหมือนเดิม', text: 'ไม่ต้องโหลดแอปใหม่ ไม่ต้องสมัครสมาชิก ลูกค้าเห็นปุ่ม "จองคิว" บน Rich menu ทันที' },
   { v: 'cust', t: '[data-act="c-open"]', z: 1.25, click: 1, title: 'กด "จองคิว"', text: 'หน้าจองเปิดในแอป LINE เลย ระบบรู้ชื่อลูกค้าจาก LINE ให้อัตโนมัติ' },
@@ -866,24 +885,25 @@ const DEMO_FULL = [
   { v: 'cust', t: '[data-act="c-chat"]', z: 1.3, click: 1, title: 'กลับไปที่แชท', text: '' },
   { v: 'cust', t: lastFlex, z: 1.35, title: 'ข้อความยืนยันเข้าแชทเดิม', text: 'ส่งแบบตอบกลับ จึงไม่กินโควต้าข้อความของ LINE OA แบบฟรี' },
   { v: 'kiosk', t: '.bell', z: 1.5, title: 'iPad หน้าร้านเด้งเตือนทันที', text: 'พนักงานไม่ต้องหยุดสระผมมาตอบแชท และไม่ต้องลง Google Calendar เองอีก' },
-  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-assign"][data-id="${myId()}"]`)?.closest('.q'), z: 1.25, title: 'คิวใหม่อยู่ในตารางของสาขาแล้ว', text: 'สถานะ "รอระบุช่าง"' },
-  { v: 'kiosk', t: '.k-side .card', z: 1.35, title: 'เช้า: ช่างลงชื่อเข้างาน', text: 'ระบบรับคิวซ้อนกันได้ไม่เกินจำนวนช่างที่มาจริง ถ้าช่างไม่พอจะขึ้นเตือนและปิดรับจองช่วงนั้นให้เอง' },
-  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-assign"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'กด "จ่ายงาน"', text: '' },
-  { v: null, t: '[data-act="m-pick"][data-id="2"]', click: 1, title: 'เลือกช่างที่รับงาน', text: 'ช่างที่ติดคิวช่วงเวลาเดียวกันจะเลือกไม่ได้ ระบบกันจ่ายงานซ้อน' },
-  { v: null, t: '#pin', type: '1234', title: 'ช่างยืนยันด้วย PIN 4 หลัก', text: 'บันทึกว่าใครทำคิวไหน ใช้คิดค่าตอบแทนได้แม่นยำ' },
-  { v: null, t: '[data-act="m-assign"]', click: 1, title: 'ยืนยัน', text: '' },
-  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-st"][data-st="inprog"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'ลูกค้ามาถึง กด "เริ่มทำ"', text: '' },
+  { v: 'kiosk', t: myRowQ('[data-act="k-st"][data-st="inprog"]'), z: 1.25, title: 'คิวใหม่อยู่ในตารางของสาขาแล้ว', text: 'ไม่ต้องเลือกช่างให้ลูกค้า ใครว่างก็รับคิวได้เลย' },
+  { v: 'kiosk', t: '.k-side .card', z: 1.35, title: 'เช้า: ลงชื่อคนที่มาทำงาน', text: 'ระบบรับคิวซ้อนกันได้ไม่เกินจำนวนคนที่มาจริง ถ้าคนไม่พอจะขึ้นเตือนและปิดรับจองช่วงนั้นให้เอง' },
+  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-st"][data-st="inprog"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'ลูกค้ามาถึง กด "เริ่มทำ"', text: 'แตะเดียว ไม่ต้องเปิดหน้าต่าง ไม่ต้องใส่ PIN' },
+  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-edit"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'ลูกค้าเปลี่ยนใจ กด "แก้รายการ"', text: 'เช่น จองทรีตเมนต์ไว้ แต่ขอเปลี่ยนเป็นนวดศีรษะ' },
+  { v: null, t: '[data-act="e-add"][data-k="treat"]', click: 1, title: 'เอาทรีตเมนต์ออก', text: '' },
+  { v: null, t: '[data-act="e-add"][data-k="massage"]', click: 1, title: 'เพิ่มนวดศีรษะ', text: 'ยอดเงินคิดใหม่ให้ทันที' },
+  { v: null, t: '[data-act="e-ok"]', click: 1, title: 'บันทึก', text: 'ยอดเดิมกับยอดใหม่ถูกบันทึกใน log เจ้าของร้านเห็นทุกครั้ง ยอดที่เก็บจึงตรงกับงานที่ทำจริง' },
   { v: 'kiosk', t: () => document.querySelector(`[data-act="k-pay"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'ทำเสร็จ กด "รับเงิน"', text: 'หน้าจอเตือนพนักงานทุกครั้งให้ลูกค้าสแกน QR สะสมแต้มในบัตร LINE ตามเดิม' },
-  { v: null, t: '[data-act="p-method"][data-m="transfer"]', click: 1, title: 'ลูกค้าเลือกโอนเงิน', text: 'คิวเปลี่ยนเป็น "รอตรวจสลิป"' },
-  { v: 'cust', t: () => document.querySelector(`[data-act="c-slip"][data-id="${myId()}"]`), z: 1.35, click: 1, title: 'ลูกค้าส่งสลิปในแชท LINE', text: 'ระบบตรวจกับธนาคาร (ยอดเงิน บัญชีร้าน สลิปซ้ำ) แล้วปิดคิวให้อัตโนมัติ' },
+  { v: null, t: '[data-act="m-close"]', click: 1, title: 'ลูกค้าบอกว่าจะโอน', text: 'ไม่ต้องกดอะไรเพิ่ม ปิดหน้าต่างแล้วไปสระคนถัดไปได้เลย' },
+  { v: 'cust', t: () => document.querySelector(`[data-act="c-slip"][data-id="${myId()}"]`), z: 1.35, click: 1, title: 'ลูกค้าส่งสลิปในแชท LINE เหมือนที่ทำอยู่', text: 'ระบบตรวจกับธนาคาร (ยอดเงิน บัญชีร้าน สลิปซ้ำ) แล้วปิดคิวให้อัตโนมัติ' },
+  { v: 'kiosk', t: '#paidBox', z: 1.4, title: 'iPad ขึ้น "เงินโอนเข้า" พร้อมเสียงติ๊งเบา ๆ', text: 'ไม่มีเสียงพูดยอดเงิน หน้าร้านเหลือบมองตอนว่างก็พอ ถ้าสลิปผิดจะขึ้นแถวแดงให้เจ้าของร้านเห็น' },
   { v: 'cust', t: lastFlex, z: 1.35, title: 'ลูกค้าได้รับยืนยันการชำระเงิน', text: 'พนักงานไม่ต้องเปิดดูสลิป และไม่ต้องพิมพ์บอกเจ้าของร้านอีก' },
-  { v: 'owner', t: '.kpis', z: 1.1, title: 'เจ้าของร้านเห็นยอดทันที', text: 'แยกเงินสด/โอน แยกสาขา และแยกรายช่าง' },
-  { v: 'owner', t: () => [...document.querySelectorAll('#ownerApp > .card')].pop(), z: 1, title: 'ทุกการกระทำถูกบันทึกไว้', text: 'ใครทำอะไร เมื่อไร แก้ไขหรือลบไม่ได้ ตรวจสอบย้อนหลังได้ทุกเมื่อ' },
+  { v: 'owner', t: '.kpis', z: 1.1, title: 'เจ้าของร้านเห็นยอดทันที', text: 'แยกเงินสด/โอน และแยกสาขา' },
+  { v: 'owner', t: () => [...document.querySelectorAll('#ownerApp > .card')].pop(), z: 1, title: 'ทุกการกระทำถูกบันทึกไว้', text: 'แก้ไขหรือลบไม่ได้ เก็บย้อนหลัง 45 วัน ค้นหาชื่อลูกค้าหรือรหัสคิว และกรองดูเฉพาะเรื่องเงิน การแก้รายการ หรือแถวผิดปกติได้' },
 ];
 // lean storyboard: same flow, fewer taps (returning customer, stylist name = assign + start, pay on the row)
 const myRow = sel => () => document.querySelector(`${sel}[data-id="${myId()}"]`);
 const DEMO_LEAN = [
-  { v: 'cust', t: '.phone', z: 1, title: 'แบบลีน: กดน้อยที่สุด', text: 'ลูกค้าเก่าจองได้ใน 3 แตะ ช่างกดแค่ชื่อตัวเองกับปุ่มรับเงิน' },
+  { v: 'cust', t: '.phone', z: 1, title: 'แบบลีน: กดน้อยที่สุด', text: 'ลูกค้าเก่าจองได้ใน 3 แตะ หน้าร้านแตะแค่ "เริ่มทำ" กับ "เงินสด" ถ้าโอน ระบบปิดคิวเอง' },
   { v: 'cust', t: '[data-act="c-open"]', z: 1.25, click: 1, title: 'แตะ 1: "จองคิว"', text: 'เปิดหน้าจองในแอป LINE เลย ไม่ต้องโหลดแอปใหม่' },
   { v: 'cust', t: '.prev', z: 1.35, title: 'ระบบจำการจองครั้งก่อนไว้ให้', text: 'สาขา บริการ และเบอร์โทรเติมไว้แล้ว อยากเปลี่ยนกดลิงก์นี้ ลูกค้าใหม่กรอกเบอร์แค่ครั้งแรก' },
   { v: 'cust', t: '.slot[data-t="1020"]', z: 1.4, click: 1, title: 'แตะ 2: เลือกเวลา 17:00', text: 'ช่องที่ขีดฆ่าคือคิวเต็มตามจำนวนช่างที่มาทำงาน' },
@@ -891,14 +911,14 @@ const DEMO_LEAN = [
   { v: 'cust', t: '.ticket', z: 1.3, title: 'ได้รหัสจองทันที', text: 'ยกเลิกหรือเลื่อนเองได้ก่อนนัด 2 ชม.' },
   { v: 'cust', t: '[data-act="c-chat"]', z: 1.3, click: 1, title: 'กลับไปที่แชท', text: '' },
   { v: 'cust', t: lastFlex, z: 1.35, title: 'ข้อความยืนยันเข้าแชทเดิม', text: 'ส่งแบบตอบกลับ จึงไม่กินโควตาข้อความฟรีของ LINE OA' },
-  { v: 'kiosk', t: () => myRow('[data-act="l-go"]')()?.closest('.q'), z: 1.25, title: 'คิวใหม่เด้งขึ้นที่ iPad หน้าร้าน', text: 'ไม่ต้องลงคิวใน Google Calendar เอง' },
-  { v: 'kiosk', t: () => document.querySelector(`[data-act="l-go"][data-id="${myId()}"][data-s="2"]`), z: 1.35, click: 1, title: 'ลูกค้ามาถึง ช่างแตะชื่อตัวเอง', text: 'แตะเดียว = รับงานและเริ่มทำ ไม่ต้องเปิดหน้าต่าง ไม่ต้องใส่ PIN ระบบบันทึกเวลาและชื่อช่างให้' },
-  { v: 'kiosk', t: () => document.querySelector(`[data-act="p-method"][data-m="transfer"][data-id="${myId()}"]`), z: 1.35, click: 1, title: 'ทำเสร็จ แตะ "โอน" บนแถวเดียวกัน', text: 'ถ้าจ่ายเงินสด แตะ "เงินสด" ปิดคิวทันที' },
-  { v: 'cust', t: myRow('[data-act="c-slip"]'), z: 1.35, click: 1, title: 'ลูกค้าส่งสลิปในแชท', text: 'ระบบตรวจสลิปกับธนาคารแล้วปิดคิวให้เอง' },
-  { v: 'cust', t: lastFlex, z: 1.35, title: 'ลูกค้าได้รับยืนยันการชำระเงิน', text: 'พนักงานไม่ต้องเปิดดูสลิป' },
-  { v: 'kiosk', t: '#walkBox', z: 1.35, title: 'Walk-in: แตะชื่อช่างที่ว่าง', text: 'ได้คิวและเริ่มทำในแตะเดียว ถ้าช่างไม่ว่างหรือคิวเต็ม ระบบไม่ให้แตะ กันรับลูกค้าเกินกำลัง' },
-  { v: 'owner', t: '.kpis', z: 1.1, title: 'เจ้าของร้านเห็นยอดทันที', text: 'แยกเงินสด/โอน แยกสาขา และแยกรายช่าง' },
-  { v: 'owner', t: () => [...document.querySelectorAll('#ownerApp > .card')].pop(), z: 1, title: 'ทุกการแตะถูกบันทึกไว้', text: 'แม้ไม่มี PIN ก็รู้ว่า iPad เครื่องไหน แตะชื่อช่างคนไหน เวลาไหน' },
+  { v: 'kiosk', t: myRowQ('[data-act="k-st"][data-st="inprog"]'), z: 1.25, title: 'คิวใหม่เด้งขึ้นที่ iPad หน้าร้าน', text: 'ไม่ต้องลงคิวใน Google Calendar เอง และไม่ต้องเลือกช่าง' },
+  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-st"][data-st="inprog"][data-id="${myId()}"]`), z: 1.35, click: 1, title: 'ลูกค้ามาถึง แตะ "เริ่มทำ"', text: 'แตะเดียว ไม่ต้องเปิดหน้าต่าง ไม่ต้องใส่ PIN' },
+  { v: 'kiosk', t: myRowQ('[data-act="p-method"][data-m="cash"]'), z: 1.35, title: 'ทำเสร็จ: เงินสดแตะปุ่มเดียว', text: 'ถ้าลูกค้าโอน หน้าร้านไม่ต้องแตะอะไร ไปสระคนถัดไปได้เลย' },
+  { v: 'cust', t: myRow('[data-act="c-slip"]'), z: 1.35, click: 1, title: 'ลูกค้าส่งสลิปในแชทเหมือนเดิม', text: 'ระบบตรวจสลิปกับธนาคารแล้วปิดคิวให้เอง' },
+  { v: 'kiosk', t: '#paidBox', z: 1.4, title: 'iPad ขึ้น "เงินโอนเข้า" + เสียงติ๊งเบา ๆ', text: 'ไม่มีเสียงพูดยอดเงิน หน้าร้านไม่ต้องเปิดดูสลิป' },
+  { v: 'kiosk', t: '#walkBox', z: 1.35, title: 'Walk-in: แตะปุ่มเดียว', text: 'ได้คิวและเริ่มทำทันที ถ้าคิวเต็ม ปุ่มจะไม่ขึ้น กันรับลูกค้าเกินกำลัง' },
+  { v: 'owner', t: '.kpis', z: 1.1, title: 'เจ้าของร้านเห็นยอดทันที', text: 'แยกเงินสด/โอน และแยกสาขา' },
+  { v: 'owner', t: () => [...document.querySelectorAll('#ownerApp > .card')].pop(), z: 1, title: 'ทุกการแตะถูกบันทึกไว้', text: 'รู้ว่า iPad สาขาไหนกดอะไร เวลาไหน เก็บ 45 วัน ค้นหาและกรองได้' },
 ];
 let DEMO = DEMO_FULL; // picked when the demo starts
 const hold = ms => new Promise(r => setTimeout(r, ms)); // not skippable: "next" only shortens reading time

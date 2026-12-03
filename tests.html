@@ -54,14 +54,9 @@ function kit(w) {
     click('[data-act="c-book"]');
     return E('S.bookings.length') > before ? E('S.c.last') : null;
   };
-  const assign = (id, staffId, pin = '1234') => {
-    click(`[data-act="k-assign"][data-id="${id}"]`);
-    click(`[data-act="m-pick"][data-id="${staffId}"]`);
-    type('#pin', pin);
-    click('[data-act="m-assign"]');
-  };
+  const start = id => click(`[data-act="k-st"][data-st="inprog"][data-id="${id}"]`);
   const lastLog = () => E('S.log[S.log.length - 1]');
-  return { w, E, q, click, type, change, book, assign, lastLog };
+  return { w, E, q, click, type, change, book, start, lastLog };
 }
 
 /* ---- log times ---- */
@@ -142,7 +137,7 @@ test('หน้าจองปิดเวลาที่ผ่านไปแ�
   ok(q('.slot[data-t="780"]').disabled, 'ปุ่ม 13:00 ต้องกดไม่ได้');
 });
 test('เวลาพักระหว่างคิว (Buffer) กันช่วงหลังคิวไว้', ({ E, change }) => {
-  E("S.bookings.push(mk('s62',2,600,'s1',[],'unassigned',null,'A'), mk('s62',2,600,'s1',[],'unassigned',null,'B'))");
+  E("S.bookings.push(mk('s62',2,600,'s1',[],'booked',null,'A'), mk('s62',2,600,'s1',[],'booked',null,'B'))");
   eq(E("fits('s62',2,640,40)"), true, 'ไม่มี buffer: 10:40 ต้องได้');
   change('[data-set="buffer"]', 10);
   eq(E("fits('s62',2,640,40)"), false, 'buffer 10: 10:40 ต้องไม่ได้');
@@ -156,7 +151,7 @@ test('Walk-in: ระบบเสนอเวลาเริ่มเร็ว�
 });
 test('Walk-in: ถ้าเวลาเต็มระหว่างเปิดหน้าต่าง ต้องไม่สร้างคิวซ้อน', ({ E, click }) => {
   click('[data-act="k-walkin"]');
-  E("S.bookings.push(mk('s62',0,880,'s1',[],'unassigned',null,'X'), mk('s62',0,880,'s1',[],'unassigned',null,'Y'))");
+  E("S.bookings.push(mk('s62',0,880,'s1',[],'booked',null,'X'), mk('s62',0,880,'s1',[],'booked',null,'Y'))");
   const n = E('S.bookings.length');
   click('[data-act="w-ok"]');
   eq(E('S.bookings.length'), n, 'ต้องไม่เพิ่มคิว');
@@ -190,9 +185,9 @@ test('ราคาและเวลาในคิวถูกล็อกต�
 });
 
 /* ---- customer booking ---- */
-test('ลูกค้าจองผ่าน LINE: ได้คิว "รอระบุช่าง", ข้อความยืนยันเข้าแชท, iPad มีกระดิ่ง, มี log', ({ E, book, lastLog }) => {
+test('ลูกค้าจองผ่าน LINE: ได้คิว "รอรับบริการ" (ไม่ต้องเลือกช่าง), ข้อความยืนยันเข้าแชท, iPad มีกระดิ่ง, มี log', ({ E, book, lastLog }) => {
   const b = book({ time: 1020, addons: ['treat'] });
-  eq([b.status, b.src, b.price, b.dur, b.br], ['unassigned', 'line', 200, 40, 's62'], 'ข้อมูลคิว');
+  eq([b.status, b.src, b.price, b.dur, b.br], ['booked', 'line', 200, 40, 's62'], 'ข้อมูลคิว');
   ok(E("S.c.msgs.some(m => m.html.includes('ยืนยันการจอง " + b.id + "'))"), 'ต้องมีข้อความยืนยันในแชท');
   eq(E('S.unread'), 1, 'กระดิ่ง iPad');
   eq(lastLog().act, 'จองคิว', 'log ล่าสุด');
@@ -209,7 +204,7 @@ test('คิวเต็มระหว่างลูกค้ากำลั�
   E("S.c.screen='book'; renderAll()");
   click('.slot[data-t="1020"]');
   type('[data-set="phone"]', '0812345678');
-  E("S.bookings.push(mk('s62',0,1020,'s1',[],'unassigned',null,'X'), mk('s62',0,1020,'s1',[],'unassigned',null,'Y'))");
+  E("S.bookings.push(mk('s62',0,1020,'s1',[],'booked',null,'X'), mk('s62',0,1020,'s1',[],'booked',null,'Y'))");
   const n = E('S.bookings.length');
   click('[data-act="c-book"]');
   eq(E('S.bookings.length'), n, 'ต้องไม่มีคิวเพิ่ม');
@@ -237,22 +232,27 @@ test('ยกเลิกเองได้เฉพาะก่อนนัด �
 });
 
 /* ---- kiosk ---- */
-test('จ่ายงาน: ช่างที่ติดคิวช่วงเวลาซ้อนกันเลือกไม่ได้', ({ E, click, q }) => {
-  const id = E("S.bookings.find(b => b.br==='s62' && b.day===0 && b.start===840 && b.status==='unassigned').id");
-  click(`[data-act="k-assign"][data-id="${id}"]`);
-  ok(q('[data-act="m-pick"][data-id="1"]').disabled, 'เมย์ติดคิว 14:00 ต้องเลือกไม่ได้');
-  ok(!q('[data-act="m-pick"][data-id="2"]').disabled, 'ฝนว่าง ต้องเลือกได้');
+test('ร้านไม่เลือกช่างรายคิว: ไม่มีปุ่มจ่ายงาน/PIN, ลูกค้ามาถึงกด "เริ่มทำ" ได้เลย', ({ E, click, q }) => {
+  ok(!q('#kioskApp').querySelector('[data-act="k-assign"], [data-act="l-go"], #pin'), 'ต้องไม่มีขั้นเลือกช่าง');
+  const id = E("S.bookings.find(b => b.name==='คุณออม').id");
+  click(`[data-act="k-st"][data-st="inprog"][data-id="${id}"]`);
+  eq(E(`find('${id}').status`), 'inprog', 'เริ่มทำ');
 });
-test('จ่ายงานต้องใส่ PIN 4 หลัก และบันทึกชื่อช่างใน log', ({ E, click, type, q }) => {
-  const id = E("S.bookings.find(b => b.br==='s62' && b.day===0 && b.start===840 && b.status==='unassigned').id");
-  click(`[data-act="k-assign"][data-id="${id}"]`);
-  click('[data-act="m-pick"][data-id="2"]');
-  type('#pin', '12');
-  ok(q('[data-act="m-assign"]').disabled, 'PIN 2 หลักต้องกดยืนยันไม่ได้');
-  type('#pin', '1234');
-  click('[data-act="m-assign"]');
-  eq([E(`find('${id}').status`), E(`find('${id}').staff`)], ['booked', 2], 'สถานะ/ช่าง');
-  ok(E("S.log.some(l => l.act==='รับงาน' && l.who==='ฝน (PIN)')"), 'log ต้องมีชื่อช่าง');
+test('แก้รายการที่หน้าร้าน: ยอดและเวลาคิดใหม่, log เก็บยอดเดิม/ใหม่, ใช้ได้ทั้งก่อนเริ่มและระหว่างทำ', ({ E, click, q }) => {
+  const id = E("S.bookings.find(b => b.name==='คุณออม').id"); // สระไดร์ + ทรีตเมนต์ 200.-
+  click(`[data-act="k-edit"][data-id="${id}"]`);
+  ok(q('[data-act="e-ok"]').disabled, 'ยังไม่แก้ ต้องกดบันทึกไม่ได้');
+  click('[data-act="e-add"][data-k="treat"]'); click('[data-act="e-add"][data-k="massage"]');
+  click('[data-act="e-ok"]');
+  const b = E(`find('${id}')`);
+  eq([b.addons, b.price, b.dur], [['massage'], 170, 45], 'รายการ/ยอด/เวลาใหม่');
+  const l = E('S.log[S.log.length-1]');
+  eq(l.act, 'แก้รายการบริการ', 'log');
+  ok(l.detail.includes('200.-') && l.detail.includes('170.-'), 'log ต้องมียอดเดิมและยอดใหม่');
+  const j = E("S.bookings.find(b => b.name==='คุณจูน').id"); // กำลังทำ
+  click(`[data-act="k-edit"][data-id="${j}"]`); click('[data-act="e-svc"][data-k="s2"]'); click('[data-act="e-ok"]');
+  click(`[data-act="k-pay"][data-id="${j}"]`); click('[data-act="p-method"][data-m="cash"]');
+  eq(E(`find('${j}').pay.amount`), 300, 'เก็บเงินตามยอดที่แก้แล้ว');
 });
 test('คิวจากโทรศัพท์: ใช้ช่วงเวลาว่างชุดเดียวกัน และต้องมีเบอร์', ({ E, click, type, q }) => {
   click('[data-act="k-phone"]');
@@ -264,7 +264,7 @@ test('คิวจากโทรศัพท์: ใช้ช่วงเวล
   type('[data-pd="phone"]', '0899999999');
   click('[data-act="pd-ok"]');
   const b = E('S.bookings[S.bookings.length-1]');
-  eq([b.src, b.name, b.status], ['phone', 'คุณทดสอบ', 'unassigned'], 'คิวโทร');
+  eq([b.src, b.name, b.status], ['phone', 'คุณทดสอบ', 'booked'], 'คิวโทร');
 });
 
 /* ---- payment ---- */
@@ -277,19 +277,16 @@ test('รับเงินสด → ปิดคิว "เสร็จสิ�
   eq([b.status, b.pay.method, b.pay.amount], ['done', 'cash', b.price], 'สถานะ/วิธีจ่าย/ยอด');
   ok(E("S.log.some(l => l.act==='รับเงินสด' && l.detail.includes('" + id + "'))"), 'log รับเงินสด');
 });
-test('โอน + ลูกค้าส่งสลิปใน LINE → ตรวจผ่าน ปิดคิวอัตโนมัติ', ({ E, book, assign, click }) => {
+test('โอน: ลูกค้า LINE ส่งสลิปในแชทได้เลยโดยหน้าร้านไม่ต้องกด → ปิดคิวเอง, iPad ขึ้น "เงินโอนเข้า"', ({ E, book, start, click, q }) => {
   const b = book({ time: 1020 });
-  assign(b.id, 2);
-  click(`[data-act="k-st"][data-st="inprog"][data-id="${b.id}"]`);
-  click(`[data-act="k-pay"][data-id="${b.id}"]`);
-  click('[data-act="p-method"][data-m="transfer"]');
-  eq(E(`find('${b.id}').status`), 'awaitpay', 'ต้องรอสลิป');
+  start(b.id);
   E("S.c.screen='chat'; renderAll()");
   click(`[data-act="c-slip"][data-id="${b.id}"]`);
   const a = E(`find('${b.id}')`);
   eq([a.status, a.pay.method, a.pay.amount], ['done', 'transfer', 150], 'หลังตรวจสลิป');
   ok(a.pay.ref, 'ต้องมีเลขอ้างอิงสลิป');
   ok(E("S.c.msgs.some(m => m.html.includes('ได้รับชำระเงินแล้ว'))"), 'ต้องตอบกลับลูกค้าในแชท');
+  ok(q('#paidBox').textContent.includes('150.-') && q('#paidBox .fresh'), 'iPad ต้องขึ้นยอดโอนเข้าแถวบนสุด');
 });
 test('สลิปใช้ซ้ำ / ยอดไม่ตรง → ไม่ปิดคิว, ไม่บันทึกยอด, log แดง', ({ E, click }) => {
   E("S.kBr='fi'; renderAll()");
@@ -310,10 +307,9 @@ test('รอสลิปแล้วลูกค้าเปลี่ยนใ�
   click(`[data-act="k-cash"][data-id="${id}"]`);
   eq([E(`find('${id}').status`), E(`find('${id}').pay.method`)], ['done', 'cash'], 'สถานะ/วิธีจ่าย');
 });
-test('ใช้รางวัลสะสมแต้มและไม่มี add-on → ไม่มียอด, ปิดคิวเป็น "รางวัลสะสมแต้ม"', ({ E, book, assign, click, q }) => {
+test('ใช้รางวัลสะสมแต้มและไม่มี add-on → ไม่มียอด, ปิดคิวเป็น "รางวัลสะสมแต้ม"', ({ E, book, start, click, q }) => {
   const b = book({ time: 1020, pkg: true });
-  assign(b.id, 2);
-  click(`[data-act="k-st"][data-st="inprog"][data-id="${b.id}"]`);
+  start(b.id);
   click(`[data-act="k-pay"][data-id="${b.id}"]`);
   ok(!q('#sheet').querySelector('[data-m="cash"]'), 'ต้องไม่ถามเงินสด/โอน');
   click('[data-act="p-method"][data-m="package"]');
@@ -321,7 +317,7 @@ test('ใช้รางวัลสะสมแต้มและไม่ม�
 });
 
 /* ---- reports & log ---- */
-test('รายงาน: ยอดรับเงิน = เฉพาะคิวที่จ่ายแล้ว, เงินสด + โอน = ยอดรวม, รวมรายช่างตรงกัน', ({ E, q }) => {
+test('รายงาน: ยอดรับเงิน = เฉพาะคิวที่จ่ายแล้ว, เงินสด + โอน = ยอดรวม', ({ E, q }) => {
   const paid = E("S.bookings.filter(b => b.day===0 && b.pay)");
   const cash = paid.filter(b => b.pay.method === 'cash').reduce((a, b) => a + b.pay.amount, 0);
   const tr = paid.filter(b => b.pay.method === 'transfer').reduce((a, b) => a + b.pay.amount, 0);
@@ -329,19 +325,16 @@ test('รายงาน: ยอดรับเงิน = เฉพาะคิ
   eq(kp[0], E(`baht(${cash + tr})`), 'การ์ดรับเงินแล้ว');
   eq(kp[1], E(`baht(${cash}) + ' / ' + baht(${tr})`), 'การ์ดเงินสด/โอน');
   ok(E("S.bookings.some(b => b.day===0 && !b.pay && b.status==='awaitpay')"), 'ต้องมีคิวรอสลิปที่ยังไม่นับเป็นรายได้');
-  const perStaff = E("S.staff.reduce((a,s) => a + S.bookings.filter(b => b.day===0 && b.pay && b.staff===s.id).reduce((x,b)=>x+b.pay.amount,0), 0)");
-  eq(perStaff, cash + tr, 'ยอดรวมรายช่าง');
 });
 test('รายงานกรองตามสาขาได้', ({ E, click, q }) => {
   click('[data-act="o-br"][data-k="fi"]');
   const fi = E("S.bookings.filter(b => b.br==='fi' && b.day===0 && b.pay).reduce((a,b)=>a+b.pay.amount,0)");
   eq(q('#ownerApp .kpi .v').textContent, E(`baht(${fi})`), 'ยอดแฟชั่นไอซ์แลนด์');
 });
-test('Log บันทึกทุกการกระทำ (จอง, เช็กชื่อ, จ่ายงาน, เปลี่ยนสถานะ, รับเงิน, ตั้งค่า, ยกเลิก)', ({ E, book, assign, click, change }) => {
+test('Log บันทึกทุกการกระทำ (จอง, เช็กชื่อ, เปลี่ยนสถานะ, รับเงิน, ตั้งค่า, ยกเลิก)', ({ E, book, start, click, change }) => {
   const b = book({ time: 1020 });
   click('[data-act="k-staff"][data-id="3"]');
-  assign(b.id, 3);
-  click(`[data-act="k-st"][data-st="inprog"][data-id="${b.id}"]`);
+  start(b.id);
   click(`[data-act="k-pay"][data-id="${b.id}"]`);
   click('[data-act="p-method"][data-m="cash"]');
   change('[data-set="buffer"]', 5);
@@ -349,9 +342,23 @@ test('Log บันทึกทุกการกระทำ (จอง, เช
   E("S.c.screen='myq'; renderAll()");
   click(`[data-act="c-cancel"][data-id="${c2.id}"]`);
   const a = E('S.log.map(l => l.act)');
-  for (const want of ['จองคิว', 'ลงชื่อเข้างาน', 'รับงาน', 'เปลี่ยนสถานะ', 'รับเงินสด', 'แก้ตั้งค่า', 'ยกเลิกคิว'])
+  for (const want of ['จองคิว', 'ลงชื่อเข้างาน', 'เปลี่ยนสถานะ', 'รับเงินสด', 'แก้ตั้งค่า', 'ยกเลิกคิว'])
     ok(a.includes(want), 'log ต้องมี "' + want + '"');
   ok(E('S.log.every(l => l.at && l.who && l.act && l.br)'), 'ทุกแถวต้องมีเวลา/ผู้ทำ/รายการ/สาขา');
+});
+test('Log: ค้นหาด้วยรหัสคิว/ชื่อ, กรองประเภท, ซ่อนรายการอัตโนมัติของระบบเป็นค่าเริ่มต้น', ({ E, click, type, change, q }) => {
+  click('[data-v="owner"]'); click('[data-act="o-logall"]');
+  const rows = () => q('#ownerApp').querySelectorAll('.logbar ~ .tbl tr').length - 1;
+  const all = rows();
+  ok(E("S.log.some(l => l.who==='ระบบ')") && ![...q('#ownerApp').querySelectorAll('.logbar ~ .tbl td')].some(td => td.textContent === 'ระบบ'), 'ค่าเริ่มต้นต้องซ่อนแถวของระบบ');
+  type('[data-log="q"]', 'คุณปิ่น');
+  ok(rows() > 0 && rows() < all, 'ค้นชื่อแล้วแถวต้องลดลง');
+  eq(w_active(q), 'q', 'พิมพ์ค้นหาแล้วเคอร์เซอร์ต้องอยู่ในช่องค้นหา');
+  type('[data-log="q"]', '');
+  change('[data-log="f"]', 'bad');
+  ok(rows() >= 1 && [...q('#ownerApp').querySelectorAll('.logbar ~ .tbl tr')].slice(1).every(tr => tr.classList.contains('bad')), 'กรองผิดปกติ = เฉพาะแถวแดง');
+  change('[data-log="sys"]', true); change('[data-log="f"]', 'all');
+  ok(rows() > all, 'เปิดรายการของระบบแล้วต้องเห็นมากขึ้น');
 });
 test('ทำเสร็จและรับเงินแล้ว → ช่างว่างทันที ไม่ต้องรอถึงเวลาจบที่จองไว้', ({ E, click }) => {
   ok(!E("fits('s62',0,800,40)"), 'ก่อนรับเงิน 13:20 ต้องยังเต็ม');
@@ -360,49 +367,38 @@ test('ทำเสร็จและรับเงินแล้ว → ช่
   ok(E("fits('s62',0,800,40)"), 'รับเงินคุณจูนแล้ว 13:20 ต้องว่าง 1 ที่');
 });
 
+const w_active = q => q('#ownerApp').ownerDocument.activeElement.dataset.log;
 /* ---- lean version ---- */
 test('แบบลีน: ลูกค้าเก่าจองได้ใน 3 แตะ ด้วยสาขา/บริการ/เบอร์จากครั้งก่อน', ({ E, click }) => {
   E('setMode(true)');
   click('[data-act="c-open"]'); click('.slot[data-t="1020"]'); click('[data-act="c-book"]');
   const b = E('S.c.last');
-  eq([b.br, b.svc, b.addons, b.phone, b.status], ['s62', 's1', [], '0812345678', 'unassigned'], 'คิวที่ได้');
+  eq([b.br, b.svc, b.addons, b.phone, b.status], ['s62', 's1', [], '0812345678', 'booked'], 'คิวที่ได้');
 });
-test('แบบลีน: แตะชื่อช่าง = รับงานและเริ่มทำ และ log มีชื่อช่าง (ไม่ใช้ PIN)', ({ E, click }) => {
+test('แบบลีน: รับเงินสดบนแถวคิว, ปุ่มโอนมีเฉพาะลูกค้าที่ไม่ได้จองผ่าน LINE, ยังเตือนสแกน QR สะสมแต้ม', ({ E, click, q }) => {
   E('setMode(true)');
-  const id = E("S.bookings.find(b => b.name==='คุณออม').id");
-  click(`[data-act="l-go"][data-id="${id}"][data-s="2"]`);
-  const b = E(`find('${id}')`);
-  eq([b.status, b.staff], ['inprog', 2], 'สถานะ/ช่าง');
-  ok(E(`S.log.some(l => l.act==='รับงาน' && l.detail.includes('${id}') && l.detail.includes('ฝน'))`), 'log รับงานพร้อมชื่อช่าง');
-});
-test('แบบลีน: ช่างที่ติดลูกค้าช่วงเดียวกันแตะไม่ได้', ({ E, q }) => {
-  E('setMode(true)');
-  const id = E("S.bookings.find(b => b.name==='คุณออม').id");
-  ok(q(`[data-act="l-go"][data-id="${id}"][data-s="1"]`).disabled, 'เมย์ติดคุณกิ๊ฟ 14:00 ต้องแตะไม่ได้');
-});
-test('แบบลีน: รับเงินสด/โอนบนแถวคิว และยังเตือนสแกน QR สะสมแต้ม', ({ E, click, q }) => {
-  E('setMode(true)');
-  const [a, b] = E("S.bookings.filter(b => b.br==='s62' && b.status==='inprog').map(b => b.id)");
+  const a = E("S.bookings.find(b => b.name==='คุณจูน').id"), b = E("S.bookings.find(b => b.name==='คุณแพม').id"); // LINE, โทร
+  ok(!q('#kioskApp').querySelector(`[data-m="transfer"][data-id="${a}"]`), 'ลูกค้า LINE ไม่ต้องกดโอน');
   click(`[data-act="p-method"][data-m="cash"][data-id="${a}"]`);
   eq([E(`find('${a}').status`), E(`find('${a}').pay.method`)], ['done', 'cash'], 'เงินสด');
   ok(/สะสมแต้ม/.test(q('#toast').textContent), 'ต้องเตือนสแกน QR สะสมแต้ม');
   click(`[data-act="p-method"][data-m="transfer"][data-id="${b}"]`);
   eq(E(`find('${b}').status`), 'awaitpay', 'โอน → รอสลิป');
 });
-test('แบบลีน: Walk-in แตะชื่อช่างได้เฉพาะตอนมีที่ว่าง', ({ E, click }) => {
+test('แบบลีน: Walk-in แตะปุ่มเดียวได้เฉพาะตอนมีที่ว่าง', ({ E, click }) => {
   E('setMode(true)');
   eq(E(`document.querySelectorAll('[data-act="l-walk"]:not([disabled])').length`), 0, 'คิวเต็มต้องแตะไม่ได้');
   const id = E("S.bookings.find(b => b.name==='คุณจูน').id");
   click(`[data-act="p-method"][data-m="cash"][data-id="${id}"]`);
   const n = E('S.bookings.length');
-  click('[data-act="l-walk"][data-s="2"]');
+  click('[data-act="l-walk"]');
   const w = E('S.bookings[S.bookings.length-1]');
-  eq([E('S.bookings.length'), w.status, w.staff, w.src, w.start], [n + 1, 'inprog', 2, 'walk', 800], 'คิว walk-in');
+  eq([E('S.bookings.length'), w.status, w.src, w.start], [n + 1, 'inprog', 'walk', 800], 'คิว walk-in');
 });
 test('สลับแบบเต็ม/ลีน ข้อมูลไม่หาย', ({ E, book }) => {
   const b = book({ time: 1020 }); const n = E('S.bookings.length');
   E('setMode(true)'); E('setMode(false)');
-  eq([E('S.bookings.length'), E(`find('${b.id}').status`)], [n, 'unassigned'], 'คิวยังอยู่');
+  eq([E('S.bookings.length'), E(`find('${b.id}').status`)], [n, 'booked'], 'คิวยังอยู่');
 });
 
 (async () => {
