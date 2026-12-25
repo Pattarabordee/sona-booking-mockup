@@ -148,11 +148,11 @@ test('สาขาแยกกันเด็ดขาด (คิว/พนั�
 });
 
 /* ---- time slots ---- */
-test('ทุกช่องเวลาเป็นชั่วโมงเต็ม อยู่ในเวลาเปิด-ปิดของสาขา', ({ E, w }) => {
+test('ช่องเวลาเริ่มได้ทุกครึ่งชั่วโมง คิวละ 1 ชม. อยู่ในเวลาเปิด-ปิดของสาขา', ({ E, w }) => {
   E("S.c.screen='book'; S.c.day=1; renderAll()");
-  eq([...w.document.querySelectorAll('.slot')].map(e => +e.dataset.t), [600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200], 'สุขุมวิท 10:00–20:00');
+  eq([...w.document.querySelectorAll('.slot')].map(e => +e.dataset.t), Array.from({ length: 21 }, (_, i) => 600 + i * 30), 'สุขุมวิท 10:00–20:00');
   eq([E("fits('fi',1,540)"), E("fits('fi',1,1200)"), E("fits('s62',1,540)")], [true, false, false], 'เวลาเปิด-ปิดแยกสาขา');
-  ok(E('S.bookings.every(b => b.start % 60 === 0 && b.dur === 60)'), 'ทุกคิวตัวอย่างเริ่มต้นชั่วโมงและยาว 1 ชม.');
+  ok(E('S.bookings.every(b => b.start % 30 === 0 && b.dur === 60)'), 'ทุกคิวยาว 1 ชม.');
 });
 test('วันจันทร์ปิดช่อง 19:00 และ 20:00 เพราะไม่มีคนอยู่กะ', ({ E, q }) => {
   E("S.c.screen='book'; S.c.day=3; renderAll()");
@@ -187,6 +187,45 @@ test('นับจำนวนแยก LINE / Walk-in / โทร-แชท ไ
   click('[data-act="k-walkin"]'); type('[data-pd="name"]', 'ก'); type('[data-pd="phone"]', '0800000009'); click('[data-act="pd-ok"]');
   eq(nums('#srcBox'), [7, 2, 2], 'เพิ่ม Walk-in 1');
   eq(nums('#ownSrc').reduce((a, b) => a + b), E('S.bookings.filter(b => b.day===0 && active(b)).length'), 'หน้าเจ้าของร้านรวมทุกสาขา');
+});
+
+test('จอง 10:30 ได้จริงและจบ 11:30: ปิด 10:00 กับ 11:00 เมื่ออยู่คนเดียว แต่ 11:30 จองต่อได้', ({ E, book }) => {
+  const b = book({ day: 1, time: 630 }); eq([b.start, b.start + b.dur], [630, 690], 'เวลา');
+  eq([600, 630, 660, 690].map(t => E(`fits('s62',1,${t})`)), [false, false, false, true], '10:00 10:30 11:00 11:30');
+});
+test('คิวครึ่งชั่วโมงต้องมีช่างคนเดียวทำได้จนจบ: ไม่คร่อมเลิกกะ ไม่คร่อมพัก ไม่ต้องสลับช่างกลางคัน', ({ E }) => {
+  eq([E("fits('s62',3,1080)"), E("fits('s62',3,1110)")], [true, false], 'จันทร์เลิก 19:00 → 18:00 ได้ 18:30 ไม่ได้');
+  eq([E("fits('s62',5,690)"), E("(S.bookings.push(mk('s62',5,630,'s1',[],'booked',null,'X')), fits('s62',5,690))")], [true, true], 'พุธ 11:30 ต่อจาก 10:30');
+  // เมย์พัก 13:00 ฝนพัก 14:00: ช่วง 13:30-14:30 มีคนอยู่ 1 คนทุกนาที แต่ไม่มีใครว่างครบชั่วโมง
+  E("S.staff[0].brk = 780; S.staff[1].brk = 840; S.bookings = []");
+  eq([780, 810, 840].map(t => E(`fits('s62',6,${t})`)), [true, false, true], '13:00 13:30 14:00');
+});
+test('จัดคิวถูกต้องเทียบกับการลองทุกแบบ: รับเพิ่มได้ก็ต่อเมื่อทุกคิวมีช่าง', ({ E }) => {
+  const bad = E(`(() => { let seed = 7, n = 0; const rnd = k => (seed = seed * 16807 % 2147483647) % k, out = [];
+    const can = (h, brk, t) => h[0] <= t && t + 60 <= h[1] && !(brk !== null && t < brk + 60 && brk < t + 60);
+    const brute = (q, crew, got) => !q.length || crew.some(([h, brk], k) => can(h, brk, q[0]) && got[k].every(x => Math.abs(x - q[0]) >= 60) && brute(q.slice(1), crew, got.map((g, j) => j === k ? [...g, q[0]] : g)));
+    for (let i = 0; i < 150; i++) {
+      S.staff.forEach(s => { if (s.br === 's62') { s.week[6] = ['a', 'b', ''][rnd(3)]; s.brk = [null, 720, 780, 840][rnd(4)]; } });
+      const crew = S.staff.filter(s => s.br === 's62').map(s => [hoursOf(s, 1), s.brk]).filter(x => x[0]); S.bookings = [];
+      for (let j = 0; j < 7; j++) { const t = 660 + 30 * rnd(10), want = brute([...S.bookings.map(b => b.start), t], crew, crew.map(() => [])); n++;
+        if (fits('s62', 1, t) !== want) out.push([i, t]); if (want) S.bookings.push(mk('s62', 1, t, 's1', [], 'booked', null, 'X')); }
+      if (overloads('s62', 1).length) out.push([i, 'warn']);
+    } return n === 1050 ? out : ['n']; })()`);
+  eq(bad, [], 'กรณีที่ไม่ตรง');
+});
+
+test('มีคนลาแล้วคิวเกินคน: ไม่ขายเวลาที่ชนกับคิวที่ต้องย้าย และเตือนช่วงเดิม', ({ E, click }) => {
+  E("S.bookings = [mk('s62',0,840,'s1',[],'booked',null,'ก'), mk('s62',0,870,'s1',[],'booked',null,'ข')]; renderAll()");
+  click('[data-act="k-staff"][data-id="2"]');
+  eq(E("overloads('s62',0)"), [[870, 930]], 'เตือน 14:30-15:30');
+  eq([810, 840, 870, 900, 930].map(t => E(`slotOk('s62',0,${t})`)), [false, false, false, false, true], '13:30-15:30');
+});
+test('ช่าง 6 คน คิวเต็มวันสลับต้นชั่วโมงกับครึ่งชั่วโมง หน้าไม่ค้าง', ({ E }) => {
+  const [n, ms] = E(`(() => { S.staff.forEach(s => { if (s.br === 's62') s.week[6] = 'a'; }); while (S.staff.filter(s => s.br === 's62').length < 6) S.staff.push({ ...S.staff[0], id: 900 + S.staff.length, week: [...S.staff[0].week], brk: [null, 720, 780][S.staff.length % 3] });
+    S.bookings = []; const a = performance.now(); let n = 0;
+    for (let r = 0; r < 6; r++) for (let t = 600 + r % 2 * 30; t <= 1200; t += 60) if (fits('s62', 1, t)) { S.bookings.push(mk('s62', 1, t, 's1', [], 'booked', null, 'X')); n++; }
+    S.c.screen = 'book'; S.c.day = 1; renderAll(); return [n, performance.now() - a]; })()`);
+  ok(n > 40, 'จองได้ ' + n); ok(ms < 3000, 'ใช้เวลา ' + Math.round(ms) + ' ms');
 });
 
 /* ---- duration & price ---- */
@@ -255,7 +294,7 @@ test('ถ้าเจ้าของร้านตั้งไว้ 2 ชม. 
   E("S.c.screen='myq'; renderAll()");
   cancel(far.id);
   eq(E(`find('${far.id}').status`), 'cancelled', 'คิว 17:00 ต้องยกเลิกได้');
-  eq(E("load('s62',0,1020)"), 0, '17:00 ต้องว่างอีกครั้ง');
+  eq(E("fits('s62',0,1020)"), true, '17:00 ต้องว่างอีกครั้ง');
   eq(E("S.log[S.log.length-1].act"), 'ยกเลิกคิว', 'log');
 });
 
@@ -291,7 +330,7 @@ test('ยืนยันแล้วยกเลิกได้ทันที�
 test('หน้าร้านแยก "ลูกค้าแจ้งยกเลิก" กับ "ไม่มา": ยกเลิกไม่นับเป็นคนไม่มา และแจ้งลูกค้าในแชท', ({ E, book, click }) => {
   const b = book({ time: 1020 });
   click(`[data-act="k-drop"][data-id="${b.id}"]`); click('#sheet [data-st="cancelled"]');
-  eq([E(`find('${b.id}').status`), E("S.bookings.filter(b => b.status==='noshow').length"), E("load('s62',0,1020)")], ['cancelled', 0, 0], 'สถานะ/จำนวนไม่มา/ที่ว่าง');
+  eq([E(`find('${b.id}').status`), E("S.bookings.filter(b => b.status==='noshow').length"), E("fits('s62',0,1020)")], ['cancelled', 0, true], 'สถานะ/จำนวนไม่มา/ที่ว่าง');
   ok(E("S.c.msgs.some(m => m.html.includes('ร้านยกเลิกคิว'))"), 'ข้อความในแชท');
 });
 test('ข้อความห้ามมาสายเกิน 10 นาที: หน้าจอง (เต็ม/ลีน), หน้าจองสำเร็จ, ข้อความยืนยันในแชท', ({ E, book, q }) => {
@@ -396,7 +435,7 @@ test('แต้มที่กันไว้: บอกลูกค้าว่
 test('Gent Relax Wash: จองได้ทั้งลูกค้าและหน้าร้าน และใช้แต้มสระไดร์ฟรีกับบริการนี้ไม่ได้', ({ E, book, click, q }) => {
   const b = book({ svc: 's3', time: 1020, addons: ['treat'] }); eq(b.price, E('SV.s3.price + 50'), 'ราคา');
   E('S.pts[S.c.acct] = 10'); eq(E(`ptsBtn(find('${b.id}'))`), '', 'หน้าร้านใช้แต้มไม่ได้');
-  click('[data-act="k-walkin"]'); click('[data-act="pd-svc"][data-k="s3"]'); ok(q('#sheet .sum b').textContent.startsWith('200'), 'ฟอร์มหน้าร้าน');
+  click('[data-act="k-walkin"]'); click('[data-act="pd-svc"][data-k="s3"]'); ok(q('#sheet .sum b').textContent.startsWith('150'), 'ฟอร์มหน้าร้าน');
 });
 test('ภาษาอังกฤษ: ทุกหน้าของลูกค้าไม่มีภาษาไทยหลงเหลือ ส่วน iPad ยังเป็นไทย', ({ E, click, type, cancel, q }) => {
   const thai = where => { const m = q(where === 'sheet' ? '#sheet' : '#custApp').cloneNode(true); m.querySelectorAll('[data-act="c-lang"],[data-set="name"]').forEach(e => e.remove());
@@ -418,6 +457,16 @@ test('ภาษาอังกฤษ: ทุกหน้าของลูกค
 test('เบอร์โทร: +66 คือเบอร์เดียวกับ 0, เบอร์ต่างประเทศต้องขึ้นต้นด้วย +', ({ E }) => {
   eq(['+66 81 234 5678', '+660812345678', '081-234-5678'].map(p => E(`digits('${p}')`)), Array(3).fill('0812345678'), 'เบอร์เดียวกัน');
   eq(['+66 81 234 5678', '+14155550100', '14155550100', '+123', '081234', '+66 81'].map(p => E(`phoneValid('${p}')`)), [true, true, false, false, false, false], 'ใช้ได้/ไม่ได้');
+});
+
+test('เตือนนัด: ลูกค้ากดยืนยัน iPad เห็น, ไม่ตอบคิวยังอยู่, ปุ่มเก่าหลังยกเลิกใช้ไม่ได้, มีภาษาอังกฤษ', ({ E, book, click, cancel, q }) => {
+  const chat = () => E("S.c.screen='chat'; renderAll()"), act = (a, id) => click(`#custApp [data-act="${a}"][data-id="${id}"]`);
+  const b = book({ time: 1020 }); chat(); act('c-remind', b.id);
+  eq(E(`find('${b.id}').status`), 'booked', 'ยังไม่ตอบ'); ok(!q('#kioskApp').textContent.includes('ยืนยันว่ามา'), 'ยังไม่ขึ้นป้าย');
+  act('c-confirm', b.id); ok(q('#kioskApp').textContent.includes('✓ ยืนยันว่ามา'), 'ป้ายบน iPad');
+  const n = E('S.log.length'); act('c-confirm', b.id); eq(E('S.log.length'), n, 'กดซ้ำไม่บันทึกซ้ำ');
+  act('c-askcancel', b.id); click('#sheet [data-act="c-cancel"]'); chat(); act('c-askcancel', b.id); ok(q('#modal').hidden, 'ยกเลิกซ้ำไม่ได้');
+  E("S.c.lang='en'"); const e = book({ time: 1020 }); chat(); act('c-remind', e.id); ok(!/[ก-๙]/.test(E('S.c.msgs[S.c.msgs.length-1].html')), 'อังกฤษ');
 });
 
 /* ---- special care (health data) ---- */
