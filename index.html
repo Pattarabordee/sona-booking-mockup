@@ -980,13 +980,13 @@ document.addEventListener('click', e => {
   else if (a === 'c-remind') { // the real system sends this by itself before the appointment
     const b = find(el.dataset.id); b.reminded = true;
     c.msgs.push({ from: 'shop', flex: true, html: `<div class="fh">⏰ ${L('เตือนนัด', 'Appointment reminder')} ${b.id}</div><div class="fb">${cDay(b.day)} · ${fmt(b.start)}–${fmt(b.start + b.dur)}<br>${L('สาขา', '')}${cName(BR[b.br])}<br>${cSvc(b)}<br><br>${late()}
-      <button class="primary" style="width:100%;margin-top:8px" data-act="c-confirm" data-id="${b.id}">${L('ยืนยันว่ามา', "I'll be there")}</button>${S.cutoffH > S.remindH ? '' : `<button class="ghost" style="width:100%;margin-top:6px" data-act="c-askcancel" data-id="${b.id}">${L('ยกเลิกคิว', 'Cancel')}</button>`}</div>` }); // no cancel button when the shop's cancel limit has already passed by then
+      <button class="primary" style="width:100%;margin-top:8px" data-act="c-confirm" data-id="${b.id}">${L('ยืนยัน', 'Confirm')}</button>${S.cutoffH > S.remindH ? '' : `<button class="ghost" style="width:100%;margin-top:6px" data-act="c-askcancel" data-id="${b.id}">${L('ยกเลิกคิว', 'Cancel')}</button>`}</div>` }); // no cancel button when the shop's cancel limit has already passed by then
   }
   else if (a === 'c-confirm') {
     const b = find(el.dataset.id);
     if (b.status !== 'booked' || b.confirmed) { toast(b.status === 'booked' ? L('ยืนยันไว้แล้ว', 'Already confirmed') : L('คิวนี้ไม่ได้รออยู่แล้ว', 'This booking is no longer waiting'), true); return; }
     b.confirmed = true; logEv(stamp(), b.br, b.name + ' (LINE)', 'ยืนยันว่ามาตามนัด', `${b.id} ${dayLabel(b.day)} ${fmt(b.start)}`);
-    c.msgs.push({ from: 'me', html: L('ยืนยันว่ามา', "I'll be there") }, { from: 'shop', html: L('ขอบคุณค่ะ แล้วพบกันนะคะ', 'Thank you. See you soon!') });
+    c.msgs.push({ from: 'me', html: L('ยืนยัน', 'Confirm') }, { from: 'shop', html: L('ขอบคุณค่ะ แล้วพบกันนะคะ', 'Thank you. See you soon!') });
   }
   else if (a === 'c-askcancel') {
     const b = find(el.dataset.id);

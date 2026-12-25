@@ -463,6 +463,7 @@ test('เตือนนัด: ลูกค้ากดยืนยัน iPad 
   const chat = () => E("S.c.screen='chat'; renderAll()"), act = (a, id) => click(`#custApp [data-act="${a}"][data-id="${id}"]`);
   const b = book({ time: 1020 }); chat(); act('c-remind', b.id);
   eq(E(`find('${b.id}').status`), 'booked', 'ยังไม่ตอบ'); ok(!q('#kioskApp').textContent.includes('ยืนยันว่ามา'), 'ยังไม่ขึ้นป้าย');
+  eq(q('[data-act=c-confirm]').textContent, 'ยืนยัน', 'คำบนปุ่ม');
   act('c-confirm', b.id); ok(q('#kioskApp').textContent.includes('✓ ยืนยันว่ามา'), 'ป้ายบน iPad');
   const n = E('S.log.length'); act('c-confirm', b.id); eq(E('S.log.length'), n, 'กดซ้ำไม่บันทึกซ้ำ');
   act('c-askcancel', b.id); click('#sheet [data-act="c-cancel"]'); chat(); act('c-askcancel', b.id); ok(q('#modal').hidden, 'ยกเลิกซ้ำไม่ได้');
