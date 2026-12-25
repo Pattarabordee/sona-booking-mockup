@@ -67,6 +67,7 @@ h3{font-size:15px}
 .ph-head .logo{font:600 34px/1 "Cormorant Garamond",serif;letter-spacing:.1em}
 .ph-head .tag{font-size:12px;color:var(--muted);font-family:"Cormorant Garamond",serif;letter-spacing:.06em}
 .ph-head .back{position:absolute;left:10px;top:10px;z-index:2;border:1px solid var(--line);background:#F8F5EFE6;border-radius:99px;padding:2px 10px;font-size:13px;color:var(--olive-d)}
+.ph-head .back.lang{left:auto;right:10px}
 .ph-body{padding:14px 16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .sec-t{font:600 14.5px var(--head);align-items:center;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
 .brs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -92,7 +93,7 @@ h3{font-size:15px}
 .slot.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 .slot:disabled{background:#EFEAE2;color:#A79E8F;text-decoration:line-through;cursor:not-allowed}
 .pkg{background:#E8E4D8;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
-.pkg label{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap}
+.pkg label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;margin-top:6px;min-height:32px}
 .sum{background:#F4F1E6;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sum b{font:700 24px var(--serif);font-variant-numeric:lining-nums;white-space:nowrap}
 .field{display:grid;gap:4px;font-size:13px}
@@ -152,6 +153,13 @@ html.tab-bare .tablet{width:100%;max-width:100%;aspect-ratio:auto;padding:10px;b
 .logbar select{padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 .q.awaitpay{border-left:5px solid var(--gold)}
 .q.past{opacity:.6}
+.chip small{display:block;font-size:11.5px;opacity:.85;line-height:1.2}
+.k-side .chip{border-radius:12px;min-height:44px}
+.staff{min-width:0}.shdef{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 10px}
+.staff select,.staff input{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px 6px;color:inherit}
+.wk td,.wk th{padding:5px 4px;text-align:left;vertical-align:top}.wk input{width:92px}.wk select{min-width:68px}
+.wk .btn-s{min-height:40px}.wk .w-a{background:#E6EEDC}.wk .w-b{background:#E3EAF2}.wk .w-off{color:var(--muted)}
+.wk .capr td{font-size:12.5px;white-space:nowrap}.addstf{display:flex;gap:8px;margin-top:10px}.addstf input{flex:0 1 220px;min-width:0}
 .btn-s.big{padding:8px 22px;font-size:18px;font-weight:600;border-radius:10px;min-height:64px;min-width:110px}
 .stk{display:flex;flex-direction:column;gap:4px}.stk .btn-s{flex:1}
 .btn-s.no{color:#8B3B33}
@@ -228,6 +236,8 @@ main.demo{transform-origin:0 0;will-change:transform}
 #dCap .ctl button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;font-size:13.5px}
 #dCap .ctl button.go{background:var(--olive-d);color:#fff;border-color:var(--olive-d)}
 #dCap .ctl .sp{flex:1}
+.care textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:inherit;resize:vertical}
+.carebtn{border:1px solid var(--gold);background:#FFF8E8;color:inherit;border-radius:99px;font:inherit;font-size:13.5px;min-height:36px;padding:4px 12px;white-space:nowrap}
 /* full / lean switch */
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:#fff}
 .nav .seg button{border:0;padding:5px 12px;font-size:13.5px}
@@ -260,19 +270,27 @@ body.lean .only-full,body:not(.lean) .only-lean{display:none}
         <li>ไปแท็บ <b>iPad หน้าร้าน</b> พอลูกค้ามาถึง กด <b>เริ่มทำ</b> บนแถวคิว ไม่ต้องเลือกช่าง</li>
         <li>ลูกค้าเปลี่ยนใจ กด <b>แก้รายการ</b> บนแถวคิว ยอดเงินคิดใหม่ให้เอง</li>
         <li>จ่ายเงินสด กด <b>เงินสด</b> · ถ้าโอน ไม่ต้องกดอะไร กลับมาแท็บนี้ กด <b>ส่งรูปสลิป</b> ในแชท แล้วดูที่ iPad ว่าขึ้น "เงินโอนเข้า"</li>
-        <li>Walk-in: กดปุ่มเดียวในกล่อง Walk-in ได้คิวและเริ่มทำเลย</li>
+        <li>Walk-in: กด <b>+ ลูกค้า Walk-in</b> ใส่ชื่อกับเบอร์ ลูกค้าไปทำธุระก่อนแล้วกลับมาตามเวลาได้</li>
+        <li>กด <b>English</b> มุมขวาบนของหน้าจอง ทุกหน้าของลูกค้าเปลี่ยนเป็นภาษาอังกฤษ</li>
+        <li>ลูกค้าตัวอย่างมี 9 แต้ม พอจ่ายเงินคิวแรก ระบบบวกเป็น 10 แล้วจองครั้งต่อไปติ๊ก <b>ใช้ 10 แต้ม</b> ได้เลย</li>
       </ul>
       <ul class="only-full">
         <li>ในแชท LINE กดปุ่ม <b>จองคิว</b> บน Rich menu แล้วจองคิว "วันนี้" ข้อความยืนยันจะเข้าแชทเดิม</li>
         <li>ไปแท็บ <b>iPad หน้าร้าน</b> จะเห็นคิวใหม่พร้อมกระดิ่ง ลองกด เริ่มทำ → แก้รายการ (ลูกค้าเปลี่ยนใจ)</li>
         <li>กลับมาแท็บนี้ กด <b>ส่งรูปสลิป</b> ในแชท ระบบตรวจสลิปและปิดคิวให้เอง iPad ขึ้น "เงินโอนเข้า" พร้อมเสียงติ๊งเบา ๆ</li>
-        <li>แท็บ <b>เจ้าของร้าน</b> ดูยอดเงินสด/โอน และค้นหา log ได้</li>
+        <li>ในหน้าจอง ติ๊ก <b>ขอการดูแลเป็นพิเศษ</b> แล้วดูที่ iPad จะขึ้นแค่ป้าย 🧤 ต้องแตะก่อนถึงเห็นรายละเอียด</li>
+        <li>กด <b>English</b> มุมขวาบนของหน้าจอง ทุกหน้าของลูกค้าเปลี่ยนเป็นภาษาอังกฤษ</li>
+        <li>ลูกค้าตัวอย่างมี 9 แต้ม พอจ่ายเงินคิวแรก ระบบบวกเป็น 10 แล้วจองครั้งต่อไปติ๊ก <b>ใช้ 10 แต้ม</b> ได้เลย</li>
+        <li>แท็บ <b>เจ้าของร้าน</b> ดูยอดเงินสด/โอน ค้นหา log และตั้งกะ เพิ่มหรือลบชื่อพนักงานได้</li>
       </ul>
       <h3 style="margin-top:12px">ค่าที่สมมติไว้ (รอร้านยืนยัน)</h3>
       <ul class="muted">
-        <li>หนีบตรง +20 นาที, เซ็ตลอน +20, นวดศีรษะ +5, ทรีตเมนต์ +0</li>
+        <li>กะของแฟชั่นไอซ์แลนด์ (09:00–18:00 และ 11:00–20:00) ชื่อพนักงานทั้งหมดเป็นตัวอย่าง</li>
+        <li>Gent Relax Wash ราคา 200.- และเลือกเพิ่มได้แค่ทรีตเมนต์</li>
+        <li>จ่ายเงิน 1 คิวได้ 1 แต้ม ทุกบริการ ครบ 10 แต้มสระไดร์ฟรี คิวที่ใช้แต้มไม่ได้แต้มเพิ่ม และแต้มไม่หมดอายุ</li>
         <li>Cool Scalp Spa เลือกเพิ่มได้แค่หนีบตรงและเซ็ตลอน</li>
-        <li>เวลาเริ่มจองทุก 30 นาที, ยกเลิกได้ก่อนนัด 2 ชม.</li>
+        <li>จองล่วงหน้าได้ 7 วันนับวันนี้ คนละ 1 คิว จองคิวถัดไปได้เมื่อเริ่มทำคิวเดิมแล้ว</li>
+        <li>ลูกค้ายกเลิกเองได้จนถึงเวลานัด เจ้าของร้านเปลี่ยนเป็นล่วงหน้ากี่ชั่วโมงก็ได้</li>
         <li>การตรวจสลิปในนี้เป็นการจำลอง ของจริงจะเช็กกับธนาคารผ่านบริการตรวจสลิป</li>
       </ul>
     </aside>
@@ -286,24 +304,35 @@ body.lean .only-full,body:not(.lean) .only-lean{display:none}
 <script>
 const NOW = 800; // mockup clock is fixed at 13:20 (minutes from 00:00)
 const BR = {
-  s62: { name: 'สุขุมวิท 62/1', note: 'หน้า 7-11', open: 600, close: 1260 },
-  fi: { name: 'แฟชั่นไอซ์แลนด์', note: 'หน้าคลินิก Ldc', open: 540, close: 1200 },
+  s62: { name: 'สุขุมวิท 62/1', en: 'Sukhumvit 62/1', note: 'หน้า 7-11', open: 600, close: 1260 },
+  fi: { name: 'แฟชั่นไอซ์แลนด์', en: 'Fashion Island', note: 'หน้าคลินิก Ldc', open: 540, close: 1200 },
 };
 const SV = {
-  s1: { name: 'สระ + ไดร์ Dyson', price: 150, min: 40, desc: 'ทุกความยาว', addons: ['straight', 'curl', 'treat', 'massage'] },
-  s2: { name: 'Cool Scalp Spa', price: 300, min: 40, desc: 'สระผม + ทรีทเม้นท์ดีท็อกซ์เย็น + นวดหนังศีรษะ', addons: ['straight', 'curl'] },
+  s1: { name: 'สระ + ไดร์ Dyson', en: 'Wash + Dyson blow-dry', price: 150, desc: 'ทุกความยาว', descEn: 'Any hair length', tag: 'ทุกความยาว', tagEn: 'any length', addons: ['straight', 'curl', 'treat', 'massage'] },
+  s2: { name: 'Cool Scalp Spa', en: 'Cool Scalp Spa', price: 300, desc: 'สระผม + ทรีทเม้นท์ดีท็อกซ์เย็น + นวดหนังศีรษะ', descEn: 'Wash + cooling detox treatment + scalp massage', tag: 'Cool &amp; Refresh', tagEn: 'Cool &amp; Refresh', addons: ['straight', 'curl'] },
+  // the shop has not given the price or the add-ons yet, so both are samples and the price is labelled as one
+  s3: { name: 'Gent Relax Wash', en: 'Gent Relax Wash', price: 200, desc: 'สระผมคุณผู้ชาย + นวดศีรษะ', descEn: "Men's wash + head massage", tag: 'ราคาตัวอย่าง', tagEn: 'sample price', addons: ['treat'] },
 };
 const AD = {
-  straight: { name: 'หนีบตรง', price: 50, min: 20 },
-  curl: { name: 'เซ็ตลอน', price: 100, min: 20 },
-  treat: { name: 'ทรีตเมนต์', price: 50, min: 0 },
-  massage: { name: 'นวดศีรษะ', price: 20, min: 5 },
+  straight: { name: 'หนีบตรง', en: 'Straightening', price: 50 },
+  curl: { name: 'เซ็ตลอน', en: 'Curls', price: 100 },
+  treat: { name: 'ทรีตเมนต์', en: 'Treatment', price: 50 },
+  massage: { name: 'นวดศีรษะ', en: 'Head massage', price: 20 },
 };
+const DUR = 60; // every queue takes one whole hour, add-ons included; finishing early is the stylist's break
 const STATUS = { booked: 'รอรับบริการ', inprog: 'กำลังทำ', awaitpay: 'รอตรวจสลิป', done: 'เสร็จสิ้น', noshow: 'ไม่มาตามนัด', cancelled: 'ยกเลิก' };
-const SRC = { line: 'LINE', walk: 'Walk-in', phone: 'โทร' };
-const PAY = { cash: 'เงินสด', transfer: 'โอน', package: 'รางวัลสะสมแต้ม' };
+const STATUS_EN = { booked: 'Booked', inprog: 'In progress', awaitpay: 'Checking payment', done: 'Completed', noshow: 'No-show', cancelled: 'Cancelled' };
+const SRC = { line: 'LINE', walk: 'Walk-in', phone: 'โทร / แชท' };
+const PAY = { cash: 'เงินสด', transfer: 'โอน', package: 'ใช้แต้มสระฟรี' };
 const BASE = new Date(2026, 10, 20);
-const dayLabel = d => new Date(BASE.getTime() + d * 864e5).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' });
+const wdOf = day => new Date(BASE.getTime() + day * 864e5).getDay(); // 0 = Sunday
+const WEEK = [[1, 'จ.'], [2, 'อ.'], [3, 'พ.'], [4, 'พฤ.'], [5, 'ศ.'], [6, 'ส.'], [0, 'อา.']];
+const SHIFT = { a: 'กะเช้า', b: 'กะบ่าย', '': 'หยุด' };
+const dayLabel = (d, loc = 'th-TH') => new Date(BASE.getTime() + d * 864e5).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
+// customer screens only: the iPad and the owner's page stay in Thai
+const L = (th, en) => S.c.lang === 'en' ? en : th;
+const cName = o => L(o.name, o.en), cDay = d => L(dayLabel(d), dayLabel(d, 'en-GB'));
+const cSvc = b => cName(SV[b.svc]) + (b.addons.length ? ' + ' + b.addons.map(k => cName(AD[k])).join(', ') : '');
 const fmt = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const $ = s => document.querySelector(s);
 const baht = n => n.toLocaleString('th-TH') + '.-'; // the shop writes prices as "150.-"
@@ -311,41 +340,61 @@ const LEAF = cls => `<svg class="leaf ${cls}" viewBox="0 0 80 80" fill="currentC
 const ICON = {
   s1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5.5"/><circle cx="12" cy="8" r="2.4"/><path d="M10.6 13.4V21h2.8v-7.6"/></svg>',
   s2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>',
+  s3: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 10a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0z"/><path d="M6 10c3 .5 5-1 6-3 1 2 3 3.5 6 3M9.5 16.5c1.5-1 3.5-1 5 0"/></svg>',
 };
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const phoneValid = p => /^0\d{8,9}$/.test(String(p).replace(/\D/g, ''));
-const durOf = (svc, addons) => SV[svc].min + addons.reduce((a, k) => a + AD[k].min, 0);
+// +66 81… and 081… are the same number; a visitor's own number must start with + and the country code
+const digits = p => String(p).replace(/[^\d+]/g, '').replace(/^\+660?/, '0').replace(/\D/g, '');
+const phoneValid = p => (/^\s*\+(?!\s*66)/.test(p) ? /^[1-9]\d{7,14}$/ : /^0\d{8,9}$/).test(digits(p));
+// special care the customer tells the shop privately. This is health data: it never goes to the log, the chat or a list on screen
+const CARE_EN = { ear: 'New ear piercing', surgery: 'Recent surgery', other: 'Other' };
+const CARE = { ear: 'เพิ่งเจาะหู', surgery: 'เพิ่งศัลยกรรม', other: 'อื่น ๆ' };
+const noCare = () => ({ on: [], note: '' });
+const careKeep = c => c.on.length ? { on: [...c.on], note: c.on.includes('other') ? c.note.trim() : '' } : null;
+const careOf = c => c.on.length ? c.on.map(k => k === 'other' ? 'อื่น ๆ: ' + (c.note.trim() || 'ไม่ได้ระบุ กรุณาถามลูกค้า') : CARE[k]) : null;
+const careBox = (c, who, t = th => th) => `<div class="card care" style="padding:10px 12px"><b>${t('ขอการดูแลเป็นพิเศษ', 'Special care')}</b> <span class="small muted">${t('(ถ้ามี)', '(optional)')}</span>
+    ${Object.entries(CARE).map(([k, n]) => `<label class="add"><input type="checkbox" data-act="care" data-w="${who}" data-k="${k}" ${c.on.includes(k) ? 'checked' : ''}> ${t(n, CARE_EN[k])}</label>`).join('')}
+    ${c.on.includes('other') ? `<textarea rows="2" maxlength="150" data-care="${who}" aria-label="${t('รายละเอียดที่อยากให้ดูแล', 'What should we take care with?')}" placeholder="${t('เช่น มีแผลที่หนังศีรษะ หนังศีรษะแห้งหรือลอก', 'e.g. a wound on the scalp, dry or flaky scalp')}">${esc(c.note)}</textarea>` : ''}
+    <div class="small muted">🔒 ${t('เห็นเฉพาะพนักงานที่ร้าน ไม่แสดงในแชท ลบเมื่อจบคิว · การติ๊กคือยินยอมให้ร้านใช้ข้อมูลนี้เตรียมการดูแลครั้งนี้', 'Only shop staff can see this. It is not shown in the chat and is deleted after your visit. By ticking, you agree that the shop may use it to prepare for this visit.')}</div></div>`;
 const priceOf = (svc, addons, pkg) => (pkg ? 0 : SV[svc].price) + addons.reduce((a, k) => a + AD[k].price, 0);
 
 const S = {
+  // week: shift per weekday, Sunday first ('' = day off) · brk: start of a fixed one-hour break
+  // on: today's attendance, set on the iPad (undefined = as scheduled)
   staff: [
-    { id: 1, br: 's62', name: 'เมย์', on: true }, { id: 2, br: 's62', name: 'ฝน', on: true }, { id: 3, br: 's62', name: 'แพร', on: false },
-    { id: 4, br: 'fi', name: 'บีม', on: true }, { id: 5, br: 'fi', name: 'ใหม่', on: true },
+    { id: 1, br: 's62', name: 'เมย์', week: ['a', '', 'a', 'a', 'a', 'a', 'a'], brk: null },
+    { id: 2, br: 's62', name: 'ฝน', week: ['b', 'a', '', 'b', 'b', 'b', 'b'], brk: null },
+    { id: 3, br: 's62', name: 'แพร', week: ['', '', '', '', '', '', ''], brk: null },
+    { id: 4, br: 'fi', name: 'บีม', week: ['a', '', 'a', 'a', 'a', 'a', 'a'], brk: null },
+    { id: 5, br: 'fi', name: 'ใหม่', week: ['b', 'a', '', 'b', 'b', 'b', 'b'], brk: null },
   ],
-  defaultCap: 2, buffer: 0, cutoffH: 2, paused: false, unread: 0, seq: 1021, slipSeq: 0,
-  kBr: 's62', kView: 'list', oBr: 'all', bookings: [], log: [], pd: null,
+  shifts: { s62: { a: [600, 1140], b: [720, 1260] }, fi: { a: [540, 1080], b: [660, 1200] } },
+  cutoffH: 0, paused: false, unread: 0, seq: 1021, slipSeq: 0,
+  kBr: 's62', kDay: 0, kView: 'list', oBr: 'all', bookings: [], log: [], pd: null, ce: null, newStf: {},
   lean: false, // lean version: fewer taps for returning customers and staff
-  c: { screen: 'chat', br: 's62', svc: 's1', addons: [], day: 0, time: null, name: 'คุณมิ้นท์', phone: '', usePkg: false, last: null, mine: [],
+  link: {}, // phone -> LINE account, so a walk-in with that phone uses the same points
+  pts: { '0812345678': 9, '0800000103': 10, '0800000003': 4 }, // loyalty points per customer; everyone else starts at 0
+  c: { lang: 'th', acct: '0812345678', screen: 'chat', br: 's62', svc: 's1', addons: [], day: 0, time: null, name: 'คุณมิ้นท์', phone: '', usePkg: false, care: noCare(), last: null, mine: [],
        prev: { br: 's62', svc: 's1', addons: [], phone: '0812345678' }, // what LINE remembers from this customer's last visit
        more: false, editPhone: false,
-       msgs: [{ from: 'shop', html: 'สวัสดีค่ะ 😊 จองคิวได้เองตลอด 24 ชม. กดปุ่ม <b>จองคิว</b> ด้านล่างได้เลยค่ะ<br><br>📍 สุขุมวิท 62/1 หน้า 7-11 (10.00–21.00)<br>📍 แฟชั่นไอซ์แลนด์ หน้าคลินิก Ldc (09.00–20.00)' }] },
+       msgs: [{ from: 'shop', html: 'สวัสดีค่ะ 😊 จองคิวได้เองตลอด 24 ชม. กดปุ่ม <b>จองคิว</b> ด้านล่างได้เลยค่ะ<br><br>📍 สุขุมวิท 62/1 หน้า 7-11 (10.00–21.00)<br>📍 แฟชั่นไอซ์แลนด์ หน้าคลินิก Ldc (09.00–20.00)<br><br>Tap <b>Book now</b> below to book in English or Thai.' }] },
 };
 
 function logEv(at, br, who, act, detail, bad = false) { S.log.push({ at, br, who, act, detail, bad }); }
 const stamp = () => fmt(NOW);
-function mk(br, day, start, svc, addons, status, staff, name, src = 'line', pkg = false, phone = '') {
-  // price and duration are snapshotted so later menu changes don't rewrite history
+function mk(br, day, start, svc, addons, status, staff, name, src = 'line', pkg = false, phone = '', care = null) {
+  // the price is snapshotted so later menu changes don't rewrite history
   return { id: 'SN-' + S.seq++, br, day, start, svc, addons, status, staff: staff || null, name, src, phone,
-           dur: durOf(svc, addons), price: priceOf(svc, addons, pkg), pkg, pay: null };
+           dur: DUR, price: priceOf(svc, addons, pkg), pkg, pay: null, care };
 }
 // seed log entries follow each booking's own times, the same steps the live flow logs
 function seedHistory(b, i, method) {
   const ipad = 'iPad ' + BR[b.br].name, end = b.start + b.dur, svc = SV[b.svc].name + (b.addons.length ? ' + ' + b.addons.map(k => AD[k].name).join(', ') : '');
   const st = (t, from, to) => logEv(fmt(t), b.br, 'ระบบ', 'เปลี่ยนสถานะ', `${b.id} ${b.name}: ${STATUS[from]} → ${STATUS[to]}`);
-  if (b.src === 'walk') logEv(fmt(b.start - 2), b.br, ipad, 'สร้างคิว Walk-in', `${b.id} ${fmt(b.start)} · ${svc} · ${baht(b.price)}`);
+  if (b.src === 'walk') logEv(fmt(b.start - 2), b.br, ipad, 'สร้างคิว Walk-in', `${b.id} ${b.name} ${b.phone} · ${fmt(b.start)} · ${svc} · ${baht(b.price)}`);
   else {
     const made = Math.max(450, Math.min(b.day * 1440 + b.start - 60, NOW - 8 - (i % 6) * 13)); // booked earlier today, before both its start and now
-    if (b.src === 'phone') logEv(fmt(made), b.br, ipad, 'เพิ่มคิวจากโทรศัพท์', `${b.id} ${b.name} ${b.phone} · ${dayLabel(b.day)} ${fmt(b.start)} · ${svc}`);
+    if (b.src === 'phone') logEv(fmt(made), b.br, ipad, 'เพิ่มคิวจากโทร / แชท', `${b.id} ${b.name} ${b.phone} · ${dayLabel(b.day)} ${fmt(b.start)} · ${svc}`);
     else logEv(fmt(made), b.br, b.name + ' (LINE)', 'จองคิว', `${b.id} ${dayLabel(b.day)} ${fmt(b.start)} · ${svc} · ${baht(b.price)}`);
   }
   if (b.status === 'booked') return;
@@ -363,22 +412,23 @@ function seedHistory(b, i, method) {
   logEv('08:40', 'fi', 'iPad แฟชั่นไอซ์แลนด์', 'ลงชื่อเข้างาน', 'บีม, ใหม่');
   const B = [
     mk('s62', 0, 600, 's1', ['treat'], 'done', null, 'คุณนุ่น'),
-    mk('s62', 0, 630, 's2', [], 'done', null, 'คุณเบล'),
-    mk('s62', 0, 690, 's1', ['straight'], 'done', null, 'Walk-in', 'walk'),
-    mk('s62', 0, 765, 's1', ['massage'], 'inprog', null, 'คุณจูน'),
-    mk('s62', 0, 780, 's2', ['curl'], 'inprog', null, 'คุณแพม', 'phone', false, '0891112222'),
+    mk('s62', 0, 660, 's2', [], 'done', null, 'คุณเบล'),
+    mk('s62', 0, 720, 's1', ['straight'], 'done', null, 'คุณหญิง', 'walk', false, '0800000001'),
+    mk('s62', 0, 780, 's1', ['massage'], 'inprog', null, 'คุณจูน'),
+    mk('s62', 0, 780, 's2', ['curl'], 'inprog', null, 'คุณแพม', 'phone', false, '0800000002'),
     mk('s62', 0, 840, 's1', [], 'booked', null, 'คุณกิ๊ฟ'),
-    mk('s62', 0, 840, 's1', ['treat'], 'booked', null, 'คุณออม'),
-    mk('s62', 0, 900, 's2', [], 'booked', null, 'คุณพลอย', 'phone', false, '0823334444'),
+    mk('s62', 0, 840, 's1', ['treat'], 'booked', null, 'คุณออม', 'line', false, '', { on: ['ear', 'other'], note: 'มีแผลที่หนังศีรษะ' }),
+    mk('s62', 0, 900, 's2', [], 'booked', null, 'คุณพลอย', 'phone', false, '0800000003'),
     mk('s62', 0, 960, 's1', ['curl'], 'booked', null, 'คุณฟ้า'),
     mk('s62', 0, 960, 's1', [], 'booked', null, 'คุณมายด์'),
     mk('fi', 0, 540, 's1', [], 'done', null, 'คุณต้นข้าว'),
     mk('fi', 0, 600, 's2', ['straight'], 'done', null, 'คุณแนน'),
-    mk('fi', 0, 750, 's1', ['massage'], 'awaitpay', null, 'คุณปิ่น'),
+    mk('fi', 0, 720, 's1', ['massage'], 'awaitpay', null, 'คุณปิ่น'),
     mk('fi', 0, 900, 's1', [], 'booked', null, 'คุณน้ำ'),
-    mk('s62', 1, 660, 's2', [], 'booked', null, 'คุณใบเตย'),
-    mk('s62', 1, 660, 's1', ['straight'], 'booked', null, 'คุณข้าวหอม'),
+    mk('s62', 1, 780, 's2', [], 'booked', null, 'คุณใบเตย'),
+    mk('s62', 1, 780, 's1', ['straight'], 'booked', null, 'คุณข้าวหอม'),
   ];
+  B.forEach((b, i) => { b.phone = b.phone || '08000001' + String(i).padStart(2, '0'); });
   S.bookings = B;
   const PAY = { 0: 'cash', 1: 'transfer', 2: 'cash', 10: 'transfer', 11: 'cash', 12: 'transfer' };
   B.forEach((b, i) => seedHistory(b, i, PAY[i]));
@@ -386,27 +436,47 @@ function seedHistory(b, i, method) {
   S.log.sort((a, b) => a.at.localeCompare(b.at));
 })();
 
+const LATE = 'เพื่อให้ทุกท่านได้รับบริการตรงเวลา ห้ามมาสายเกิน 10 นาทีค่ะ'; // the shop's own wording
+const LATE_EN = 'So that everyone is served on time, please do not arrive more than 10 minutes late.';
+const late = () => L(LATE, LATE_EN);
+const cutTxt = () => S.cutoffH ? L(`ก่อนนัด ${S.cutoffH} ชม.`, `up to ${S.cutoffH} h before your appointment`) : L('จนถึงเวลานัด', 'any time before your appointment');
+const canCancel = b => b.status === 'booked' && b.day * 1440 + b.start - NOW >= S.cutoffH * 60;
+const cancelBtn = b => `<button class="ghost" style="margin-top:8px;width:100%" data-act="c-askcancel" data-id="${b.id}" ${canCancel(b) ? '' : 'disabled'}>${canCancel(b) ? L('ยกเลิกคิวนี้', 'Cancel this booking') : L(`ยกเลิกเองได้${cutTxt()}เท่านั้น กรุณาทักแชทหรือโทรหาร้าน`, `You can cancel ${cutTxt()}. Please chat with or call the shop.`)}</button>`;
 const active = b => b.status !== 'cancelled' && b.status !== 'noshow';
-// a finished (paid) queue frees its stylist from now on, even if it ended earlier than booked
-const load = (br, day, t) => S.bookings.filter(b => b.br === br && b.day === day && active(b) && !(b.status === 'done' && day === 0 && t >= NOW) && b.start <= t && t < b.start + b.dur + S.buffer).length;
-const cap = (br, day) => day === 0 ? S.staff.filter(s => s.br === br && s.on).length : S.defaultCap;
-function fits(br, day, start, dur) {
-  const B = BR[br];
-  if (start < B.open || start + dur > B.close) return false;
-  const c = cap(br, day);
-  for (let t = start; t < Math.min(start + dur + S.buffer, B.close); t++) if (load(br, day, t) >= c) return false;
-  return true;
+// hours a stylist works that day, or null; someone called in on a day off covers the whole day
+function hoursOf(s, day, plan) {
+  const sh = S.shifts[s.br][s.week[wdOf(day)]];
+  if (day === 0 && !plan && s.on === false) return null;
+  return sh || (day === 0 && !plan && s.on ? [BR[s.br].open, BR[s.br].close] : null);
 }
-const slotOk = (br, day, t, dur) => !(day === 0 && t < NOW) && fits(br, day, t, dur);
-function overloads(br) {
-  const out = []; let from = null;
-  for (let t = NOW; t <= BR[br].close; t++) { // only warn about what staff can still act on
-    const over = t < BR[br].close && load(br, 0, t) > cap(br, 0);
-    if (over && from === null) from = t;
-    if (!over && from !== null) { out.push([from, t]); from = null; }
-  }
-  return out;
+// one customer per stylist per hour (plan = the weekly schedule, ignoring who turned up today)
+const cap = (br, day, t, plan) => S.staff.filter(s => { const h = s.br === br && hoursOf(s, day, plan); return h && h[0] <= t && t < h[1] && s.brk !== t; }).length;
+const load = (br, day, t) => S.bookings.filter(b => b.br === br && b.day === day && b.start === t && active(b)).length;
+const hoursIn = br => { const out = []; for (let t = BR[br].open; t < BR[br].close; t += DUR) out.push(t); return out; };
+const fits = (br, day, t) => t >= BR[br].open && t + DUR <= BR[br].close && load(br, day, t) < cap(br, day, t);
+// a customer standing in the shop may still take the round that has already started
+const slotOk = (br, day, t, walk) => !(day === 0 && (walk ? t + DUR <= NOW : t < NOW)) && fits(br, day, t);
+// join neighbouring hours with the same value: [[from, to, value], …]
+function runs(br, val) {
+  const out = [];
+  for (const t of hoursIn(br)) { const v = val(t), l = out[out.length - 1]; if (l && l[1] === t && l[2] === v) l[1] = t + DUR; else out.push([t, t + DUR, v]); }
+  return out.filter(r => r[2]);
 }
+const capRuns = (br, day, plan) => runs(br, t => cap(br, day, t, plan));
+// customers already finished are not waiting for anyone, so they never count toward the warning
+const overloads = (br, day) => runs(br, t => !(day === 0 && t + DUR <= NOW) && S.bookings.filter(b => b.br === br && b.day === day && b.start === t && (b.status === 'booked' || b.status === 'inprog')).length > cap(br, day, t));
+// loyalty: one point per paid visit, added by the system when the queue closes; REWARD points = one free wash + blow-dry
+// a LINE customer's points belong to the LINE account, everyone else's to the phone number
+const REWARD = 10;
+const ptKey = b => b.acct || S.link[digits(b.phone)] || digits(b.phone);
+const ptsOf = key => S.pts[key] || 0;
+const ptsFree = key => ptsOf(key) - REWARD * S.bookings.filter(b => b.pkg && ptKey(b) === key && ['booked', 'inprog', 'awaitpay'].includes(b.status)).length; // points promised to an open queue can't be spent twice
+function closePts(b) {
+  const key = ptKey(b), n = b.pkg ? -REWARD : 1; S.pts[key] = ptsOf(key) + n;
+  logEv(stamp(), b.br, 'ระบบ', b.pkg ? 'ใช้แต้ม' : 'ได้แต้ม', `${b.id} ${b.name}: ${n > 0 ? '+' : ''}${n} รวม ${S.pts[key]} แต้ม`);
+}
+// one waiting queue per customer; a queue that is being served no longer counts, so they can book the next visit
+const heldBy = phone => S.bookings.find(b => b.status === 'booked' && b.phone && digits(b.phone) === digits(phone));
 const svcLine = b => SV[b.svc].name + (b.addons.length ? ' + ' + b.addons.map(k => AD[k].name).join(', ') : '');
 const kioskWho = br => 'iPad ' + BR[br].name;
 
@@ -415,100 +485,131 @@ function renderCust() {
   const fresh = renderCust.screen !== S.c.screen; // keep scroll position while picking options, reset it on a new screen
   renderCust.screen = S.c.screen;
   renderCustScreen();
-  if (fresh) $('#custApp').scrollTop = 0;
+  if (fresh) { $('#custApp').scrollTop = 0; scrollTo(0, 0); } // on a real phone the page itself scrolls
 }
+// the customer's own points, and the free wash as soon as there are enough
+function ptsBox() {
+  const c = S.c, n = ptsFree(c.acct), kept = ptsOf(c.acct) - n, s1 = c.svc === 's1', dots = Math.max(0, Math.min(n, REWARD));
+  return `<div class="pkg" id="ptsBox"><div class="num" style="width:40px;height:40px;border-radius:50%;background:var(--olive-d);color:#F8F5EF;display:grid;place-items:center;flex:none;font-size:17px">★</div>
+    <div><b>${L(`แต้มสะสม ${n} แต้ม`, `${n} point${n === 1 ? '' : 's'}`)}</b><div aria-hidden="true" style="letter-spacing:2px;font-size:12px">${'●'.repeat(dots)}${'○'.repeat(REWARD - dots)}</div>
+      <div class="small">${n < REWARD ? L(`อีก ${REWARD - n} แต้ม ได้สระไดร์ฟรี 1 ครั้ง`, `${REWARD - n} more for a free wash + blow-dry`) : s1 ? L('ครบแล้ว ใช้สระไดร์ฟรีได้เลย', 'You have a free wash + blow-dry') : L('ใช้ได้กับบริการสระ + ไดร์', 'Free visit is for wash + blow-dry only')}${kept ? L(`<br>กันไว้ ${kept} แต้มสำหรับคิวฟรีที่จองแล้ว`, `<br>${kept} points are set aside for your free booking`) : ''}</div>
+      ${n < REWARD ? '' : `<label><input type="checkbox" data-set="usePkg" ${usePts() ? 'checked' : ''} ${s1 ? '' : 'disabled'}> ${L(`ใช้ ${REWARD} แต้ม สระไดร์ฟรี`, `Use ${REWARD} points for a free wash`)}</label>`}</div></div>`;
+}
+function ptsMsg(b) {
+  const n = ptsOf(ptKey(b));
+  if (b.pkg) return L(`ใช้ ${REWARD} แต้ม เหลือ ${n} แต้ม`, `Used ${REWARD} points, ${n} left`);
+  return L(`ได้ 1 แต้ม รวม ${n} แต้ม`, `+1 point, ${n} in total`) + (ptsFree(ptKey(b)) >= REWARD ? '<br><b>' + L('ครบแล้ว จองครั้งหน้าสระไดร์ฟรีได้เลย', 'Your next wash + blow-dry is free') + '</b>' : '');
+}
+const usePts = () => S.c.usePkg && S.c.svc === 's1' && ptsFree(S.c.acct) >= REWARD;
 function renderCustScreen() {
   const c = S.c, el = $('#custApp');
+  el.lang = c.lang;
   $('.phone').classList.toggle('dark', c.screen === 'chat');
-  const head = (back) => `<div class="ph-head">${back ? '<button class="back" data-act="c-chat">‹ แชท</button>' : ''}${LEAF('')}${LEAF('r')}<div class="logo">sōna</div><div class="tag">— hair wash &amp; blow dry —</div></div>`;
+  const head = (back) => `<div class="ph-head">${back ? `<button class="back" data-act="c-chat">‹ ${L('แชท', 'Chat')}</button>` : ''}<button class="back lang" data-act="c-lang" lang="${L('en', 'th')}">${L('English', 'ภาษาไทย')}</button>${LEAF('')}${LEAF('r')}<div class="logo">sōna</div><div class="tag">— hair wash &amp; blow dry —</div></div>`;
   if (c.screen === 'chat') {
     const waiting = c.mine.filter(b => (b.status === 'inprog' || b.status === 'awaitpay') && b.price > 0);
-    el.innerHTML = `<div class="lc-head"><span>‹</span><div><b>sona hair wash</b><small>ตอบกลับอัตโนมัติ</small></div></div>
+    el.innerHTML = `<div class="lc-head"><span>‹</span><div><b>sona hair wash</b><small>${L('ตอบกลับอัตโนมัติ', 'Auto reply')}</small></div></div>
       <div class="lc-body" id="lcBody">${c.msgs.map(m => `<div class="bub ${m.from}${m.flex ? ' flex' : ''}">${m.html}</div>`).join('')}
-        ${waiting.map(b => `<button class="slipbtn" data-act="c-slip" data-id="${b.id}">📎 ส่งรูปสลิปโอน ${baht(b.price)} (จำลอง)</button>`).join('')}</div>
+        ${waiting.map(b => `<button class="slipbtn" data-act="c-slip" data-id="${b.id}">📎 ${L('ส่งรูปสลิปโอน', 'Send transfer slip')} ${baht(b.price)} ${L('(จำลอง)', '(demo)')}</button>`).join('')}</div>
       <div class="rich">
         <button class="rm book ${c.mine.length ? '' : 'hint'}" data-act="c-open"><span><b>จองคิว</b>Book now</span></button>
-        <button class="rm" data-act="c-myq"><span><b>คิวของฉัน</b>${c.mine.filter(b => active(b) && b.status !== 'done').length} คิว</span></button>
-        <div class="rm"><span>📍 วิธีเดินทาง<br>สุขุมวิท 62/1</span></div>
-        <div class="rm"><span>📍 วิธีเดินทาง<br>แฟชั่นไอซ์แลนด์</span></div>
+        <button class="rm" data-act="c-myq"><span><b>คิวของฉัน</b>My bookings (${c.mine.filter(b => active(b) && b.status !== 'done').length})</span></button>
+        <div class="rm"><span>📍 ${L('วิธีเดินทาง', 'Directions')}<br>${cName(BR.s62)}</span></div>
+        <div class="rm"><span>📍 ${L('วิธีเดินทาง', 'Directions')}<br>${cName(BR.fi)}</span></div>
         <div class="rm"><span>เมนูบริการ<br>Our Menu</span></div>
-      </div><div class="lc-foot">เมนู ▾</div>`;
+      </div><div class="lc-foot">${L('เมนู', 'Menu')} ▾</div>`;
     const lb = $('#lcBody'); lb.scrollTop = lb.scrollHeight;
     return;
   }
   if (c.screen === 'myq') {
     const list = c.mine.slice().reverse();
-    el.innerHTML = head(true) + `<div class="ph-body"><h2>คิวของฉัน</h2>
+    el.innerHTML = head(true) + `<div class="ph-body"><h2>${L('คิวของฉัน', 'My bookings')}</h2>${ptsBox().replace(/<label>.*?<\/label>/s, '')}
       ${list.length ? list.map(b => {
-        const can = active(b) && b.status === 'booked' && b.day * 1440 + b.start - NOW >= S.cutoffH * 60;
-        return `<div class="ticket" style="text-align:left"><div class="sec-t"><span>${b.id}</span><span class="pill st-${b.status}">${STATUS[b.status]}</span></div>
-          <div><b>${dayLabel(b.day)} · ${fmt(b.start)}–${fmt(b.start + b.dur)}</b> · ${BR[b.br].name}</div><div class="small">${svcLine(b)} · ${baht(b.price)}</div>
-          ${b.status === 'booked' ? `<button class="ghost" style="margin-top:8px;width:100%" data-act="c-cancel" data-id="${b.id}" ${can ? '' : 'disabled'}>${can ? 'ยกเลิกคิวนี้' : `ยกเลิกได้ก่อนนัด ${S.cutoffH} ชม. เท่านั้น`}</button>` : ''}</div>`;
-      }).join('') : '<p class="muted">ยังไม่มีคิว</p>'}</div>`;
+        return `<div class="ticket" style="text-align:left"><div class="sec-t"><span>${b.id}</span><span class="pill st-${b.status}">${L(STATUS, STATUS_EN)[b.status]}</span></div>
+          <div><b>${cDay(b.day)} · ${fmt(b.start)}–${fmt(b.start + b.dur)}</b> · ${cName(BR[b.br])}</div><div class="small">${cSvc(b)} · ${baht(b.price)}</div>
+          ${b.status === 'booked' ? `<button class="ghost" style="margin-top:8px;width:100%" data-act="care-edit" data-cust="1" data-id="${b.id}">🔒 ${b.care ? L('แก้หรือยกเลิกเรื่องการดูแลเป็นพิเศษ', 'Change or remove special care') : L('แจ้งเรื่องการดูแลเป็นพิเศษ', 'Ask for special care')}</button>` + cancelBtn(b) : ''}</div>`;
+      }).join('') : `<p class="muted">${L('ยังไม่มีคิว', 'No bookings yet')}</p>`}</div>`;
     return;
   }
   if (c.screen === 'done') {
     const b = c.last;
     el.innerHTML = head(false) + `<div class="ph-body">
-      <div style="text-align:center"><div style="font-size:40px;color:var(--ok)">✓</div><h2>จองคิวสำเร็จ</h2></div>
-      <div class="ticket"><div class="small muted">รหัสจอง</div><div class="code">${b.id}</div>
-        <div><b>${dayLabel(b.day)} · ${fmt(b.start)}–${fmt(b.start + b.dur)}</b></div>
-        <div class="small">สาขา${BR[b.br].name} · ${svcLine(b)}</div>
-        <div class="small muted">ชำระที่ร้าน ${baht(b.price)} (เงินสดหรือโอน)${b.pkg ? ' · ใช้รางวัลสระไดร์ฟรีจากบัตรสะสมแต้ม' : ''}</div></div>
-      <p class="small muted" style="margin:0">ส่งรายละเอียดเข้าแชท LINE ของร้านแล้ว · ยกเลิกหรือเลื่อนได้ก่อนนัด ${S.cutoffH} ชม. ที่ปุ่ม "คิวของฉัน"</p>
-      <button class="primary" data-act="c-chat">กลับไปที่แชท</button></div>`;
+      <div style="text-align:center"><div style="font-size:40px;color:var(--ok)">✓</div><h2>${L('จองคิวสำเร็จ', 'Booking confirmed')}</h2></div>
+      <div class="ticket"><div class="small muted">${L('รหัสจอง', 'Booking code')}</div><div class="code">${b.id}</div>
+        <div><b>${cDay(b.day)} · ${fmt(b.start)}–${fmt(b.start + b.dur)}</b></div>
+        <div class="small">${L('สาขา', '')}${cName(BR[b.br])} · ${cSvc(b)}</div>
+        <div class="small muted">${b.price ? L(`ชำระที่ร้าน ${baht(b.price)} (เงินสดหรือโอน)`, `Pay ${baht(b.price)} at the shop (cash or Thai bank transfer)`) : L('ไม่ต้องชำระเงิน', 'Nothing to pay')}${b.pkg ? L(` · ใช้ ${REWARD} แต้ม สระไดร์ฟรี`, ` · free wash with ${REWARD} points`) : ''}</div>
+        ${b.care ? `<div class="small">🔒 ${L('แจ้งเรื่องการดูแลเป็นพิเศษให้พนักงานแล้ว', 'The staff have your special care request')}</div>` : ''}</div>
+      <div class="warn" style="margin:0">⏰ ${late()}</div>
+      <p class="small muted" style="margin:0">${L(`ส่งรายละเอียดเข้าแชท LINE ของร้านแล้ว · ถ้ามาไม่ได้ ยกเลิกได้${cutTxt()} ที่นี่หรือที่ปุ่ม "คิวของฉัน"`, `The details are in your LINE chat. If you can't come, cancel ${cutTxt()} here or under "My bookings".`)}</p>
+      <button class="primary" data-act="c-chat">${L('กลับไปที่แชท', 'Back to chat')}</button>${b.status === 'booked' ? cancelBtn(b) : ''}</div>`;
+    return;
+  }
+  const held = c.mine.find(b => b.status === 'booked');
+  if (held) {
+    el.innerHTML = head(true) + `<div class="ph-body"><h2>${L('มีคิวที่จองไว้แล้ว', 'You already have a booking')}</h2>
+      <div class="ticket"><div class="code">${held.id}</div><b>${cDay(held.day)} · ${fmt(held.start)}–${fmt(held.start + held.dur)}</b><div class="small">${L('สาขา', '')}${cName(BR[held.br])} · ${cSvc(held)}</div></div>
+      <p class="small muted" style="margin:0">${L(`จองได้ครั้งละ 1 คิว ถ้าอยากเปลี่ยนวันหรือเวลา ให้ยกเลิกคิวนี้ก่อนแล้วจองใหม่ ยกเลิกเองได้${cutTxt()}`, `You can hold one booking at a time. To change the day or time, cancel this one and book again. You can cancel ${cutTxt()}.`)}</p>
+      <button class="primary" data-act="c-myq">${L('ดูคิวของฉัน', 'See my bookings')}</button>${cancelBtn(held)}</div>`;
     return;
   }
   // booking form
-  const dur = durOf(c.svc, c.addons), B = BR[c.br];
+  const B = BR[c.br];
   let slots = '';
-  for (let t = B.open; t < B.close; t += 30) slots += `<button class="slot ${c.time === t ? 'on' : ''}" data-act="c-time" data-t="${t}" ${slotOk(c.br, c.day, t, dur) ? '' : 'disabled'}>${fmt(t)}</button>`;
-  const days = `<div class="days">${[0, 1, 2, 3, 4, 5, 6].map(d => `<button class="day ${c.day === d ? 'on' : ''}" data-act="c-day" data-d="${d}">${d === 0 ? 'วันนี้' : dayLabel(d).split(' ')[0]}<br><b>${dayLabel(d).split(' ')[1]}</b></button>`).join('')}</div>`;
-  const slotBox = S.paused ? '<div class="warn">ร้านปิดรับจองออนไลน์ชั่วคราว กรุณาทักแชทหรือโทรหาร้าน</div>' : `<div class="slots">${slots}</div><div class="small muted" style="margin-top:6px">ช่วงที่ขีดฆ่า = คิวเต็ม หรือเวลาไม่พอก่อนร้านปิด</div>`;
-  const price = priceOf(c.svc, c.addons, c.usePkg && c.svc === 's1');
+  for (const t of hoursIn(c.br)) slots += `<button class="slot ${c.time === t ? 'on' : ''}" data-act="c-time" data-t="${t}" ${slotOk(c.br, c.day, t) ? '' : 'disabled'}>${fmt(t)}</button>`;
+  const days = `<div class="days">${[0, 1, 2, 3, 4, 5, 6].map(d => `<button class="day ${c.day === d ? 'on' : ''}" data-act="c-day" data-d="${d}">${d === 0 ? L('วันนี้', 'Today') : cDay(d).split(' ')[0]}<br><b>${cDay(d).split(' ')[1]}</b></button>`).join('')}</div>`;
+  const slotBox = S.paused ? `<div class="warn">${L('ร้านปิดรับจองออนไลน์ชั่วคราว กรุณาทักแชทหรือโทรหาร้าน', 'Online booking is paused. Please chat with or call the shop.')}</div>` : `<div class="slots">${slots}</div><div class="small muted" style="margin-top:6px">${L('ช่วงที่ขีดฆ่า = คิวเต็ม หรือไม่มีช่างเข้ากะ', 'Crossed out = full or no stylist on duty')}</div>`;
+  const price = priceOf(c.svc, c.addons, usePts());
+  const rules = `<div class="warn" style="margin:0">⏰ ${late()}</div>
+    <div class="notice">⚠ ${L('ไม่รับสระผมต่อทุกรูปแบบ · เพื่อสุขอนามัยของลูกค้าทุกท่าน', 'We do not wash hair extensions of any kind, for hygiene reasons')}</div>`;
+  const phonePh = '08x-xxx-xxxx', phoneHint = `<span class="small muted">${L('เบอร์ต่างประเทศ ขึ้นต้นด้วย + และรหัสประเทศ', 'Non-Thai number: start with + and the country code')}</span>`;
   if (S.lean && !c.more) {
     // lean: last visit's branch, service and phone are already filled in, so a returning customer only picks a time
     const known = phoneValid(c.phone) && !c.editPhone;
     el.innerHTML = head(true) + `<div class="ph-body">
-      <div class="card prev"><div class="small muted">จองแบบครั้งก่อน</div><b>${svcLine({ svc: c.svc, addons: c.addons })}</b>
-        <div class="small">สาขา${B.name} · ${dur} นาที · ${baht(price)}</div>
-        <button class="linkbtn" data-act="c-more">เปลี่ยนสาขา / บริการ / Add-on</button></div>
-      <div><div class="sec-t">เลือกวันและเวลา</div>${days}<div style="margin-top:8px">${slotBox}</div></div>
-      ${known ? `<div class="small muted">ยืนยันด้วยเบอร์ ${c.phone.replace(/\D/g, '').replace(/^(\d{3})\d+(\d{4})$/, '$1-xxx-$2')} <button class="linkbtn" data-act="c-editphone">แก้</button></div>`
-        : `<label class="field">เบอร์โทร (กรอกครั้งแรกครั้งเดียว)<input data-set="phone" inputmode="tel" placeholder="08x-xxx-xxxx" value="${esc(c.phone)}"></label>`}
-      <div class="notice">⚠ ไม่รับสระผมต่อทุกรูปแบบ · เพื่อสุขอนามัยของลูกค้าทุกท่าน</div>
-      <button class="primary" data-act="c-book" ${c.time !== null && phoneValid(c.phone) && !S.paused ? '' : 'disabled'}>${c.time !== null ? `ยืนยันจอง ${dayLabel(c.day)} ${fmt(c.time)} · ${baht(price)}` : 'เลือกเวลาก่อน'}</button>
+      <div class="card prev"><div class="small muted">${L('จองแบบครั้งก่อน', 'Same as last time')}</div><b>${cSvc({ svc: c.svc, addons: c.addons })}</b>
+        <div class="small">${L('สาขา', '')}${cName(B)} · ${L('1 ชั่วโมง', '1 hour')} · ${baht(price)}</div>
+        <button class="linkbtn" data-act="c-more">${L('เปลี่ยนสาขา / บริการ / Add-on', 'Change branch / service / add-on')}</button></div>
+      <div><div class="sec-t">${L('เลือกวันและเวลา', 'Pick a day and time')}</div>${days}<div style="margin-top:8px">${slotBox}</div></div>
+      ${ptsBox()}
+      ${known ? `<div class="small muted">${L('ยืนยันด้วยเบอร์', 'Phone')} ${digits(c.phone).replace(/^(\d{3})\d+(\d{4})$/, '$1-xxx-$2')} <button class="linkbtn" data-act="c-editphone">${L('แก้', 'Edit')}</button></div>`
+        : `<label class="field">${L('เบอร์โทร (กรอกครั้งแรกครั้งเดียว)', 'Phone (first time only)')}<input data-set="phone" inputmode="tel" placeholder="${phonePh}" value="${esc(c.phone)}">${phoneHint}</label>`}
+      ${careBox(c.care, 'c', L)}
+      ${rules}
+      <button class="primary" data-act="c-book" ${c.time !== null && phoneValid(c.phone) && !S.paused ? '' : 'disabled'}>${c.time !== null ? `${L('ยืนยันจอง', 'Confirm')} ${cDay(c.day)} ${fmt(c.time)} · ${baht(price)}` : L('เลือกเวลาก่อน', 'Pick a time first')}</button>
     </div>`;
     return;
   }
   el.innerHTML = head(true) + `<div class="ph-body">
-    <div><div class="sec-t">1. เลือกสาขา</div><div class="brs">
-      ${Object.entries(BR).map(([k, b]) => `<button class="${c.br === k ? 'on' : ''}" data-act="c-br" data-k="${k}"><b>${b.name}</b><br><span class="small muted">${fmt(b.open)}–${fmt(b.close)}</span></button>`).join('')}</div></div>
-    <div class="pkg"><div class="num" style="width:40px;height:40px;border-radius:50%;background:var(--olive-d);color:#F8F5EF;display:grid;place-items:center;flex:none;font-size:17px">★</div><div><b>บัตรสะสมแต้ม LINE</b><div class="small">ครบ 10 แต้ม สระไดร์ฟรี · พนักงานเช็กสิทธิ์ที่ร้าน</div></div>
-      <label><input type="checkbox" data-set="usePkg" ${c.usePkg ? 'checked' : ''} ${c.svc === 's1' ? '' : 'disabled'}> ใช้รางวัลฟรี</label></div>
-    <div><div class="sec-t">2. เลือกบริการ</div><div style="display:grid;gap:8px">
-      ${Object.entries(SV).map(([k, s]) => `<button class="svc ${c.svc === k ? 'on' : ''}" data-act="c-svc" data-k="${k}"><span class="ic">${ICON[k]}</span><span><span class="nm">${s.name}</span><br><span class="small muted">${s.desc} · ${s.min} นาที</span></span><span class="p">${s.price}.-<small>${k === 's1' ? 'ทุกความยาว' : 'Cool &amp; Refresh'}</small></span></button>`).join('')}
+    <div><div class="sec-t">1. ${L('เลือกสาขา', 'Branch')}</div><div class="brs">
+      ${Object.entries(BR).map(([k, b]) => `<button class="${c.br === k ? 'on' : ''}" data-act="c-br" data-k="${k}"><b>${cName(b)}</b><br><span class="small muted">${fmt(b.open)}–${fmt(b.close)}</span></button>`).join('')}</div></div>
+    ${ptsBox()}
+    <div><div class="sec-t">2. ${L('เลือกบริการ', 'Service')}</div><div style="display:grid;gap:8px">
+      ${Object.entries(SV).map(([k, s]) => `<button class="svc ${c.svc === k ? 'on' : ''}" data-act="c-svc" data-k="${k}"><span class="ic">${ICON[k]}</span><span><span class="nm">${cName(s)}</span><br><span class="small muted">${L(s.desc, s.descEn)}</span></span><span class="p">${s.price}.-<small>${L(s.tag, s.tagEn)}</small></span></button>`).join('')}
     </div></div>
-    <div><div class="sec-t"><span>3. <span class="tagpill">ADD-ON</span> บริการเสริม</span></div><div class="card" style="padding:4px 12px">
-      ${SV[c.svc].addons.map(k => `<label class="add"><input type="checkbox" data-act="c-add" data-k="${k}" ${c.addons.includes(k) ? 'checked' : ''}> <span class="nm">${AD[k].name}<small>${AD[k].min ? '+' + AD[k].min + ' นาที' : 'ไม่เพิ่มเวลา'}</small></span><span class="lead"></span><span class="r">+${AD[k].price}.-</span></label>`).join('')}
+    <div><div class="sec-t"><span>3. <span class="tagpill">ADD-ON</span> ${L('บริการเสริม', 'Extras')}</span></div><div class="card" style="padding:4px 12px">
+      ${SV[c.svc].addons.map(k => `<label class="add"><input type="checkbox" data-act="c-add" data-k="${k}" ${c.addons.includes(k) ? 'checked' : ''}> <span class="nm">${cName(AD[k])}</span><span class="lead"></span><span class="r">+${AD[k].price}.-</span></label>`).join('')}
     </div></div>
-    <div><div class="sec-t">4. เลือกวัน</div>${days}</div>
-    <div><div class="sec-t"><span>5. เลือกเวลา</span><span class="small muted">ใช้เวลารวม ${dur} นาที</span></div>${slotBox}</div>
+    <div><div class="sec-t">4. ${L('เลือกวัน', 'Day')}</div>${days}</div>
+    <div><div class="sec-t"><span>5. ${L('เลือกเวลา', 'Time')}</span><span class="small muted">${L('คิวละ 1 ชั่วโมง รวม Add-on', '1 hour, add-ons included')}</span></div>${slotBox}</div>
     <div style="display:grid;gap:8px">
-      <label class="field">ชื่อ (จาก LINE)<input data-set="name" value="${esc(c.name)}"></label>
-      <label class="field">เบอร์โทร (ใช้ยืนยันตอนยกเลิก/เลื่อน)<input data-set="phone" inputmode="tel" placeholder="08x-xxx-xxxx" value="${esc(c.phone)}"></label></div>
-    <div class="notice">⚠ ไม่รับสระผมต่อทุกรูปแบบ · เพื่อสุขอนามัยของลูกค้าทุกท่าน</div>
-    <div class="sum"><span>${c.time !== null ? dayLabel(c.day) + ' · ' + fmt(c.time) : 'ยังไม่ได้เลือกเวลา'}<br><span class="small muted">${BR[c.br].name} · ${dur} นาที</span></span><b>${baht(price)}</b></div>
-    <button class="primary" data-act="c-book" ${c.time !== null && phoneValid(c.phone) && !S.paused ? '' : 'disabled'}>ยืนยันการจอง</button>
+      <label class="field">${L('ชื่อ (จาก LINE)', 'Name (from LINE)')}<input data-set="name" value="${esc(c.name)}"></label>
+      <label class="field">${L('เบอร์โทร (ให้ร้านติดต่อเรื่องคิว)', 'Phone (so the shop can reach you)')}<input data-set="phone" inputmode="tel" placeholder="${phonePh}" value="${esc(c.phone)}">${phoneHint}</label></div>
+    ${careBox(c.care, 'c', L)}
+    ${rules}
+    <div class="sum"><span>${c.time !== null ? cDay(c.day) + ' · ' + fmt(c.time) : L('ยังไม่ได้เลือกเวลา', 'No time picked yet')}<br><span class="small muted">${cName(B)} · ${L('1 ชั่วโมง', '1 hour')}</span></span><b>${baht(price)}</b></div>
+    <button class="primary" data-act="c-book" ${c.time !== null && phoneValid(c.phone) && !S.paused ? '' : 'disabled'}>${L('ยืนยันการจอง', 'Confirm booking')}</button>
   </div>`;
 }
 
 /* ---------- iPad kiosk ---------- */
 // the shop doesn't pick a stylist per queue: whoever is free starts it, capacity = stylists on duty
 // lean iPad: pay straight from the row; a LINE customer's transfer needs no tap (the slip in LINE closes the queue)
-const leanPay = b => b.price === 0
-  ? `<button class="btn-s pay" data-act="p-method" data-m="package" data-id="${b.id}">ปิดคิว (รางวัลฟรี)</button>`
-  : `<button class="btn-s pay" data-act="p-method" data-m="cash" data-id="${b.id}">💵 เงินสด</button>${b.src === 'line' ? '' : `<button class="btn-s pay" data-act="p-method" data-m="transfer" data-id="${b.id}">📲 โอน</button>`}`;
+// a customer with enough points can use them at the counter too, or change their mind
+const ptsBtn = b => b.svc !== 's1' || (!b.pkg && ptsFree(ptKey(b)) < REWARD) ? '' : `<button class="btn-s" data-act="k-pts" data-id="${b.id}">${b.pkg ? 'ไม่ใช้แต้มครั้งนี้' : `★ ใช้ ${REWARD} แต้ม สระฟรี`}</button>`;
+const leanPay = b => ptsBtn(b) + (b.price === 0
+  ? `<button class="btn-s pay" data-act="p-method" data-m="package" data-id="${b.id}">ปิดคิว (ใช้แต้ม)</button>`
+  : `<button class="btn-s pay" data-act="p-method" data-m="cash" data-id="${b.id}">💵 เงินสด</button>${b.src === 'line' ? '' : `<button class="btn-s pay" data-act="p-method" data-m="transfer" data-id="${b.id}">📲 โอน</button>`}`);
 const editBtn = b => `<button class="btn-s" data-act="k-edit" data-id="${b.id}">แก้รายการ</button>`;
 // soft two-note chime when a transfer is confirmed: no spoken amount, so the shop stays quiet
 function chime() {
@@ -519,49 +620,75 @@ function chime() {
       o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.5); });
   } catch (e) { /* no audio in this browser: the on-screen notice is enough */ }
 }
-function walkBox(br) {
-  const start = Math.ceil(NOW / 5) * 5, dur = durOf('s1', []), open = fits(br, 0, start, dur);
-  return `<div class="card" id="walkBox"><h3>Walk-in · ${SV.s1.name} ${dur} นาที</h3>
-    ${open ? `<button class="primary" data-act="l-walk">รับ Walk-in เริ่มทำเลย</button>`
-      : `<p class="small" style="margin:0">ตอนนี้คิวเต็ม เริ่มทำทันทีไม่ได้</p>`}
-    <button class="linkbtn" data-act="k-walkin">บริการอื่น / เลือกเวลาเอง</button></div>`;
-}
+const srcRows = list => Object.keys(SRC).map(k => `<div class="row small"><span class="src s-${k}">${SRC[k]}</span><b>${list.filter(b => b.src === k && active(b)).length} คิว</b></div>`).join('');
 function renderKiosk() {
   const br = S.kBr;
-  const today = S.bookings.filter(b => b.br === br && b.day === 0).sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
-  const paidIn = today.filter(b => b.pay && b.pay.method === 'transfer').sort((a, b) => b.pay.at.localeCompare(a.pay.at));
+  const kd = S.kDay, today = S.bookings.filter(b => b.br === br && b.day === kd).sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
+  const paidIn = S.bookings.filter(b => b.br === br && b.day === 0 && b.pay && b.pay.method === 'transfer').sort((a, b) => b.pay.at.localeCompare(a.pay.at));
   const counts = Object.keys(STATUS).map(k => [k, today.filter(b => b.status === k).length]).filter(x => x[1]);
   $('#navBadge').innerHTML = S.unread ? `<span class="badge">${S.unread}</span>` : '';
   $('#kioskApp').innerHTML = `<div class="k-top"><span class="logo">sōna</span>
       <select data-set="kBr" aria-label="สาขา">${Object.entries(BR).map(([k, b]) => `<option value="${k}" ${k === br ? 'selected' : ''}>สาขา${b.name}</option>`).join('')}</select>
-      <span class="muted small">${dayLabel(0)} · ${fmt(NOW)}</span>
+      <select data-set="kDay" aria-label="วันที่แสดง">${[0, 1, 2, 3, 4, 5, 6].map(d => `<option value="${d}" ${d === kd ? 'selected' : ''}>${d ? '' : 'วันนี้ '}${dayLabel(d)} · ${S.bookings.filter(b => b.br === br && b.day === d && active(b)).length} คิว</option>`).join('')}</select>
+      <span class="muted small">${fmt(NOW)}</span>
       <span class="kview">${[['list', '☰ รายการ'], ['cal', '📅 ปฏิทิน']].map(([k, t]) => `<button data-act="k-view" data-k="${k}" class="${S.kView === k ? 'on' : ''}">${t}</button>`).join('')}</span>
       <button class="bell" data-act="k-bell">🔔 ${S.unread ? `<span class="badge">${S.unread}</span>` : ''}</button></div>
     <div class="k-grid"><div class="k-side">
-      <div class="card"><h3>ช่างที่มาทำงานวันนี้</h3><div class="chips">
-        ${S.staff.filter(s => s.br === br).map(s => `<button class="chip ${s.on ? 'on' : ''}" data-act="k-staff" data-id="${s.id}">${s.on ? '✓ ' : ''}${s.name}</button>`).join('')}</div>
-        <p class="small" style="margin:8px 0 0">รับคิวซ้อนกันได้สูงสุด <b>${cap(br, 0)}</b> คิว/ช่วงเวลา</p></div>
-      ${S.lean ? walkBox(br) : '<button class="primary" data-act="k-walkin">+ ลูกค้า Walk-in</button>'}
-      <button class="primary" style="background:#4E6E8E" data-act="k-phone">+ คิวจากโทรศัพท์ / แชท</button>
+      <div class="card"><h3>พนักงานวันนี้</h3><div class="chips">
+        ${S.staff.filter(s => s.br === br).map(s => { const h = hoursOf(s, 0); return `<button class="chip ${h ? 'on' : ''}" data-act="k-staff" data-id="${s.id}" aria-pressed="${!!h}">${h ? '✓ ' : ''}${esc(s.name)}<small>${h ? `${fmt(h[0])}–${fmt(h[1])}` : 'ไม่อยู่'}</small></button>`; }).join('')}</div>
+        <div style="margin-top:8px">${capRuns(br, 0).map(([a, b, n]) => `<div class="row small"><span>${fmt(a)}–${fmt(b)}</span><b>รับได้ ชม. ละ ${n} คน</b></div>`).join('') || '<p class="small" style="margin:0">วันนี้ไม่มีคนเข้ากะ รับคิวไม่ได้</p>'}</div>
+        <p class="small muted" style="margin:6px 0 0">ขึ้นตามกะที่เจ้าของร้านตั้งไว้ ถ้าใครลาหรือมาเสริม แตะที่ชื่อ</p></div>
+      <button class="primary" data-act="k-walkin">+ ลูกค้า Walk-in</button>
+      <button class="primary" style="background:#4E6E8E" data-act="k-phone">+ จองทางโทร / แชท</button>
       <div class="card" id="paidBox"><h3>เงินโอนเข้าวันนี้</h3>${paidIn.length ? paidIn.slice(0, 4).map((b, i) => `<div class="row small ${i === 0 && S.justPaid === b.id ? 'fresh' : ''}"><span>${b.pay.at} · ${esc(b.name)}</span><b class="okt">✓ ${baht(b.pay.amount)}</b></div>`).join('') : '<p class="small muted" style="margin:0">ยังไม่มี</p>'}
         <p class="small muted" style="margin:6px 0 0">ลูกค้าส่งสลิปใน LINE ระบบตรวจแล้วขึ้นที่นี่เอง ไม่ต้องดูสลิป</p></div>
-      <div class="card"><h3>สรุปวันนี้</h3>${counts.map(([k, n]) => `<div class="row small"><span class="pill st-${k}">${STATUS[k]}</span><b>${n}</b></div>`).join('')}</div>
+      <div class="card"><h3>สรุป${kd ? dayLabel(kd) : 'วันนี้'}</h3>${counts.map(([k, n]) => `<div class="row small"><span class="pill st-${k}">${STATUS[k]}</span><b>${n}</b></div>`).join('')}
+        <h3 style="margin-top:12px">ลูกค้ามาจากทางไหน</h3><div id="srcBox">${srcRows(today)}</div></div>
     </div><div>
-      ${overloads(br).map(([a, b]) => `<div class="warn">⚠️ ช่วง <b>${fmt(a)}–${fmt(b)}</b> มีคิวมากกว่าช่างที่มาทำงาน (${cap(br, 0)} คน) · ระบบปิดรับจองช่วงนี้แล้ว กรุณาโทรขอเลื่อนเวลาลูกค้า</div>`).join('')}
+      ${kd ? `<div class="okbox" style="margin-bottom:10px">กำลังดูคิวล่วงหน้า <b>${dayLabel(kd)}</b>${today.some(active) ? '' : ' · ยังไม่มีคิว'}</div>` : ''}
+      ${overloads(br, kd).map(([a, b]) => `<div class="warn">⚠️ ช่วง <b>${fmt(a)}–${fmt(b)}</b> มีคิวมากกว่าพนักงานที่อยู่กะ · ระบบปิดรับจองช่วงนี้แล้ว กรุณาโทรขอเลื่อนเวลาลูกค้า</div>`).join('')}
       ${S.kView === 'cal' ? calView(br, today) : today.map(b => {
         const acts = kActs(b);
         return `<div class="q ${b.status} ${b.status === 'done' ? 'past' : ''}">
           <div><div class="t">${fmt(b.start)}</div><div class="small muted">ถึง ${fmt(b.start + b.dur)}</div></div>
-          <div><div><b>${esc(b.name)}</b> <span class="src s-${b.src}">${SRC[b.src]}</span></div>
-            <div class="small muted">${svcLine(b)} · ${baht(b.price)}${b.pkg ? ' · ใช้รางวัลสะสมแต้ม' : ''}</div>
+          <div><div><b>${esc(b.name)}</b> <span class="src s-${b.src}">${SRC[b.src]}</span>${tel(b)}${careBtn(b)}</div>
+            <div class="small muted">${svcLine(b)} · ${baht(b.price)}${b.pkg ? ' · ใช้แต้มสระฟรี' : ''}</div>
             <div class="small"><span class="pill st-${b.status}">${STATUS[b.status]}</span>${b.status === 'inprog' && b.src === 'line' && b.price ? '<span class="muted"> · ถ้าโอน ระบบปิดคิวเองเมื่อลูกค้าส่งสลิปใน LINE</span>' : ''}
             ${b.status === 'awaitpay' ? `<span class="muted"> · ${b.src === 'line' ? 'รอลูกค้าส่งสลิปในแชท LINE' : 'ลูกค้าไม่ได้จองทาง LINE ให้สแกนสลิปจาก iPad'}</span>` : ''}</div></div>
           <div class="act">${acts}</div></div>`;
       }).join('')}
     </div></div>`;
 }
+// needed to call people when a stylist is off, or a walk-in who stepped out before their turn
+const tel = b => b.phone ? ` <a class="small" href="tel:${esc(b.phone.replace(/[^\d+]/g, ''))}">${esc(b.phone)}</a>` : '';
+// a customer can call it off at any time; only someone who never turned up counts as a no-show
+function openDrop(id) {
+  const b = find(id);
+  openSheet(`<h2>${esc(b.name)} · ${fmt(b.start)}</h2><div class="small muted">${b.id} · ${svcLine(b)}</div>
+    <p style="margin:0">ช่วงเวลานี้จะเปิดให้คนอื่นจองทันที</p>
+    <button class="primary" data-act="k-st" data-st="cancelled" data-id="${id}">ลูกค้าแจ้งยกเลิก</button>
+    <button class="primary" style="background:#8B3B33" data-act="k-st" data-st="noshow" data-id="${id}">ลูกค้าไม่มาตามนัด</button>
+    <button class="ghost" data-act="m-close">ปิด</button>`);
+}
+const careBtn = b => b.care ? ` <button class="carebtn" data-act="k-care" data-id="${b.id}">🧤 ดูแลพิเศษ</button>` : '';
+function openCare(id) {
+  const b = find(id);
+  openSheet(`<h2>🧤 ดูแลพิเศษ · ${esc(b.name)}</h2><div class="small muted">${fmt(b.start)}–${fmt(b.start + b.dur)} · ${svcLine(b)}</div>
+    <ul style="margin:0;padding-left:20px;font-size:17px">${careOf(b.care).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="okbox">เตรียมถุงมือให้พร้อมก่อนลูกค้ามาถึง</div>
+    <p class="small muted" style="margin:0">ข้อมูลส่วนตัวของลูกค้า อ่านแล้วปิดหน้าต่างนี้ · ระบบลบให้เมื่อจบคิว และไม่เก็บใน log</p>
+    <button class="ghost" data-act="care-edit" data-id="${id}">แก้ข้อมูล</button>
+    <button class="ghost" data-act="m-close">ปิด</button>`);
+}
+// both the customer (คิวของฉัน) and the counter can add, correct or withdraw it until the queue ends
+function openCareEdit(id, cust) {
+  if (!S.ce || S.ce.id !== id) { const b = find(id); S.ce = { id, cust, care: b.care ? { on: [...b.care.on], note: b.care.note } : noCare() }; }
+  const t = S.ce.cust ? L : th => th;
+  openSheet(`<h2>${t('การดูแลเป็นพิเศษ', 'Special care')}</h2>${careBox(S.ce.care, 'ce', t)}
+    <button class="primary" data-act="care-save">${t('บันทึก', 'Save')}</button><button class="ghost" data-act="m-close">${t('ปิด', 'Close')}</button>`);
+}
 const kActs = b => ({
-  booked: `<button class="btn-s go big" data-act="k-st" data-st="inprog" data-id="${b.id}">เริ่มทำ</button><span class="stk">${editBtn(b)}<button class="btn-s no" data-act="k-st" data-st="noshow" data-id="${b.id}">ไม่มา</button></span>`,
+  booked: (b.day ? '' : `<button class="btn-s go big" data-act="k-st" data-st="inprog" data-id="${b.id}">เริ่มทำ</button>`) + `<span class="stk">${editBtn(b)}<button class="btn-s no" data-act="k-drop" data-id="${b.id}">ยกเลิก / ไม่มา</button></span>`,
   inprog: editBtn(b) + (S.lean ? leanPay(b) : `<button class="btn-s pay" data-act="k-pay" data-id="${b.id}">รับเงิน</button>`),
   awaitpay: `<button class="btn-s pay" data-act="k-scan" data-id="${b.id}">สแกนสลิป</button><button class="btn-s" data-act="k-cash" data-id="${b.id}">จ่ายเงินสดแทน</button>`,
 }[b.status] || (b.pay ? `<span class="small muted">${PAY[b.pay.method]} ${baht(b.pay.amount)}</span>` : ''));
@@ -579,16 +706,16 @@ function calView(br, today) {
   const hours = []; for (let h = Math.ceil(o / 60) * 60; h < cl; h += 60) hours.push(h);
   return `<div class="cal" style="height:${(cl - o) * PX}px">
     ${hours.map(h => `<div class="ch" style="top:${(h - o) * PX}px"><span>${fmt(h)}</span></div>`).join('')}
-    ${NOW > o && NOW < cl ? `<div class="cnow" style="top:${(NOW - o) * PX}px"></div>` : ''}
+    ${S.kDay === 0 && NOW > o && NOW < cl ? `<div class="cnow" style="top:${(NOW - o) * PX}px"></div>` : ''}
     ${items.map(b => { const p = pos.get(b);
       return `<button class="cb st-${b.status} ${b.status}" data-act="k-cal" data-id="${b.id}" style="top:${(b.start - o) * PX}px;height:${b.dur * PX - 2}px;left:calc(${p.l / p.n * 100}% + 2px);width:calc(${100 / p.n}% - 4px)">
-        <b>${fmt(b.start)} ${esc(b.name)}</b><span>${svcLine(b)}</span><span>${STATUS[b.status]}</span></button>`; }).join('')}</div>`;
+        <b>${b.care ? '🧤 ' : ''}${fmt(b.start)} ${esc(b.name)}</b><span>${svcLine(b)}</span><span>${STATUS[b.status]}</span></button>`; }).join('')}</div>`;
 }
 function openCal(id) {
   const b = find(id);
   openSheet(`<h2>${esc(b.name)} <span class="src s-${b.src}">${SRC[b.src]}</span></h2>
-    <div class="small muted">${fmt(b.start)}–${fmt(b.start + b.dur)} · ${svcLine(b)} · ${baht(b.price)}</div>
-    <div class="small" style="margin-top:6px"><span class="pill st-${b.status}">${STATUS[b.status]}</span></div>
+    <div class="small muted">${fmt(b.start)}–${fmt(b.start + b.dur)} · ${svcLine(b)} · ${baht(b.price)}${tel(b)}</div>
+    <div class="small" style="margin-top:6px"><span class="pill st-${b.status}">${STATUS[b.status]}</span>${careBtn(b)}</div>
     <div class="act">${kActs(b)}</div>
     <button class="ghost" data-act="m-close">ปิด</button>`);
 }
@@ -598,57 +725,50 @@ const closeSheet = () => { $('#modal').hidden = true; };
 function openEdit(id, svc, addons) {
   const b = S.bookings.find(x => x.id === id);
   svc = svc || b.svc; addons = addons || b.addons;
-  const price = priceOf(svc, addons, b.pkg && svc === 's1'), dur = durOf(svc, addons);
+  const price = priceOf(svc, addons, b.pkg && svc === 's1');
   const same = svc === b.svc && addons.length === b.addons.length && addons.every(k => b.addons.includes(k));
   openSheet(`<h2>แก้รายการ · ${esc(b.name)}</h2>
     <div class="small muted">เดิม: ${svcLine(b)} · ${baht(b.price)}</div>
     <div>${Object.entries(SV).map(([k, s]) => `<label class="add"><input type="radio" name="esvc" data-act="e-svc" data-id="${id}" data-k="${k}" ${k === svc ? 'checked' : ''}> ${s.name}<span class="lead"></span><span class="r">${s.price}.-</span></label>`).join('')}</div>
     <div>${SV[svc].addons.map(k => `<label class="add"><input type="checkbox" data-act="e-add" data-id="${id}" data-k="${k}" ${addons.includes(k) ? 'checked' : ''}> ${AD[k].name}<span class="lead"></span><span class="r">+${AD[k].price}.-</span></label>`).join('')}</div>
-    <div class="sum"><span>ยอดใหม่ · ${dur} นาที${dur > b.dur ? ` <span class="muted">(เกินเวลาที่จอง ${dur - b.dur} นาที)</span>` : ''}</span><b>${baht(price)}</b></div>
+    <div class="sum"><span>ยอดใหม่</span><b>${baht(price)}</b></div>
     <p class="small muted" style="margin:0">ระบบบันทึกยอดเดิมและยอดใหม่ไว้ใน log เจ้าของร้านเห็นทุกครั้งที่แก้</p>
+    <button class="ghost" data-act="care-edit" data-id="${id}">🧤 เพิ่ม / แก้เรื่องการดูแลเป็นพิเศษ</button>
     <button class="primary" data-act="e-ok" data-id="${id}" data-svc="${svc}" data-addons="${addons.join(',')}" ${same ? 'disabled' : ''}>บันทึก · ${baht(price)}</button>
     <button class="ghost" data-act="m-close">ปิด</button>`);
 }
-function openWalkin(svc = 's1', addons = []) {
-  const dur = durOf(svc, addons);
-  let start = null;
-  for (let t = Math.ceil(NOW / 5) * 5; t < BR[S.kBr].close; t += 5) if (fits(S.kBr, 0, t, dur)) { start = t; break; }
-  openSheet(`<h2>ลูกค้า Walk-in</h2>
-    <div>${Object.entries(SV).map(([k, s]) => `<label class="add"><input type="radio" name="wsvc" data-act="w-svc" data-k="${k}" ${k === svc ? 'checked' : ''}> ${s.name}<span class="lead"></span><span class="r">${s.price}.-</span></label>`).join('')}</div>
-    <div>${SV[svc].addons.map(k => `<label class="add"><input type="checkbox" data-act="w-add" data-k="${k}" ${addons.includes(k) ? 'checked' : ''}> ${AD[k].name}<span class="lead"></span><span class="r">+${AD[k].price}.-</span></label>`).join('')}</div>
-    <div class="sum"><span>${start === null ? 'วันนี้ไม่มีช่วงว่างพอแล้ว' : 'เริ่มได้เร็วสุด <b>' + fmt(start) + '</b> (' + dur + ' นาที)'}</span><b>${baht(priceOf(svc, addons))}</b></div>
-    <button class="primary" data-act="w-ok" data-svc="${svc}" data-addons="${addons.join(',')}" data-start="${start}" ${start === null ? 'disabled' : ''}>สร้างคิว Walk-in</button>
-    <button class="ghost" data-act="m-close">ปิด</button>`);
-}
-function openPhone() {
-  const p = S.pd, br = S.kBr, dur = durOf(p.svc, p.addons);
-  const times = [];
-  for (let t = BR[br].open; t < BR[br].close; t += 15) if (slotOk(br, p.day, t, dur)) times.push(t);
-  if (!times.includes(p.time)) p.time = times[0] ?? null;
-  const ok = p.name.trim() && phoneValid(p.phone) && p.time !== null;
-  openSheet(`<h2>เพิ่มคิวจากโทรศัพท์ / แชท</h2><div class="small muted">สาขา${BR[br].name} · ใช้ช่วงเวลาว่างชุดเดียวกับที่ลูกค้าจองผ่าน LINE</div>
+// walk-in and phone/chat share one form: name and phone are required, so a walk-in can step out and keep the queue
+function openAdd() {
+  const p = S.pd, br = S.kBr, walk = p.src === 'walk';
+  const times = hoursIn(br).filter(t => slotOk(br, p.day, t, walk));
+  if (!times.includes(p.time)) p.time = times.find(t => p.day || t >= NOW) ?? times[0] ?? null; // a full hour first; the round already running is only an option
+  const ok = p.name.trim() && phoneValid(p.phone) && p.time !== null, held = p.dup && p.dup === digits(p.phone) && heldBy(p.phone);
+  openSheet(`<h2>${walk ? 'ลูกค้า Walk-in' : 'จองทางโทร / แชท'}</h2><div class="small muted">สาขา${BR[br].name} · คิวละ 1 ชั่วโมง ใช้เวลาว่างชุดเดียวกับที่ลูกค้าจองใน LINE</div>
     <label class="field">ชื่อลูกค้า<input data-pd="name" value="${esc(p.name)}"></label>
-    <label class="field">เบอร์โทร<input data-pd="phone" inputmode="tel" value="${esc(p.phone)}" placeholder="08x-xxx-xxxx"></label>
+    <label class="field">เบอร์โทร<input data-pd="phone" inputmode="tel" value="${esc(p.phone)}" placeholder="08x-xxx-xxxx"><span class="small muted">เบอร์ต่างประเทศ ขึ้นต้นด้วย + และรหัสประเทศ</span></label>
     <div>${Object.entries(SV).map(([k, s]) => `<label class="add"><input type="radio" name="psvc" data-act="pd-svc" data-k="${k}" ${k === p.svc ? 'checked' : ''}> ${s.name}<span class="lead"></span><span class="r">${s.price}.-</span></label>`).join('')}</div>
     <div>${SV[p.svc].addons.map(k => `<label class="add"><input type="checkbox" data-act="pd-add" data-k="${k}" ${p.addons.includes(k) ? 'checked' : ''}> ${AD[k].name}<span class="lead"></span><span class="r">+${AD[k].price}.-</span></label>`).join('')}</div>
     <div class="bigbtns" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
       <label class="field">วัน<select data-pdsel="day">${[0, 1, 2, 3, 4, 5, 6].map(d => `<option value="${d}" ${p.day === d ? 'selected' : ''}>${d === 0 ? 'วันนี้' : dayLabel(d)}</option>`).join('')}</select></label>
-      <label class="field">เวลาที่ว่าง<select data-pdsel="time">${times.length ? times.map(t => `<option value="${t}" ${p.time === t ? 'selected' : ''}>${fmt(t)}</option>`).join('') : '<option>เต็มทั้งวัน</option>'}</select></label></div>
-    <div class="sum"><span>${dur} นาที</span><b>${baht(priceOf(p.svc, p.addons))}</b></div>
-    <button class="primary" data-act="pd-ok" ${ok ? '' : 'disabled'}>บันทึกคิว</button>
+      <label class="field">เวลาที่ว่าง<select data-pdsel="time">${times.length ? times.map(t => `<option value="${t}" ${p.time === t ? 'selected' : ''}>${fmt(t)}${p.day === 0 && t < NOW ? ` (รอบนี้ เหลือ ${t + DUR - NOW} นาที)` : ''}</option>`).join('') : '<option>เต็มทั้งวัน</option>'}</select></label></div>
+    ${careBox(p.care, 'pd')}
+    ${held ? `<div class="warn">⚠️ เบอร์นี้มีคิว ${held.id} อยู่แล้ว (${esc(held.name)} · ${dayLabel(held.day)} ${fmt(held.start)}) ปกติจองได้ครั้งละ 1 คิว ถ้ามาด้วยกันหลายคน กดบันทึกอีกครั้ง</div>` : ''}
+    <div class="sum"><span>${p.time === null ? 'ไม่มีเวลาว่าง' : p.day === 0 && p.time < NOW ? `เหลือ ${p.time + DUR - NOW} นาที จบ ${fmt(p.time + DUR)}` : '1 ชั่วโมง'}</span><b>${baht(priceOf(p.svc, p.addons))}</b></div>
+    <button class="primary" data-act="pd-ok" ${ok ? '' : 'disabled'}>${held ? 'บันทึกเพิ่มอีก 1 คิว' : 'บันทึกคิว'}</button>
     <button class="ghost" data-act="m-close">ปิด</button>`);
 }
 function openPay(id) {
   const b = S.bookings.find(x => x.id === id);
+  const key = ptKey(b), have = ptsOf(key);
   if (b.price === 0) {
-    openSheet(`<h2>ปิดคิว · ${esc(b.name)}</h2><div class="okbox">ลูกค้าใช้รางวัลสระไดร์ฟรี ไม่มียอดต้องชำระ</div>
-      <div class="small muted">เช็กในบัตรสะสมแต้ม LINE ของลูกค้าว่ามีรางวัลจริง แล้วให้ลูกค้ากดใช้รางวัลในบัตร</div><div class="stampnote">📱 อย่าลืม: ให้ลูกค้าสแกน QR สะสมแต้มในบัตรสะสมแต้ม LINE (ครบ 10 แต้ม สระไดร์ฟรี 1 ครั้ง)</div>
-      <button class="primary" data-act="p-method" data-m="package" data-id="${id}">ปิดคิว (ใช้รางวัล)</button><button class="ghost" data-act="m-close">ปิด</button>`);
+    openSheet(`<h2>ปิดคิว · ${esc(b.name)}</h2><div class="okbox">ลูกค้าใช้แต้มสระไดร์ฟรี ไม่มียอดต้องชำระ</div>
+      <div class="stampnote">★ ระบบตัด ${REWARD} แต้มให้เอง เหลือ ${have - REWARD} แต้ม</div>
+      <button class="primary" data-act="p-method" data-m="package" data-id="${id}">ปิดคิว (ใช้แต้ม)</button>${ptsBtn(b)}<button class="ghost" data-act="m-close">ปิด</button>`);
     return;
   }
   openSheet(`<h2>รับเงิน · ${esc(b.name)}</h2>
     <div class="sum"><span>${svcLine(b)}</span><b>${baht(b.price)}</b></div>
-    <div class="stampnote">📱 อย่าลืม: ให้ลูกค้าสแกน QR สะสมแต้มในบัตรสะสมแต้ม LINE (ครบ 10 แต้ม สระไดร์ฟรี 1 ครั้ง)</div>
+    <div class="stampnote">★ ${b.pkg ? `ใช้ ${REWARD} แต้มสระไดร์ฟรี เก็บเฉพาะ Add-on` : `มี ${have} แต้ม ปิดคิวแล้วระบบบวกให้เองเป็น ${have + 1}`}</div>${ptsBtn(b)}
     <div class="bigbtns"><button data-act="p-method" data-m="cash" data-id="${id}"><span>💵</span>เงินสด</button><button data-act="p-method" data-m="transfer" data-id="${id}"><span>📲</span>โอน</button></div>
     <p class="small muted" style="margin:0">${b.src === 'line' ? 'ลูกค้าโอนแล้วส่งสลิปในแชท LINE ของร้านได้เลย ไม่ต้องกด "โอน" ระบบตรวจและปิดคิวให้อัตโนมัติ' : 'เลือก "โอน" แล้วระบบจะรอสลิป'} ${b.src === 'line' ? '' : 'ลูกค้ารายนี้ไม่ได้จองทาง LINE พนักงานกด "สแกนสลิป" แล้วส่องสลิปในมือถือลูกค้า'}</p>
     <button class="ghost" data-act="m-close">ปิด</button>`);
@@ -657,7 +777,7 @@ function openScan(id) {
   const b = S.bookings.find(x => x.id === id);
   openSheet(`<h2>สแกนสลิป · ${esc(b.name)} ${baht(b.price)}</h2>
     <div class="card" style="text-align:center;padding:26px 10px;background:#2B2B2B;color:#ddd">📷 กล้อง iPad · ส่อง QR บนสลิป</div>
-    <div class="small muted">ระบบเช็กกับธนาคาร: ยอดเงิน, บัญชีผู้รับเป็นของร้าน, เวลาโอน, และสลิปนี้เคยใช้แล้วหรือยัง</div>
+    <div class="small muted">ระบบเช็กกับธนาคาร: ยอดเงิน, บัญชีผู้รับเป็นของสาขานี้, เวลาโอน, และสลิปนี้เคยใช้แล้วหรือยัง</div>
     <button class="primary" data-act="s-res" data-r="ok" data-id="${id}">จำลอง: สลิปถูกต้อง</button>
     <div class="bigbtns"><button data-act="s-res" data-r="amount" data-id="${id}">จำลอง: ยอดไม่ตรง</button><button data-act="s-res" data-r="dup" data-id="${id}">จำลอง: สลิปใช้ซ้ำ</button></div>
     <button class="ghost" data-act="m-close">ปิด</button>`);
@@ -665,8 +785,8 @@ function openScan(id) {
 function applySlip(b, result, who) {
   if (result === 'ok') {
     b.pay = { method: 'transfer', amount: b.price, ref: 'TRX' + (50000 + ++S.slipSeq), at: stamp() };
-    S.justPaid = b.id;
-    b.status = 'done';
+    S.justPaid = b.id; closePts(b);
+    b.status = 'done'; b.care = null;
     logEv(stamp(), b.br, who, 'ตรวจสลิปผ่าน', `${b.id} ${b.name} ${baht(b.price)} · ref ${b.pay.ref}`);
     logEv(stamp(), b.br, 'ระบบ', 'ปิดคิว', `${b.id} → เสร็จสิ้น`);
     return true;
@@ -678,7 +798,25 @@ function applySlip(b, result, who) {
 
 /* ---------- owner ---------- */
 // log filters: [label, what the action/detail must match]
-const LOGF = { all: ['ทุกประเภท', /./], money: ['เงิน / สลิป', /เงิน|สลิป|ชำระ|รางวัล/], edit: ['แก้รายการ / ตั้งค่า', /แก้/], cancel: ['ยกเลิก / ไม่มา', /ยกเลิก|ไม่มาตามนัด/], bad: ['ผิดปกติ (แถวแดง)', /./] };
+const LOGF = { all: ['ทุกประเภท', /./], money: ['เงิน / สลิป', /เงิน|สลิป|ชำระ|แต้ม/], edit: ['แก้รายการ / ตั้งค่า', /แก้|เพิ่มพนักงาน|ลบพนักงาน/], cancel: ['ยกเลิก / ไม่มา', /ยกเลิก|ไม่มาตามนัด/], bad: ['ผิดปกติ (แถวแดง)', /./] };
+const opts = (list, cur) => list.map(([v, n]) => `<option value="${v}" ${String(v) === String(cur ?? '') ? 'selected' : ''}>${n}</option>`).join('');
+const inShift = (s, t) => s.week.some(k => k && S.shifts[s.br][k][0] <= t && t < S.shifts[s.br][k][1]);
+// weekly shift pattern per person; the last row shows what the customer booking page will offer from it
+function staffCard(br) {
+  const hrs = hoursIn(br), sh = S.shifts[br], dayOf = w => (w - wdOf(0) + 7) % 7;
+  const warns = [0, 1, 2, 3, 4, 5, 6].flatMap(d => overloads(br, d).map(([a, b]) => `${dayLabel(d)} ${fmt(a)}–${fmt(b)}`));
+  return `<div class="card staff" data-staff="${br}"><h3>พนักงานและกะ · ${BR[br].name}</h3>
+    ${warns.length ? `<div class="warn">⚠️ มีคิวที่จองไว้มากกว่าพนักงานที่เข้ากะ: <b>${warns.join(', ')}</b> · คิวลูกค้ายังอยู่ครบ กรุณาเพิ่มคนหรือโทรเลื่อนลูกค้า (ดูชื่อและเบอร์ที่ iPad โดยเลือกวันนั้น)</div>` : ''}
+    <div class="shdef">${['a', 'b'].map(k => `<span><b>${SHIFT[k]}</b> <select data-sh="${k}" data-i="0" data-br="${br}" aria-label="${SHIFT[k]} เริ่ม">${opts(hrs.map(t => [t, fmt(t)]), sh[k][0])}</select> – <select data-sh="${k}" data-i="1" data-br="${br}" aria-label="${SHIFT[k]} เลิก">${opts(hrs.map(t => [t + DUR, fmt(t + DUR)]), sh[k][1])}</select></span>`).join('')}</div>
+    <div class="tbl"><table class="wk"><tr><th>ชื่อ</th>${WEEK.map(([, n]) => `<th>${n}</th>`).join('')}<th>พัก 1 ชม.</th><th></th></tr>
+    ${S.staff.filter(s => s.br === br).map(s => `<tr><td><input data-stf="name" data-id="${s.id}" value="${esc(s.name)}" maxlength="20" aria-label="ชื่อพนักงาน"></td>
+      ${WEEK.map(([w, n]) => `<td><select class="w-${s.week[w] || 'off'}" data-stf="week" data-id="${s.id}" data-w="${w}" aria-label="กะวัน ${n} ของ ${esc(s.name)}">${opts([['', 'หยุด'], ['a', 'เช้า'], ['b', 'บ่าย']], s.week[w])}</select></td>`).join('')}
+      <td><select data-stf="brk" data-id="${s.id}" aria-label="เวลาพักของ ${esc(s.name)}">${opts([['', 'ไม่กำหนด'], ...hrs.filter(t => t === s.brk || inShift(s, t)).map(t => [t, `${fmt(t)}–${fmt(t + DUR)}${inShift(s, t) ? '' : ' (นอกกะ)'}`])], s.brk)}</select></td>
+      <td><button class="btn-s no" data-act="o-del" data-id="${s.id}" aria-label="ลบ ${esc(s.name)}">ลบ</button></td></tr>`).join('')}
+    <tr class="capr"><td>รับลูกค้าได้<br>ชม. ละ</td>${WEEK.map(([w]) => `<td data-cap="${w}">${capRuns(br, dayOf(w), true).map(([a, b, n]) => `<div>${a / 60}–${b / 60} น. <b>${n} คน</b></div>`).join('') || '<b>ปิดรับ</b>'}</td>`).join('')}<td></td><td></td></tr></table></div>
+    <div class="addstf"><input data-new="${br}" value="${esc(S.newStf[br] || '')}" maxlength="20" placeholder="ชื่อพนักงานใหม่" aria-label="ชื่อพนักงานใหม่"><button class="btn-s go" data-act="o-add" data-k="${br}">+ เพิ่มพนักงาน</button></div>
+    <p class="small muted" style="margin:6px 0 0">ตั้งครั้งเดียวใช้ทุกสัปดาห์ เปลี่ยนแล้วเวลาว่างที่ลูกค้าเห็นใน LINE เปลี่ยนตามทันที · วันที่มีคนลากะทันหัน ให้แตะชื่อที่ iPad</p></div>`;
+}
 function renderOwner() {
   const inBr = b => S.oBr === 'all' || b.br === S.oBr;
   const today = S.bookings.filter(b => b.day === 0 && inBr(b));
@@ -702,17 +840,17 @@ function renderOwner() {
     <div class="two">
       <div class="card"><h3>สรุปบริการวันนี้</h3>
         <div class="row"><span>แก้รายการที่หน้าร้าน<br><span class="small muted">ดูยอดเดิม/ยอดใหม่ได้ใน log (เลือก "แก้รายการ")</span></span><b>${edits} ครั้ง</b></div>
-        <div class="row"><span>ใช้รางวัลบัตรสะสมแต้ม (สระไดร์ฟรี)</span><b>${paid.filter(b => b.pkg).length} ครั้ง</b></div>
+        <div class="row"><span>ใช้แต้มสระไดร์ฟรี</span><b>${paid.filter(b => b.pkg).length} ครั้ง</b></div>
+        <h3 style="margin-top:14px">ลูกค้ามาจากทางไหน</h3><div id="ownSrc">${srcRows(today)}</div>
         <h3 style="margin-top:14px">Add-on ที่ขายได้</h3><table>${Object.keys(AD).map(k => `<tr><td>${AD[k].name}</td><td class="n">${addonCount[k] || 0} ครั้ง</td></tr>`).join('')}</table></div>
       <div class="card"><h3>ตั้งค่าการจอง</h3>
         <div class="row"><span>ปิดรับจองออนไลน์ชั่วคราว</span><input type="checkbox" data-set="paused" ${S.paused ? 'checked' : ''}></div>
-        <div class="row"><span>จำนวนพนักงานมาตรฐาน<br><span class="small muted">ใช้คิดคิวล่วงหน้า ก่อนช่างลงชื่อเข้างานที่ iPad</span></span><input type="number" min="1" max="6" data-set="defaultCap" value="${S.defaultCap}" style="width:64px"></div>
-        <div class="row"><span>เวลาพักระหว่างคิว (Buffer)</span><select data-set="buffer">${[0, 5, 10].map(v => `<option value="${v}" ${S.buffer === v ? 'selected' : ''}>${v} นาที</option>`).join('')}</select></div>
-        <div class="row"><span>ยกเลิก/เลื่อนได้ก่อนนัด</span><select data-set="cutoffH">${[1, 2, 3, 24].map(v => `<option value="${v}" ${S.cutoffH === v ? 'selected' : ''}>${v} ชม.</option>`).join('')}</select></div>
+        <div class="row"><span>ลูกค้ายกเลิกเองได้</span><select data-set="cutoffH">${[0, 1, 2, 3, 24].map(v => `<option value="${v}" ${S.cutoffH === v ? 'selected' : ''}>${v ? `ก่อนนัด ${v} ชม.` : 'จนถึงเวลานัด'}</option>`).join('')}</select></div>
         <h3 style="margin-top:14px">เมนูบริการ</h3><table>
-        ${Object.values(SV).map(s => `<tr><td><b>${s.name}</b></td><td class="n">${s.price}.-</td><td class="n">${s.min} นาที</td></tr>`).join('')}
-        ${Object.values(AD).map(a => `<tr><td class="muted">+ ${a.name}</td><td class="n">${a.price}.-</td><td class="n">${a.min} นาที</td></tr>`).join('')}</table></div>
+        ${Object.values(SV).map(s => `<tr><td><b>${s.name}</b></td><td class="n">${s.price}.-</td></tr>`).join('')}
+        ${Object.values(AD).map(a => `<tr><td class="muted">+ ${a.name}</td><td class="n">${a.price}.-</td></tr>`).join('')}</table></div>
     </div>
+    ${Object.keys(BR).filter(k => S.oBr === 'all' || S.oBr === k).map(staffCard).join('')}
     <div class="card"><h3>บันทึกการทำงาน (Log) <span class="muted small">· บันทึกอัตโนมัติ แก้ไขหรือลบไม่ได้ · เก็บย้อนหลัง 45 วัน</span></h3>
       <div class="logbar"><input type="search" data-log="q" placeholder="ค้นหา ชื่อลูกค้า รหัสคิว เวลา…" value="${esc(S.logQ || '')}" aria-label="ค้นหา log">
         <select data-log="f" aria-label="ประเภท">${Object.entries(LOGF).map(([k, [n]]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
@@ -743,8 +881,9 @@ function fitDevices() { fitOne($('.phone'), 409, 868, 480); fitOne($('.tablet'),
 addEventListener('resize', fitDevices);
 function renderAll() { renderCust(); renderKiosk(); renderOwner(); }
 function toast(msg, bad = false) { const t = $('#toast'); t.innerHTML = msg; t.className = 'toast' + (bad ? ' bad' : ''); t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 3800); }
+const careFor = w => (w === 'c' ? S.c : S[w]).care;
 const find = id => S.bookings.find(b => b.id === id);
-function setStatus(b, st, who) { logEv(stamp(), b.br, who, 'เปลี่ยนสถานะ', `${b.id} ${b.name}: ${STATUS[b.status]} → ${STATUS[st]}`); b.status = st; }
+function setStatus(b, st, who) { if (st === 'done') closePts(b); logEv(stamp(), b.br, who, 'เปลี่ยนสถานะ', `${b.id} ${b.name}: ${STATUS[b.status]} → ${STATUS[st]}`); b.status = st; if (!['booked', 'inprog', 'awaitpay'].includes(st)) b.care = null; }
 
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-v]');
@@ -757,97 +896,110 @@ document.addEventListener('click', e => {
     c.screen = 'book'; c.time = null; c.more = false; c.editPhone = false;
     if (S.lean) { c.br = c.prev.br; c.svc = c.prev.svc; c.addons = [...c.prev.addons]; c.usePkg = false; if (!phoneValid(c.phone)) c.phone = c.prev.phone; }
   }
+  else if (a === 'care') {
+    const o = careFor(el.dataset.w), k = el.dataset.k;
+    o.on = Object.keys(CARE).filter(x => x === k ? el.checked : o.on.includes(x));
+    if (el.dataset.w === 'c') renderCust(); else if (el.dataset.w === 'ce') openCareEdit(S.ce.id); else openAdd();
+    if (k === 'other' && el.checked) document.querySelector(`[data-care="${el.dataset.w}"]`).focus();
+    return;
+  }
   else if (a === 'c-more') c.more = true;
   else if (a === 'c-editphone') c.editPhone = true;
-  else if (a === 'l-walk') {
-    const start = Math.ceil(NOW / 5) * 5;
-    if (!fits(S.kBr, 0, start, durOf('s1', []))) toast('ตอนนี้คิวเต็ม', true);
-    else {
-      const b = mk(S.kBr, 0, start, 's1', [], 'inprog', null, 'Walk-in', 'walk'); S.bookings.push(b);
-      logEv(stamp(), b.br, kioskWho(b.br), 'สร้างคิว Walk-in', `${b.id} ${fmt(b.start)} · ${svcLine(b)} · ${baht(b.price)} · เริ่มทำทันที`);
-      toast(`เริ่มทำ Walk-in ${b.id}`);
-    }
-  }
+  else if (a === 'c-lang') c.lang = L('en', 'th');
   else if (a === 'c-chat') c.screen = 'chat';
   else if (a === 'c-myq') c.screen = 'myq';
   else if (a === 'c-br') { c.br = el.dataset.k; c.time = null; }
-  else if (a === 'c-svc') { c.svc = el.dataset.k; c.addons = c.addons.filter(k => SV[c.svc].addons.includes(k)); if (c.svc !== 's1') c.usePkg = false; c.time = null; }
-  else if (a === 'c-add') { const k = el.dataset.k; c.addons = el.checked ? [...c.addons, k] : c.addons.filter(x => x !== k); c.time = null; }
+  else if (a === 'c-svc') { c.svc = el.dataset.k; c.addons = c.addons.filter(k => SV[c.svc].addons.includes(k)); if (c.svc !== 's1') c.usePkg = false; }
+  else if (a === 'c-add') { const k = el.dataset.k; c.addons = el.checked ? [...c.addons, k] : c.addons.filter(x => x !== k); }
   else if (a === 'c-day') { c.day = +el.dataset.d; c.time = null; }
   else if (a === 'c-time') c.time = +el.dataset.t;
   else if (a === 'c-book') {
-    if (!slotOk(c.br, c.day, c.time, durOf(c.svc, c.addons))) { toast('ช่วงเวลานี้เพิ่งเต็ม กรุณาเลือกใหม่', true); c.time = null; }
+    if (!slotOk(c.br, c.day, c.time)) { toast(L('ช่วงเวลานี้เพิ่งเต็ม กรุณาเลือกใหม่', 'That time was just taken. Please pick another.'), true); c.time = null; }
+    else if (heldBy(c.phone)) toast(L('เบอร์นี้มีคิวที่จองกับร้านไว้แล้ว จองได้ครั้งละ 1 คิว ถ้าต้องการเปลี่ยน กรุณาทักแชทหรือโทรหาร้าน', 'This number already has a booking. To change it, please chat with or call the shop.'), true);
     else {
-      const b = mk(c.br, c.day, c.time, c.svc, [...c.addons], 'booked', null, c.name.trim() || 'ลูกค้า LINE', 'line', c.usePkg && c.svc === 's1', c.phone);
+      const b = mk(c.br, c.day, c.time, c.svc, [...c.addons], 'booked', null, c.name.trim() || 'ลูกค้า LINE', 'line', usePts(), c.phone, careKeep(c.care)); b.acct = c.acct;
+      const ph = digits(c.phone); if (!(ph in S.pts) && !S.link[ph]) S.link[ph] = c.acct; // never take over a number that already has points of its own
       S.bookings.push(b); c.mine.push(b); c.last = b; c.screen = 'done';
-      c.usePkg = false; c.prev = { br: b.br, svc: b.svc, addons: [...b.addons], phone: c.phone };
+      c.usePkg = false; c.care = noCare(); c.prev = { br: b.br, svc: b.svc, addons: [...b.addons], phone: c.phone };
       logEv(stamp(), b.br, b.name + ' (LINE)', 'จองคิว', `${b.id} ${dayLabel(b.day)} ${fmt(b.start)} · ${svcLine(b)} · ${baht(b.price)}`);
-      c.msgs.push({ from: 'me', html: `จองคิว ${b.id}` });
-      c.msgs.push({ from: 'shop', flex: true, html: `<div class="fh">✓ ยืนยันการจอง ${b.id}</div><div class="fb">${dayLabel(b.day)} · ${fmt(b.start)}–${fmt(b.start + b.dur)}<br>สาขา${BR[b.br].name}<br>${svcLine(b)}<br><b>${baht(b.price)}</b> ชำระที่ร้าน</div>` });
+      c.msgs.push({ from: 'me', html: `${L('จองคิว', 'Book')} ${b.id}` });
+      c.msgs.push({ from: 'shop', flex: true, html: `<div class="fh">✓ ${L('ยืนยันการจอง', 'Booking confirmed')} ${b.id}</div><div class="fb">${cDay(b.day)} · ${fmt(b.start)}–${fmt(b.start + b.dur)}<br>${L('สาขา', '')}${cName(BR[b.br])}<br>${cSvc(b)}<br>${b.price ? `<b>${baht(b.price)}</b> ${L('ชำระที่ร้าน', 'pay at the shop')}` : `<b>${L('ฟรี', 'Free')}</b> ${L(`ใช้ ${REWARD} แต้ม`, `with ${REWARD} points`)}`}<br><br>⏰ ${late()}</div>` });
       if (b.day === 0 && b.br === S.kBr) S.unread++;
-      if (b.day === 0) toast(`🔔 iPad ${BR[b.br].name}: คิวใหม่ ${fmt(b.start)} · ${esc(b.name)}`);
+      if (b.day === 0) toast(`🔔 iPad ${cName(BR[b.br])}: ${L('คิวใหม่', 'new booking')} ${fmt(b.start)} · ${esc(b.name)}`);
     }
   }
+  else if (a === 'c-askcancel') {
+    const b = find(el.dataset.id);
+    openSheet(`<h2>${L('ยกเลิกคิว', 'Cancel booking')} ${b.id}?</h2><p style="margin:0">${cDay(b.day)} · ${fmt(b.start)} · ${L('ช่วงเวลานี้จะเปิดให้คนอื่นจองทันที', 'This time opens to other customers right away.')}</p>
+      <button class="primary" data-act="c-cancel" data-id="${b.id}">${L('ยืนยันยกเลิก', 'Yes, cancel')}</button><button class="ghost" data-act="m-close">${L('ไม่ยกเลิก', 'Keep it')}</button>`);
+    return;
+  }
   else if (a === 'c-cancel') {
-    const b = find(el.dataset.id); logEv(stamp(), b.br, b.name + ' (LINE)', 'ยกเลิกคิว', `${b.id} ${dayLabel(b.day)} ${fmt(b.start)}`); b.status = 'cancelled';
-    c.msgs.push({ from: 'shop', html: `ยกเลิกคิว ${b.id} เรียบร้อยแล้วค่ะ` });
-    if (b.day === 0) { S.unread++; toast(`🔔 iPad ${BR[b.br].name}: ${esc(b.name)} ยกเลิกคิว ${fmt(b.start)}`); }
+    const b = find(el.dataset.id); closeSheet(); c.screen = 'myq';
+    if (!canCancel(b)) { toast(L('คิวนี้ยกเลิกเองไม่ได้แล้ว กรุณาติดต่อร้าน', 'This booking can no longer be cancelled here. Please contact the shop.'), true); renderAll(); return; }
+    logEv(stamp(), b.br, b.name + ' (LINE)', 'ยกเลิกคิว', `${b.id} ${dayLabel(b.day)} ${fmt(b.start)}`); b.status = 'cancelled'; b.care = null;
+    c.msgs.push({ from: 'shop', html: L(`ยกเลิกคิว ${b.id} เรียบร้อยแล้วค่ะ`, `Booking ${b.id} is cancelled.`) });
+    if (b.day === 0) { S.unread++; toast(`🔔 iPad ${cName(BR[b.br])}: ${esc(b.name)} ${L('ยกเลิกคิว', 'cancelled')} ${fmt(b.start)}`); }
   }
   else if (a === 'c-slip') {
     const b = find(el.dataset.id);
-    c.msgs.push({ from: 'me', html: '🧾 [รูปสลิปโอนเงิน]' });
+    c.msgs.push({ from: 'me', html: L('🧾 [รูปสลิปโอนเงิน]', '🧾 [transfer slip]') });
     applySlip(b, 'ok', b.name + ' (ส่งสลิปใน LINE)');
-    c.msgs.push({ from: 'shop', flex: true, html: `<div class="fh">✓ ได้รับชำระเงินแล้ว</div><div class="fb">${b.id} · ${baht(b.price)}<br>ref ${b.pay.ref}<br>ขอบคุณที่ใช้บริการค่ะ 🌿</div>` });
-    toast(`✓ ตรวจสลิปผ่าน · ปิดคิว ${b.id} อัตโนมัติ · iPad ${BR[b.br].name} ขึ้น "เงินโอนเข้า"`); chime();
+    c.msgs.push({ from: 'shop', flex: true, html: `<div class="fh">✓ ${L('ได้รับชำระเงินแล้ว', 'Payment received')}</div><div class="fb">${b.id} · ${baht(b.price)}<br>ref ${b.pay.ref}<br>${ptsMsg(b)}<br>${L('ขอบคุณที่ใช้บริการค่ะ', 'Thank you')} 🌿</div>` });
+    toast(L(`✓ ตรวจสลิปผ่าน · ปิดคิว ${b.id} อัตโนมัติ · iPad ${BR[b.br].name} ขึ้น "เงินโอนเข้า"`, `✓ Slip verified · ${b.id} closed · shown on the ${BR[b.br].en} iPad`)); chime();
   }
   else if (a === 'k-staff') {
-    const s = S.staff.find(x => x.id === +el.dataset.id); s.on = !s.on;
+    const s = S.staff.find(x => x.id === +el.dataset.id); s.on = !hoursOf(s, 0);
     logEv(stamp(), s.br, kioskWho(s.br), s.on ? 'ลงชื่อเข้างาน' : 'ลงชื่อออก', s.name);
     if (c.day === 0 && c.br === s.br) c.time = null;
   }
   else if (a === 'k-bell') S.unread = 0;
-  else if (a === 'k-st') { setStatus(find(el.dataset.id), el.dataset.st, kioskWho(S.kBr)); closeSheet(); }
+  else if (a === 'k-st') {
+    const b = find(el.dataset.id); setStatus(b, el.dataset.st, kioskWho(S.kBr)); closeSheet();
+    if (b.status === 'cancelled' && c.mine.includes(b)) c.msgs.push({ from: 'shop', html: L(`ร้านยกเลิกคิว ${b.id} ให้แล้วค่ะ`, `The shop has cancelled booking ${b.id} for you.`) });
+  }
   else if (a === 'k-view') S.kView = el.dataset.k;
   else if (a === 'k-cal') { openCal(el.dataset.id); return; }
+  else if (a === 'care-edit') { S.ce = null; openCareEdit(el.dataset.id, !!el.dataset.cust); return; }
+  else if (a === 'care-save') { find(S.ce.id).care = careKeep(S.ce.care); const cust = S.ce.cust; S.ce = null; closeSheet(); toast(cust ? L('บันทึกเรื่องการดูแลเป็นพิเศษแล้ว', 'Saved') : 'บันทึกเรื่องการดูแลเป็นพิเศษแล้ว'); }
+  else if (a === 'k-drop') { openDrop(el.dataset.id); return; }
+  else if (a === 'k-care') { openCare(el.dataset.id); return; }
   else if (a === 'k-edit') { openEdit(el.dataset.id); return; }
   else if (a === 'e-svc') { openEdit(el.dataset.id, el.dataset.k, []); return; }
   else if (a === 'e-add') { openEdit(el.dataset.id, document.querySelector('[data-act="e-svc"]:checked').dataset.k, [...document.querySelectorAll('[data-act="e-add"]:checked')].map(x => x.dataset.k)); return; }
   else if (a === 'e-ok') {
     const b = find(el.dataset.id), before = `${svcLine(b)} ${baht(b.price)}`;
     b.svc = el.dataset.svc; b.addons = el.dataset.addons ? el.dataset.addons.split(',') : [];
-    b.pkg = b.pkg && b.svc === 's1'; b.dur = durOf(b.svc, b.addons); b.price = priceOf(b.svc, b.addons, b.pkg);
+    b.pkg = b.pkg && b.svc === 's1'; b.price = priceOf(b.svc, b.addons, b.pkg);
     logEv(stamp(), b.br, kioskWho(b.br), 'แก้รายการบริการ', `${b.id} ${b.name}: ${before} → ${svcLine(b)} ${baht(b.price)}`);
     closeSheet(); toast(`แก้รายการแล้ว · ยอดใหม่ ${baht(b.price)}`);
   }
-  else if (a === 'k-walkin') { openWalkin(); return; }
-  else if (a === 'k-phone') { S.pd = { name: '', phone: '', svc: 's1', addons: [], day: 0, time: null }; openPhone(); return; }
+  else if (a === 'k-walkin' || a === 'k-phone') { S.pd = { src: a === 'k-walkin' ? 'walk' : 'phone', name: '', phone: '', svc: 's1', addons: [], day: 0, time: null, care: noCare(), dup: '' }; openAdd(); return; }
+  else if (a === 'k-pts') {
+    const b = find(el.dataset.id), before = b.price; b.pkg = !b.pkg; b.price = priceOf(b.svc, b.addons, b.pkg);
+    logEv(stamp(), b.br, kioskWho(b.br), b.pkg ? 'เลือกใช้แต้มสระฟรี' : 'ยกเลิกการใช้แต้ม', `${b.id} ${b.name}: ${baht(before)} → ${baht(b.price)}`);
+    renderAll(); if (!S.lean) openPay(b.id); else if (!$('#modal').hidden) openCal(b.id); return; // an open sheet must never keep the old price or buttons
+  }
   else if (a === 'k-pay') { openPay(el.dataset.id); return; }
   else if (a === 'k-scan') { openScan(el.dataset.id); return; }
   else if (a === 'k-cash') { const b = find(el.dataset.id); b.pay = { method: 'cash', amount: b.price, ref: '', at: stamp() }; logEv(stamp(), b.br, kioskWho(b.br), 'รับเงินสด', `${b.id} ${b.name} ${baht(b.price)} (เปลี่ยนจากโอน)`); setStatus(b, 'done', 'ระบบ'); closeSheet(); }
-  else if (a === 'w-svc') { openWalkin(el.dataset.k, []); return; }
-  else if (a === 'w-add') { const cur = [...document.querySelectorAll('[data-act="w-add"]:checked')].map(x => x.dataset.k); openWalkin(document.querySelector('[data-act="w-svc"]:checked').dataset.k, cur); return; }
-  else if (a === 'w-ok') {
-    const wAdd = el.dataset.addons ? el.dataset.addons.split(',') : [];
-    if (!fits(S.kBr, 0, +el.dataset.start, durOf(el.dataset.svc, wAdd))) { toast('ช่วงเวลานี้เพิ่งเต็ม กรุณาเลือกใหม่', true); openWalkin(el.dataset.svc, wAdd); return; }
-    const b = mk(S.kBr, 0, +el.dataset.start, el.dataset.svc, el.dataset.addons ? el.dataset.addons.split(',') : [], 'booked', null, 'Walk-in', 'walk');
-    S.bookings.push(b); logEv(stamp(), b.br, kioskWho(b.br), 'สร้างคิว Walk-in', `${b.id} ${fmt(b.start)} · ${svcLine(b)} · ${baht(b.price)}`);
-    closeSheet(); toast(`สร้างคิว Walk-in ${fmt(b.start)} แล้ว`);
-  }
-  else if (a === 'pd-svc') { S.pd.svc = el.dataset.k; S.pd.addons = S.pd.addons.filter(k => SV[S.pd.svc].addons.includes(k)); openPhone(); return; }
-  else if (a === 'pd-add') { const k = el.dataset.k; S.pd.addons = el.checked ? [...S.pd.addons, k] : S.pd.addons.filter(x => x !== k); openPhone(); return; }
+  else if (a === 'pd-svc') { S.pd.svc = el.dataset.k; S.pd.addons = S.pd.addons.filter(k => SV[S.pd.svc].addons.includes(k)); openAdd(); return; }
+  else if (a === 'pd-add') { const k = el.dataset.k; S.pd.addons = el.checked ? [...S.pd.addons, k] : S.pd.addons.filter(x => x !== k); openAdd(); return; }
   else if (a === 'pd-ok') {
     const p = S.pd;
-    if (!slotOk(S.kBr, p.day, p.time, durOf(p.svc, p.addons))) { toast('ช่วงเวลานี้เพิ่งเต็ม', true); openPhone(); return; }
-    const b = mk(S.kBr, p.day, p.time, p.svc, [...p.addons], 'booked', null, p.name.trim(), 'phone', false, p.phone);
-    S.bookings.push(b); logEv(stamp(), b.br, kioskWho(b.br), 'เพิ่มคิวจากโทรศัพท์', `${b.id} ${b.name} ${b.phone} · ${dayLabel(b.day)} ${fmt(b.start)} · ${svcLine(b)}`);
-    closeSheet(); toast(`บันทึกคิว ${b.id} แล้ว · แจ้งรหัสนี้ให้ลูกค้าทางโทรศัพท์`);
+    if (!slotOk(S.kBr, p.day, p.time, p.src === 'walk')) { toast('ช่วงเวลานี้เพิ่งเต็ม กรุณาเลือกใหม่', true); openAdd(); return; }
+    if (heldBy(p.phone) && p.dup !== digits(p.phone)) { p.dup = digits(p.phone); openAdd(); return; } // the counter may still add one, e.g. two friends on one phone
+    const b = mk(S.kBr, p.day, p.time, p.svc, [...p.addons], 'booked', null, p.name.trim(), p.src, false, p.phone, careKeep(p.care));
+    S.bookings.push(b); logEv(stamp(), b.br, kioskWho(b.br), p.src === 'walk' ? 'สร้างคิว Walk-in' : 'เพิ่มคิวจากโทร / แชท', `${b.id} ${b.name} ${b.phone} · ${dayLabel(b.day)} ${fmt(b.start)} · ${svcLine(b)} · ${baht(b.price)}`);
+    closeSheet(); toast(`บันทึกคิว ${b.id} · ${esc(b.name)} ${b.day ? dayLabel(b.day) + ' ' : ''}${fmt(b.start)} แล้ว`);
   }
   else if (a === 'p-method') {
     const b = find(el.dataset.id), m = el.dataset.m;
+    if ((m === 'package') !== (b.price === 0)) { closeSheet(); toast('ยอดของคิวนี้เพิ่งเปลี่ยน กรุณากดใหม่', true); renderAll(); return; }
     if (m === 'transfer') { logEv(stamp(), b.br, kioskWho(b.br), 'เลือกชำระแบบโอน', `${b.id} ${b.name} ${baht(b.price)}`); setStatus(b, 'awaitpay', 'ระบบ'); }
-    else { b.pay = { method: m, amount: b.price, ref: '', at: stamp() }; logEv(stamp(), b.br, kioskWho(b.br), m === 'cash' ? 'รับเงินสด' : 'ใช้รางวัลสะสมแต้ม', `${b.id} ${b.name} ${baht(b.price)}`); setStatus(b, 'done', 'ระบบ'); }
+    else { b.pay = { method: m, amount: b.price, ref: '', at: stamp() }; logEv(stamp(), b.br, kioskWho(b.br), m === 'cash' ? 'รับเงินสด' : 'ปิดคิวด้วยแต้ม', `${b.id} ${b.name} ${baht(b.price)}`); setStatus(b, 'done', 'ระบบ'); }
     closeSheet();
-    if (S.lean && m !== 'package') toast('📱 อย่าลืมให้ลูกค้าสแกน QR สะสมแต้มในบัตร LINE'); // lean pays on the row, so the pay sheet's reminder moves here
+    if (m !== 'transfer') toast(`★ ${esc(b.name)} ${b.pkg ? `ใช้ ${REWARD} แต้ม เหลือ` : 'ได้ 1 แต้ม รวม'} ${ptsOf(ptKey(b))} แต้ม`);
   }
   else if (a === 's-res') {
     const b = find(el.dataset.id), r = applySlip(b, el.dataset.r, kioskWho(b.br) + ' (สแกนสลิป)');
@@ -856,6 +1008,24 @@ document.addEventListener('click', e => {
   else if (a === 'm-close') { closeSheet(); return; }
   else if (a === 'o-br') S.oBr = el.dataset.k;
   else if (a === 'o-logall') S.logAll = !S.logAll;
+  else if (a === 'o-add') {
+    const name = document.querySelector(`[data-new="${el.dataset.k}"]`).value.trim();
+    if (!name) { toast('พิมพ์ชื่อพนักงานก่อน', true); return; }
+    S.newStf[el.dataset.k] = '';
+    S.staff.push({ id: Math.max(0, ...S.staff.map(s => s.id)) + 1, br: el.dataset.k, name, week: Array(7).fill(''), brk: null });
+    logEv(stamp(), el.dataset.k, 'เจ้าของร้าน', 'เพิ่มพนักงาน', name);
+    toast(`เพิ่ม ${esc(name)} แล้ว · เลือกกะในตารางได้เลย`);
+  }
+  else if (a === 'o-del') {
+    const s = S.staff.find(x => x.id === +el.dataset.id);
+    openSheet(`<h2>ลบ ${esc(s.name)} ออกจากสาขา${BR[s.br].name}?</h2><p class="small" style="margin:0">คิวของลูกค้าและ log เดิมยังอยู่ครบ แต่จำนวนคิวที่รับได้จะลดลงตามกะของคนนี้</p>
+      <button class="primary" data-act="o-delok" data-id="${s.id}">ลบ ${esc(s.name)}</button><button class="ghost" data-act="m-close">ไม่ลบ</button>`);
+    return;
+  }
+  else if (a === 'o-delok') {
+    const s = S.staff.find(x => x.id === +el.dataset.id); S.staff = S.staff.filter(x => x !== s); c.time = null;
+    logEv(stamp(), s.br, 'เจ้าของร้าน', 'ลบพนักงาน', s.name); closeSheet(); toast(`ลบ ${esc(s.name)} แล้ว`);
+  }
   if (a !== 'c-slip') S.justPaid = null;
   renderAll();
 });
@@ -865,6 +1035,8 @@ document.addEventListener('input', e => {
     S.logQ = t.value; renderOwner();
     const n = document.querySelector('[data-log="q"]'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); return;
   }
+  if (t.dataset.care) { careFor(t.dataset.care).note = t.value; return; }
+  if (t.dataset.new) { S.newStf[t.dataset.new] = t.value; return; }
   if (t.dataset.pd) {
     S.pd[t.dataset.pd] = t.value;
     const btn = document.querySelector('[data-act="pd-ok"]'); if (btn) btn.disabled = !(S.pd.name.trim() && phoneValid(S.pd.phone) && S.pd.time !== null);
@@ -873,28 +1045,50 @@ document.addEventListener('input', e => {
   const k = t.dataset.set;
   if (k === 'name' || k === 'phone') { S.c[k] = t.value; const btn = document.querySelector('[data-act="c-book"]'); if (btn) btn.disabled = !(S.c.time !== null && phoneValid(S.c.phone) && !S.paused); }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.new) document.querySelector(`[data-act="o-add"][data-k="${e.target.dataset.new}"]`).click(); });
+// staff and shift edits by the owner
+function editStaff(t) {
+  const who = 'เจ้าของร้าน', { stf, sh } = t.dataset;
+  if (sh) {
+    const r = S.shifts[t.dataset.br][sh], before = r.map(fmt).join('–'), i = +t.dataset.i; r[i] = +t.value;
+    if (r[0] >= r[1]) r[1 - i] = i ? r[1] - DUR : r[0] + DUR; // keep the shift at least an hour long
+    logEv(stamp(), t.dataset.br, who, 'แก้เวลากะ', `${SHIFT[sh]}: ${before} → ${r.map(fmt).join('–')}`);
+  } else {
+    const s = S.staff.find(x => x.id === +t.dataset.id);
+    if (stf === 'name') {
+      const name = t.value.trim(); if (!name || name === s.name) { t.value = s.name; return; }
+      logEv(stamp(), s.br, who, 'แก้ชื่อพนักงาน', `${s.name} → ${name}`); s.name = name;
+      renderKiosk(); return; // leave this card alone: redrawing on blur would swallow the click that caused it
+    }
+    if (stf === 'week') {
+      const w = +t.dataset.w; logEv(stamp(), s.br, who, 'แก้กะพนักงาน', `${s.name} วัน ${WEEK.find(x => x[0] === w)[1]} ${SHIFT[s.week[w]]} → ${SHIFT[t.value]}`);
+      s.week[w] = t.value; if (w === wdOf(0) && s.on) s.on = undefined; // someone marked absent today stays absent
+    } else { s.brk = t.value === '' ? null : +t.value; logEv(stamp(), s.br, who, 'แก้เวลาพัก', `${s.name} ${s.brk === null ? 'ไม่กำหนด' : fmt(s.brk) + '–' + fmt(s.brk + DUR)}`); }
+  }
+  S.c.time = null; renderAll();
+  const d = t.dataset; // the card was redrawn: put the focus back, which also keeps a sideways-scrolled table in place
+  document.querySelector(sh ? `[data-sh="${sh}"][data-i="${d.i}"][data-br="${d.br}"]` : `[data-stf="${stf}"][data-id="${d.id}"]${d.w ? `[data-w="${d.w}"]` : ''}`).focus();
+}
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.pdsel) { S.pd[t.dataset.pdsel] = +t.value; openPhone(); return; }
+  if (t.dataset.stf || t.dataset.sh) { editStaff(t); return; }
+  if (t.dataset.pdsel) { S.pd[t.dataset.pdsel] = +t.value; openAdd(); return; }
   if (t.dataset.log) { if (t.dataset.log === 'f') S.logF = t.value; else if (t.dataset.log === 'sys') S.logSys = t.checked; else return; renderOwner(); return; }
   const k = t.dataset.set; if (!k || k === 'name' || k === 'phone') return;
   if (k === 'usePkg') S.c.usePkg = t.checked;
   else if (k === 'kBr') { S.kBr = t.value; S.unread = 0; }
+  else if (k === 'kDay') S.kDay = +t.value;
   else {
     const before = S[k];
-    S[k] = k === 'paused' ? t.checked : Math.max(k === 'defaultCap' ? 1 : 0, +t.value || 0);
+    S[k] = k === 'paused' ? t.checked : +t.value;
     logEv(stamp(), S.kBr, 'เจ้าของร้าน', 'แก้ตั้งค่า', `${k}: ${before} → ${S[k]}`);
-    if (k === 'buffer' || k === 'defaultCap') S.c.time = null;
   }
   renderAll();
 });
 
-// self-check of the slot rules against the seed data (Sukhumvit: cap 2, two queues at 14:00)
-console.assert(!fits('s62', 0, 840, 40), '14:00 should be full');
-console.assert(!fits('s62', 0, 1230, 40), '20:30 + 40 min runs past 21:00');
-console.assert(fits('s62', 0, 1200, 40), '20:00 should be free');
-console.assert(!fits('fi', 0, 1170, 40), 'Fashion Island closes at 20:00');
-console.assert(fits('fi', 1, 540, 40), 'Fashion Island opens 09:00');
+// self-check of the slot rules against the seed data (Sukhumvit, Friday: one stylist 10-12, two 12-19, one 19-21)
+console.assert(capRuns('s62', 0).join('|') === '600,720,1|720,1140,2|1140,1260,1', 'Friday capacity');
+console.assert(!fits('s62', 0, 840) && fits('s62', 0, 1200) && !fits('s62', 0, 1260), '14:00 full, 20:00 free, 21:00 closed');
 function setMode(lean) {
   S.lean = lean;
   document.body.classList.toggle('lean', lean);
@@ -919,28 +1113,32 @@ const DEMO_FULL = [
   { v: 'cust', t: '[data-act="c-open"]', z: 1.25, click: 1, title: 'กด "จองคิว"', text: 'หน้าจองเปิดในแอป LINE เลย ระบบรู้ชื่อลูกค้าจาก LINE ให้อัตโนมัติ' },
   { v: 'cust', t: '[data-act="c-br"][data-k="s62"]', z: 1.4, click: 1, title: 'เลือกสาขา', text: 'แต่ละสาขามีเวลาเปิด-ปิดของตัวเอง ระบบคิดเวลาว่างแยกกัน' },
   { v: 'cust', t: '[data-act="c-svc"][data-k="s1"]', z: 1.4, click: 1, title: 'เลือกบริการ', text: 'เมนูและราคาตรงกับป้ายหน้าร้าน' },
-  { v: 'cust', t: '[data-act="c-add"][data-k="treat"]', z: 1.4, click: 1, title: 'เลือก Add-on', text: 'ระบบรวมราคาและเวลาให้เอง ทรีตเมนต์ +50 บาท ไม่เพิ่มเวลา' },
-  { v: 'cust', t: '.slots', z: 1.3, title: 'เห็นเฉพาะเวลาที่ว่างจริง', text: 'ช่องที่ขีดฆ่าคือคิวเต็มตามจำนวนช่างที่มาทำงาน หรือทำไม่ทันก่อนร้านปิด ลูกค้าไม่เห็นชื่อหรือคิวของคนอื่น' },
+  { v: 'cust', t: '[data-act="c-add"][data-k="treat"]', z: 1.4, click: 1, title: 'เลือก Add-on', text: 'ระบบรวมราคาให้เอง ทุกคิวใช้ 1 ชั่วโมงเท่ากัน รวม Add-on แล้ว' },
+  { v: 'cust', t: '.slots', z: 1.3, title: 'เห็นเฉพาะเวลาที่ว่างจริง', text: 'ช่องที่ขีดฆ่าคือคิวเต็มตามจำนวนช่างที่เข้ากะชั่วโมงนั้น ลูกค้าไม่เห็นชื่อหรือคิวของคนอื่น' },
   { v: 'cust', t: '.slot[data-t="1020"]', z: 1.4, click: 1, title: 'เลือกเวลา 17:00', text: '' },
-  { v: 'cust', t: '[data-set="phone"]', z: 1.4, type: '0812345678', title: 'กรอกเบอร์โทรครั้งเดียว', text: 'ใช้ยืนยันตัวตนตอนลูกค้ายกเลิกหรือเลื่อนคิวเอง' },
+  { v: 'cust', t: '[data-set="phone"]', z: 1.4, type: '0812345678', title: 'กรอกเบอร์โทรครั้งเดียว', text: 'ให้ร้านติดต่อได้ และใช้เช็กว่าแต่ละคนมีคิวค้างได้ครั้งละ 1 คิว' },
+  { v: 'cust', t: '[data-act="care"][data-k="ear"]', z: 1.4, click: 1, title: 'แจ้งเรื่องที่อยากให้ดูแลเป็นพิเศษ', text: 'เช่น เพิ่งเจาะหู เพิ่งศัลยกรรม หรือพิมพ์บอกเอง ไม่ขึ้นในแชทและไม่เก็บใน log' },
   { v: 'cust', t: '[data-act="c-book"]', z: 1.35, click: 1, title: 'กดยืนยันการจอง', text: '' },
-  { v: 'cust', t: '.ticket', z: 1.3, title: 'ได้รหัสจองทันที', text: 'ลูกค้ายกเลิกหรือเลื่อนเองได้ก่อนนัดตามเวลาที่ร้านกำหนด' },
+  { v: 'cust', t: '.ticket', z: 1.3, title: 'ได้รหัสจองทันที', text: 'มีข้อความห้ามมาสายเกิน 10 นาที และถ้ามาไม่ได้ก็กดยกเลิกเองได้เลย ช่วงนั้นเปิดให้คนอื่นจองทันที' },
   { v: 'cust', t: '[data-act="c-chat"]', z: 1.3, click: 1, title: 'กลับไปที่แชท', text: '' },
   { v: 'cust', t: lastFlex, z: 1.35, title: 'ข้อความยืนยันเข้าแชทเดิม', text: 'ส่งแบบตอบกลับ จึงไม่กินโควต้าข้อความของ LINE OA แบบฟรี' },
   { v: 'kiosk', t: '.bell', z: 1.5, title: 'iPad หน้าร้านเด้งเตือนทันที', text: 'พนักงานไม่ต้องหยุดสระผมมาตอบแชท และไม่ต้องลง Google Calendar เองอีก' },
   { v: 'kiosk', t: myRowQ('[data-act="k-st"][data-st="inprog"]'), z: 1.25, title: 'คิวใหม่อยู่ในตารางของสาขาแล้ว', text: 'ไม่ต้องเลือกช่างให้ลูกค้า ใครว่างก็รับคิวได้เลย' },
-  { v: 'kiosk', t: '.k-side .card', z: 1.35, title: 'เช้า: ลงชื่อคนที่มาทำงาน', text: 'ระบบรับคิวซ้อนกันได้ไม่เกินจำนวนคนที่มาจริง ถ้าคนไม่พอจะขึ้นเตือนและปิดรับจองช่วงนั้นให้เอง' },
+  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-care"][data-id="${myId()}"]`), z: 1.35, click: 1, title: 'ป้าย "ดูแลพิเศษ" บอกให้เตรียมตัว', text: 'หน้าจอขึ้นแค่ป้าย คนที่เดินผ่านไม่เห็นว่าเป็นเรื่องอะไร พนักงานแตะเพื่ออ่าน' },
+  { v: null, t: '[data-act="m-close"]', click: 1, title: 'รู้ล่วงหน้า เตรียมถุงมือรอได้', text: 'ข้อมูลนี้ลบเองเมื่อจบคิว' },
+  { v: 'kiosk', t: '.k-side .card', z: 1.35, title: 'ระบบรู้กะของแต่ละคน', text: 'ช่วงที่อยู่คนเดียวรับชั่วโมงละ 1 คน ช่วงที่อยู่ 2 คนรับได้ 2 คน ถ้ามีคนลา แตะที่ชื่อ ระบบปรับให้ทันที' },
   { v: 'kiosk', t: () => document.querySelector(`[data-act="k-st"][data-st="inprog"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'ลูกค้ามาถึง กด "เริ่มทำ"', text: 'แตะเดียว ไม่ต้องเปิดหน้าต่าง ไม่ต้องใส่ PIN' },
   { v: 'kiosk', t: () => document.querySelector(`[data-act="k-edit"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'ลูกค้าเปลี่ยนใจ กด "แก้รายการ"', text: 'เช่น จองทรีตเมนต์ไว้ แต่ขอเปลี่ยนเป็นนวดศีรษะ' },
   { v: null, t: '[data-act="e-add"][data-k="treat"]', click: 1, title: 'เอาทรีตเมนต์ออก', text: '' },
   { v: null, t: '[data-act="e-add"][data-k="massage"]', click: 1, title: 'เพิ่มนวดศีรษะ', text: 'ยอดเงินคิดใหม่ให้ทันที' },
   { v: null, t: '[data-act="e-ok"]', click: 1, title: 'บันทึก', text: 'ยอดเดิมกับยอดใหม่ถูกบันทึกใน log เจ้าของร้านเห็นทุกครั้ง ยอดที่เก็บจึงตรงกับงานที่ทำจริง' },
-  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-pay"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'ทำเสร็จ กด "รับเงิน"', text: 'หน้าจอเตือนพนักงานทุกครั้งให้ลูกค้าสแกน QR สะสมแต้มในบัตร LINE ตามเดิม' },
+  { v: 'kiosk', t: () => document.querySelector(`[data-act="k-pay"][data-id="${myId()}"]`), z: 1.3, click: 1, title: 'ทำเสร็จ กด "รับเงิน"', text: 'ระบบบวกแต้มสะสมให้เองเมื่อปิดคิว ลูกค้าไม่ต้องสแกน QR' },
   { v: null, t: '[data-act="m-close"]', click: 1, title: 'ลูกค้าบอกว่าจะโอน', text: 'ไม่ต้องกดอะไรเพิ่ม ปิดหน้าต่างแล้วไปสระคนถัดไปได้เลย' },
-  { v: 'cust', t: () => document.querySelector(`[data-act="c-slip"][data-id="${myId()}"]`), z: 1.35, click: 1, title: 'ลูกค้าส่งสลิปในแชท LINE เหมือนที่ทำอยู่', text: 'ระบบตรวจกับธนาคาร (ยอดเงิน บัญชีร้าน สลิปซ้ำ) แล้วปิดคิวให้อัตโนมัติ' },
+  { v: 'cust', t: () => document.querySelector(`[data-act="c-slip"][data-id="${myId()}"]`), z: 1.35, click: 1, title: 'ลูกค้าส่งสลิปในแชท LINE เหมือนที่ทำอยู่', text: 'ระบบตรวจกับธนาคาร (ยอดเงิน บัญชีของสาขา สลิปซ้ำ) แล้วปิดคิวให้อัตโนมัติ' },
   { v: 'kiosk', t: '#paidBox', z: 1.4, title: 'iPad ขึ้น "เงินโอนเข้า" พร้อมเสียงติ๊งเบา ๆ', text: 'ไม่มีเสียงพูดยอดเงิน หน้าร้านเหลือบมองตอนว่างก็พอ ถ้าสลิปผิดจะขึ้นแถวแดงให้เจ้าของร้านเห็น' },
-  { v: 'cust', t: lastFlex, z: 1.35, title: 'ลูกค้าได้รับยืนยันการชำระเงิน', text: 'พนักงานไม่ต้องเปิดดูสลิป และไม่ต้องพิมพ์บอกเจ้าของร้านอีก' },
+  { v: 'cust', t: lastFlex, z: 1.35, title: 'ลูกค้าได้รับยืนยันการชำระเงิน', text: 'แต้มสะสมบวกให้ในข้อความเดียวกัน พอครบ 10 แต้ม จองครั้งหน้าสระไดร์ฟรีได้เลย' },
   { v: 'owner', t: '.kpis', z: 1.1, title: 'เจ้าของร้านเห็นยอดทันที', text: 'แยกเงินสด/โอน และแยกสาขา' },
+  { v: 'owner', t: '[data-staff="s62"]', z: 1, title: 'ตั้งกะพนักงานครั้งเดียว ใช้ทุกสัปดาห์', text: 'เลือกเช้า บ่าย หรือหยุด เพิ่มหรือลบชื่อได้เอง แถวล่างบอกว่าแต่ละช่วงรับลูกค้าได้ชั่วโมงละกี่คน' },
   { v: 'owner', t: () => [...document.querySelectorAll('#ownerApp > .card')].pop(), z: 1, title: 'ทุกการกระทำถูกบันทึกไว้', text: 'แก้ไขหรือลบไม่ได้ เก็บย้อนหลัง 45 วัน ค้นหาชื่อลูกค้าหรือรหัสคิว และกรองดูเฉพาะเรื่องเงิน การแก้รายการ หรือแถวผิดปกติได้' },
 ];
 // lean storyboard: same flow, fewer taps (returning customer, stylist name = assign + start, pay on the row)
@@ -949,9 +1147,9 @@ const DEMO_LEAN = [
   { v: 'cust', t: '.phone', z: 1, title: 'แบบลีน: กดน้อยที่สุด', text: 'ลูกค้าเก่าจองได้ใน 3 แตะ หน้าร้านแตะแค่ "เริ่มทำ" กับ "เงินสด" ถ้าโอน ระบบปิดคิวเอง' },
   { v: 'cust', t: '[data-act="c-open"]', z: 1.25, click: 1, title: 'แตะ 1: "จองคิว"', text: 'เปิดหน้าจองในแอป LINE เลย ไม่ต้องโหลดแอปใหม่' },
   { v: 'cust', t: '.prev', z: 1.35, title: 'ระบบจำการจองครั้งก่อนไว้ให้', text: 'สาขา บริการ และเบอร์โทรเติมไว้แล้ว อยากเปลี่ยนกดลิงก์นี้ ลูกค้าใหม่กรอกเบอร์แค่ครั้งแรก' },
-  { v: 'cust', t: '.slot[data-t="1020"]', z: 1.4, click: 1, title: 'แตะ 2: เลือกเวลา 17:00', text: 'ช่องที่ขีดฆ่าคือคิวเต็มตามจำนวนช่างที่มาทำงาน' },
+  { v: 'cust', t: '.slot[data-t="1020"]', z: 1.4, click: 1, title: 'แตะ 2: เลือกเวลา 17:00', text: 'ช่องที่ขีดฆ่าคือคิวเต็มตามจำนวนช่างที่เข้ากะชั่วโมงนั้น' },
   { v: 'cust', t: '[data-act="c-book"]', z: 1.35, click: 1, title: 'แตะ 3: ยืนยัน', text: 'จองเสร็จ จากเดิม 6 แตะกับพิมพ์เบอร์ เหลือ 3 แตะ' },
-  { v: 'cust', t: '.ticket', z: 1.3, title: 'ได้รหัสจองทันที', text: 'ยกเลิกหรือเลื่อนเองได้ก่อนนัด 2 ชม.' },
+  { v: 'cust', t: '.ticket', z: 1.3, title: 'ได้รหัสจองทันที', text: 'มาไม่ได้ก็กดยกเลิกเองได้เลย ช่วงนั้นเปิดให้คนอื่นจองทันที' },
   { v: 'cust', t: '[data-act="c-chat"]', z: 1.3, click: 1, title: 'กลับไปที่แชท', text: '' },
   { v: 'cust', t: lastFlex, z: 1.35, title: 'ข้อความยืนยันเข้าแชทเดิม', text: 'ส่งแบบตอบกลับ จึงไม่กินโควตาข้อความฟรีของ LINE OA' },
   { v: 'kiosk', t: myRowQ('[data-act="k-st"][data-st="inprog"]'), z: 1.25, title: 'คิวใหม่เด้งขึ้นที่ iPad หน้าร้าน', text: 'ไม่ต้องลงคิวใน Google Calendar เอง และไม่ต้องเลือกช่าง' },
@@ -959,8 +1157,9 @@ const DEMO_LEAN = [
   { v: 'kiosk', t: myRowQ('[data-act="p-method"][data-m="cash"]'), z: 1.35, title: 'ทำเสร็จ: เงินสดแตะปุ่มเดียว', text: 'ถ้าลูกค้าโอน หน้าร้านไม่ต้องแตะอะไร ไปสระคนถัดไปได้เลย' },
   { v: 'cust', t: myRow('[data-act="c-slip"]'), z: 1.35, click: 1, title: 'ลูกค้าส่งสลิปในแชทเหมือนเดิม', text: 'ระบบตรวจสลิปกับธนาคารแล้วปิดคิวให้เอง' },
   { v: 'kiosk', t: '#paidBox', z: 1.4, title: 'iPad ขึ้น "เงินโอนเข้า" + เสียงติ๊งเบา ๆ', text: 'ไม่มีเสียงพูดยอดเงิน หน้าร้านไม่ต้องเปิดดูสลิป' },
-  { v: 'kiosk', t: '#walkBox', z: 1.35, title: 'Walk-in: แตะปุ่มเดียว', text: 'ได้คิวและเริ่มทำทันที ถ้าคิวเต็ม ปุ่มจะไม่ขึ้น กันรับลูกค้าเกินกำลัง' },
+  { v: 'kiosk', t: '[data-act="k-walkin"]', z: 1.35, title: 'Walk-in: ใส่ชื่อกับเบอร์แล้วได้คิวเลย', text: 'ลูกค้าไปทำธุระก่อนแล้วกลับมาตามเวลาได้ ระบบนับแยกให้ว่าลูกค้ามาจาก Walk-in โทร/แชท หรือ LINE' },
   { v: 'owner', t: '.kpis', z: 1.1, title: 'เจ้าของร้านเห็นยอดทันที', text: 'แยกเงินสด/โอน และแยกสาขา' },
+  { v: 'owner', t: '[data-staff="s62"]', z: 1, title: 'ตั้งกะพนักงานครั้งเดียว ใช้ทุกสัปดาห์', text: 'เลือกเช้า บ่าย หรือหยุด เพิ่มหรือลบชื่อได้เอง แถวล่างบอกว่าแต่ละช่วงรับลูกค้าได้ชั่วโมงละกี่คน' },
   { v: 'owner', t: () => [...document.querySelectorAll('#ownerApp > .card')].pop(), z: 1, title: 'ทุกการแตะถูกบันทึกไว้', text: 'รู้ว่า iPad สาขาไหนกดอะไร เวลาไหน เก็บ 45 วัน ค้นหาและกรองได้' },
 ];
 let DEMO = DEMO_FULL; // picked when the demo starts
