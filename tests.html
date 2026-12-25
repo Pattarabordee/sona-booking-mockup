@@ -379,7 +379,7 @@ test('แก้หรือถอนเรื่องดูแลพิเศ�
 test('พนักงานที่กดลาวันนี้ยังลาอยู่แม้เจ้าของร้านเปลี่ยนกะ, เวลาพักเลือกได้เฉพาะในกะ, log กรองเจอการเพิ่มพนักงาน', ({ E, click, type, change, q }) => {
   click('[data-act="k-staff"][data-id="1"]'); change('[data-stf="week"][data-id="1"][data-w="5"]', 'b');
   eq(E('hoursOf(S.staff[0], 0)'), null, 'ยังลา');
-  ok(![...q('[data-stf="brk"][data-id="4"]').options].some(o => +o.value > 1140), 'ไม่มีเวลาหลังปิดร้าน');
+  click('[data-act="o-stf"][data-k="fi"]'); ok(![...q('[data-stf="brk"][data-id="4"]').options].some(o => +o.value > 1140), 'ไม่มีเวลาหลังปิดร้าน'); click('[data-act="o-stf"][data-k="s62"]');
   E("S.staff[0].week = S.staff[0].week.map(k => k && 'a'); renderAll()"); ok(![...q('[data-stf="brk"][data-id="1"]').options].some(o => +o.value >= 1140), 'กะเช้าเลือกพัก 19:00 ไม่ได้');
   type('[data-new="s62"]', 'นุ่น'); click('[data-act="o-add"][data-k="s62"]'); change('[data-log="f"]', 'edit');
   ok(q('#ownerApp .logbar ~ .tbl').textContent.includes('เพิ่มพนักงาน'), 'log');
@@ -432,9 +432,9 @@ test('แต้มที่กันไว้: บอกลูกค้าว่
   E("S.c.screen='myq'; renderAll()"); ok(q('#ptsBox').textContent.includes('กันไว้ 10 แต้ม'), 'กล่องแต้ม');
   E("S.c.screen='chat'; renderAll()"); click(`[data-act="c-slip"][data-id="${a.id}"]`); ok(!E("S.c.msgs[S.c.msgs.length-1].html").includes('ครบแล้ว'), 'ไม่บอกว่าฟรีซ้ำ');
 });
-test('Gent Relax Wash: จองได้ทั้งลูกค้าและหน้าร้าน และใช้แต้มสระไดร์ฟรีกับบริการนี้ไม่ได้', ({ E, book, click, q }) => {
+test('Gent Relax Wash: จองได้ทั้งลูกค้าและหน้าร้าน และหน้าร้านใช้แต้มกับบริการนี้ได้ จ่ายเฉพาะ Add-on', ({ E, book, click, q }) => {
   const b = book({ svc: 's3', time: 1020, addons: ['treat'] }); eq(b.price, E('SV.s3.price + 50'), 'ราคา');
-  E('S.pts[S.c.acct] = 10'); eq(E(`ptsBtn(find('${b.id}'))`), '', 'หน้าร้านใช้แต้มไม่ได้');
+  E('S.pts[S.c.acct] = 10'); E(`setStatus(find('${b.id}'), 'inprog', 'x'); renderAll()`); click(`[data-act="k-pay"][data-id="${b.id}"]`); click('#sheet [data-act="k-pts"]'); eq(E(`find('${b.id}').price`), 50, 'ใช้แต้ม'); click('#sheet [data-act="m-close"]');
   click('[data-act="k-walkin"]'); click('[data-act="pd-svc"][data-k="s3"]'); ok(q('#sheet .sum b').textContent.startsWith('150'), 'ฟอร์มหน้าร้าน');
 });
 test('ภาษาอังกฤษ: ทุกหน้าของลูกค้าไม่มีภาษาไทยหลงเหลือ ส่วน iPad ยังเป็นไทย', ({ E, click, type, cancel, q }) => {
@@ -470,7 +470,7 @@ test('เตือนนัด: ลูกค้ากดยืนยัน iPad 
 });
 
 /* ---- special care (health data) ---- */
-test('ขอดูแลพิเศษ: พนักงานเห็นแค่ป้าย ต้องแตะถึงเห็นรายละเอียด, ไม่หลุดไปที่แชท / log / หน้าเจ้าของร้าน / แจ้งเตือน', ({ E, click, type, q }) => {
+test('ขอดูแลพิเศษ: พนักงานเห็นแค่ป้าย ต้องแตะถึงเห็นรายละเอียด, ไม่หลุดไปที่แชท / แถวใน log / แจ้งเตือน', ({ E, click, type, q }) => {
   E("S.c.screen='book'; renderAll()");
   click('.slot[data-t="1020"]'); type('[data-set="phone"]', '0812345678');
   click('[data-act="care"][data-k="ear"]'); click('[data-act="care"][data-k="other"]');
@@ -481,9 +481,10 @@ test('ขอดูแลพิเศษ: พนักงานเห็นแค
   E("S.c.screen='chat'; renderAll()");
   for (const v of ['list', 'cal']) { click(`[data-act="k-view"][data-k="${v}"]`);
     for (const s of ['#kioskApp', '#ownerApp', '#custApp', '#toast']) ok(!/ลับมาก|เจาะหู/.test(q(s).textContent), 'รายละเอียดหลุดที่ ' + s + ' ' + v); }
-  ok(!/ลับมาก|เจาะหู/.test(E('JSON.stringify([S.log, S.c.msgs])')), 'ต้องไม่อยู่ใน log หรือแชท');
+  ok(!/ลับมาก|เจาะหู/.test(E('JSON.stringify([S.log.map(l => l.act + l.detail), S.c.msgs])')), 'ต้องไม่อยู่ในข้อความ log หรือแชท');
   click('[data-act="k-view"][data-k="list"]'); click(`[data-act="k-care"][data-id="${b.id}"]`);
   ok(/เจาะหู/.test(q('#sheet').textContent) && /ลับมาก/.test(q('#sheet').textContent) && /ถุงมือ/.test(q('#sheet').textContent), 'แตะแล้วเห็นรายละเอียดและเตือนถุงมือ');
+  eq(E(`S.log.filter(l => l.careId === '${b.id}').length`), 1, 'ค้างใน log ตั้งแต่จอง');
   ok(!q('#sheet').querySelector('i'), 'ข้อความลูกค้าต้องไม่ถูกอ่านเป็น HTML');
   eq(E('S.c.care'), { on: [], note: '' }, 'ไม่จำไว้ใช้กับการจองครั้งหน้า');
 });
@@ -503,7 +504,50 @@ test('คิวจากหน้าร้านแจ้งดูแลพิ�
   click('#sheet [data-act="care"][data-k="surgery"]');
   eq([q('[data-pd="name"]').value, q('[data-pd="phone"]').value], ['คุณทดสอบ', '0800000009'], 'ค่าที่พิมพ์ไว้');
   click('[data-act="pd-ok"]');
-  eq(E('S.bookings[S.bookings.length-1].care.on'), ['surgery'], 'ข้อมูลในคิว');
+  eq(E('S.bookings[S.bookings.length-1].care.on'), ['surgery'], 'ข้อมูลในคิว'); eq(E('S.log[S.log.length-1].care'), ['เพิ่งศัลยกรรม'], 'log ของคิวหน้าร้าน');
+});
+
+test('ดูแลพิเศษค้างในประวัติ log หลังจบคิว: เจ้าของร้านกดดูได้ กรองได้ ถอนแล้วรายละเอียดหาย', ({ E, book, start, click, change, q }) => {
+  const save = (id, k) => { click(`[data-act="k-edit"][data-id="${id}"]`); click('#sheet [data-act="care-edit"]'); if (k) click(`#sheet [data-act="care"][data-k="${k}"]`); click('[data-act="care-save"]'); };
+  const rows = id => E(`S.log.filter(l => /ดูแลเป็นพิเศษ/.test(l.act) && l.detail.includes('${id}')).map(l => [l.act, l.care])`), see = '#ownerApp [data-act="o-care"]';
+  const seen = E("S.bookings.find(b => b.name==='คุณออม').id"); eq(rows(seen).length, 1, 'คิวตัวอย่าง');
+  const a = book({ time: 1020 }); save(a.id, 'ear'); save(a.id); eq(rows(a.id), [['แจ้งดูแลเป็นพิเศษ', ['เพิ่งเจาะหู']]], 'บันทึกครั้งเดียว ไม่เปลี่ยนไม่เพิ่มแถว');
+  start(a.id); click(`[data-act="k-pay"][data-id="${a.id}"]`); click('[data-act="p-method"][data-m="cash"]');
+  eq([E(`find('${a.id}').care`), rows(a.id)[0][1]], [null, ['เพิ่งเจาะหู']], 'iPad ลบ log ยังอยู่');
+  change('[data-log="f"]', 'care'); eq(q('#ownerApp').querySelectorAll('[data-act="o-care"]').length, 2, 'กรอง'); click(see); ok(q('#sheet').textContent.includes('เพิ่งเจาะหู'), 'กดดู'); click('#sheet [data-act="m-close"]');
+  save(seen, 'ear'); eq(rows(seen).length, 2, 'แก้แล้วเพิ่มแถว'); save(seen, 'other');
+  eq(rows(seen).map(r => r[1] || null), [null, null, null], 'ถอนแล้วไม่เหลือรายละเอียด'); ok(!E('JSON.stringify(S.log)').includes('แผลที่หนังศีรษะ'), 'ไม่เหลือใน log'); ok(q('#ownerApp').textContent.includes('ลบรายละเอียดแล้ว'), 'บอกในแถว');
+});
+test('ดูแลพิเศษ: ถอนบางข้อ ถอนหลังคิวจบ หรือขอให้ร้านลบ ข้อมูลเดิมต้องไม่ค้างใน log', ({ E, book, click, change }) => {
+  const kept = id => E(`S.log.filter(l => l.careId === '${id}' && l.care).map(l => l.care)`), open = id => E(`S.ce = null; openCareEdit('${id}', true)`), tick = k => click(`#sheet [data-act="care"][data-k="${k}"]`);
+  const b = book({ time: 1020 }); open(b.id); tick('ear'); tick('surgery'); click('[data-act="care-save"]'); open(b.id); tick('ear'); click('[data-act="care-save"]');
+  eq(kept(b.id), [['เพิ่งศัลยกรรม']], 'เหลือเฉพาะข้อที่ยังแจ้งอยู่');
+  open(b.id); E(`setStatus(find('${b.id}'), 'done', 'x')`); click('[data-act="care-save"]'); eq([E(`find('${b.id}').care`), kept(b.id).length], [null, 1], 'คิวจบแล้วเพิ่มกลับไม่ได้');
+  E(`S.ce = { id: '${b.id}', cust: true, care: noCare() }; openCareEdit('${b.id}')`); click('[data-act="care-save"]'); eq(kept(b.id), [], 'คิวจบแล้วยังถอนได้');
+  const o = E("S.bookings.find(b => b.name==='คุณออม').id"); change('[data-log="f"]', 'care'); click('#ownerApp [data-act="o-care"]'); click('#sheet [data-act="o-caredel"]'); eq([kept(o), E(`find('${o}').care`)], [[], null], 'ร้านลบให้');
+});
+test('ปุ่มยืนยันจากการ์ดเก่าของคิวที่ร้านยกเลิก ไม่บอกว่ายืนยันแล้ว, log ยกเลิกไม่ปนการตั้งค่า', ({ E, book, click, change, q }) => {
+  const b = book({ time: 1020 }); E("S.c.screen='chat'; renderAll()"); click('[data-act="c-remind"]'); click('[data-act="c-confirm"]');
+  E(`setStatus(find('${b.id}'), 'cancelled', 'x')`); click('[data-act="c-confirm"]'); ok(!q('#toast').textContent.includes('ยืนยันไว้แล้ว'), 'ข้อความ');
+  change('[data-set="cutoffH"]', '2'); change('[data-log="f"]', 'cancel'); ok(!q('#ownerApp .logbar ~ .tbl').textContent.includes('แก้ตั้งค่า'), 'กรอง');
+});
+test('แท็บสาขาในพนักงานและกะ: แสดงทีละสาขา เตือนที่แท็บอีกสาขา เลือกสาขาด้านบนแล้วตามกัน', ({ E, click, q }) => {
+  const card = () => [...q('#ownerApp').querySelectorAll('[data-staff]')].map(e => e.dataset.staff), tab = k => q('#ownerApp').querySelector(`[data-act="o-stf"][data-k="${k}"]`);
+  eq(card(), ['s62'], 'เริ่มที่สุขุมวิท'); ok(!tab('fi').textContent.includes('⚠️'), 'ยังไม่เตือน');
+  E("S.staff.filter(s => s.br==='fi').forEach(s => s.week = s.week.map(() => '')); renderAll()"); ok(tab('fi').textContent.includes('⚠️'), 'เตือนที่แท็บ');
+  click('[data-act="o-stf"][data-k="fi"]'); eq(card(), ['fi'], 'สลับ');
+  click('[data-act="o-br"][data-k="s62"]'); eq([card(), tab('fi')], [['s62'], null], 'กรองสาขาแล้วไม่มีแท็บซ้ำ');
+});
+test('ตั้งเวลาเตือนนัดเองได้ มีผลที่ข้อความเตือน และ log อ่านรู้เรื่อง', ({ E, book, change, click, lastLog, q }) => {
+  const b = book({ time: 1020 }), last = () => E('S.c.msgs[S.c.msgs.length-1].html'), chat = () => E("S.c.screen='chat'; renderAll()");
+  chat(); ok(q('[data-act="c-remind"]').textContent.includes('3 ชม.'), 'ค่าเริ่มต้น'); change('[data-set="remindH"]', '1');
+  ok(q('[data-act="c-remind"]').textContent.includes('1 ชม.'), 'เปลี่ยนแล้ว'); eq(lastLog().detail, 'เตือนนัดก่อน (ชม.): 3 → 1', 'log');
+  change('[data-set="cutoffH"]', '2'); click('[data-act="c-remind"]'); ok(!last().includes('c-askcancel') && last().includes('c-confirm'), 'เลยเวลายกเลิกแล้ว ไม่มีปุ่มยกเลิก');
+});
+test('Gent Relax Wash สะสมแต้มและใช้แต้มฟรีได้ แต่ Cool Scalp Spa ใช้ไม่ได้', ({ E, book, click, start }) => {
+  E("S.pts[S.c.acct] = 10; S.c.screen='book'; S.c.svc='s3'; S.c.usePkg=true; renderAll()"); eq(E('usePts()'), true, 'ใช้ได้'); eq(E("S.c.svc='s2', usePts()"), false, 'Cool Scalp Spa');
+  E('S.pts[S.c.acct] = 3; S.c.usePkg = false'); const b = book({ svc: 's3', time: 1020 }); start(b.id);
+  click(`[data-act="k-pay"][data-id="${b.id}"]`); click('[data-act="p-method"][data-m="cash"]'); eq(E('ptsOf(S.c.acct)'), 4, 'ได้ 1 แต้ม');
 });
 
 /* ---- kiosk ---- */
